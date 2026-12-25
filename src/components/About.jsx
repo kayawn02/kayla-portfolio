@@ -21,29 +21,73 @@ const metrics = [
   },
 ];
 
+function InteractiveMetricCard({ m }) {
+  const [glare, setGlare] = useState({ x: 50, y: 50, active: false });
+
+  return (
+    <div
+      onMouseMove={(e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        setGlare({
+          x: ((e.clientX - rect.left) / rect.width) * 100,
+          y: ((e.clientY - rect.top) / rect.height) * 100,
+          active: true,
+        });
+      }}
+      onMouseLeave={() => setGlare((prev) => ({ ...prev, active: false }))}
+      className="group relative rounded-[12px] p-5 bg-[#0B2352]/80 border border-[#174EA6]/55 hover:border-[#16A6B6] overflow-hidden transition-[transform,border-color,background-color] duration-200 hover:-translate-y-1"
+    >
+      <div
+        className="absolute inset-0 pointer-events-none transition-opacity duration-200"
+        style={{
+          opacity: glare.active ? 1 : 0,
+          background: `radial-gradient(180px circle at ${glare.x}% ${glare.y}%, rgba(115, 217, 194, 0.16), transparent 70%)`,
+        }}
+      />
+      <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#73D9C2] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
+      <span className="relative z-10 text-2xl sm:text-3xl font-bold font-heading text-[#E5FFF5] tabular-nums tracking-tight block">
+        {m.value}
+      </span>
+      <h4 className="relative z-10 text-xs font-semibold font-heading text-[#73D9C2] mt-1.5">
+        {m.title}
+      </h4>
+      <p className="relative z-10 text-[11px] text-[#8EB2D9] font-sans mt-0.5">
+        {m.subtitle}
+      </p>
+    </div>
+  );
+}
+
 export default function About() {
   const stageRef = useRef(null);
   const [hoverPos, setHoverPos] = useState({ x: 50, y: 50 });
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [isHovered, setIsHovered] = useState(false);
 
   const handlePointerMove = (e) => {
     if (!stageRef.current) return;
     const rect = stageRef.current.getBoundingClientRect();
-    const x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
-    const y = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+    const px = ((e.clientX - rect.left) / rect.width) * 100;
+    const py = ((e.clientY - rect.top) / rect.height) * 100;
+    const x = Math.max(0, Math.min(100, px));
+    const y = Math.max(0, Math.min(100, py));
     setHoverPos({ x, y });
+    setTilt({
+      x: ((rect.height / 2 - (e.clientY - rect.top)) / (rect.height / 2)) * 8,
+      y: (((e.clientX - rect.left) - rect.width / 2) / (rect.width / 2)) * 8,
+    });
     setIsHovered(true);
   };
 
   const handlePointerLeave = () => {
     setIsHovered(false);
+    setTilt({ x: 0, y: 0 });
   };
 
   return (
     <section id="about" className="py-24 px-5 sm:px-8 relative overflow-hidden">
       <div className="max-w-[1260px] mx-auto space-y-12">
         
-        {/* Clean Human Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -59,12 +103,11 @@ export default function About() {
           </p>
         </motion.div>
 
-        {/* Split Grid */}
         <div className="grid lg:grid-cols-12 gap-12 items-center">
           
           {/* Left Column (7 cols) */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
@@ -79,7 +122,6 @@ export default function About() {
               </p>
             </div>
 
-            {/* Capability Tags */}
             <div className="flex flex-wrap gap-2">
               {[
                 'Desain Grafis & UI/UX',
@@ -89,14 +131,13 @@ export default function About() {
               ].map((chip) => (
                 <span
                   key={chip}
-                  className="px-3 py-1.5 rounded-[8px] text-xs font-mono bg-[#0B2352] border border-[#174EA6]/50 text-[#E5FFF5]"
+                  className="px-3.5 py-1.5 rounded-[8px] text-xs font-mono bg-[#0B2352] border border-[#174EA6]/60 hover:border-[#16A6B6] hover:text-[#73D9C2] text-[#E5FFF5] transition-[border-color,color,transform] duration-150 hover:-translate-y-0.5"
                 >
                   {chip}
                 </span>
               ))}
             </div>
 
-            {/* Instagram & Actions */}
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
                 href={personalInfo.instagram.url}
@@ -118,42 +159,45 @@ export default function About() {
               </a>
             </div>
 
-            {/* Architectural Inline Metric Strip */}
-            <div className="rounded-[12px] bg-[#0B2352]/75 border border-[#73D9C2]/15 grid sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#73D9C2]/15 mt-4">
+            {/* Interactive 3-Column Metrics */}
+            <div className="grid sm:grid-cols-3 gap-4 pt-2">
               {metrics.map((m) => (
-                <div key={m.title} className="p-5 flex flex-col justify-between gap-1.5">
-                  <span className="text-2xl sm:text-3xl font-bold font-heading text-[#E5FFF5] tabular-nums tracking-tight">
-                    {m.value}
-                  </span>
-                  <div>
-                    <h4 className="text-xs font-semibold font-heading text-[#73D9C2]">
-                      {m.title}
-                    </h4>
-                    <p className="text-[11px] text-[#8EB2D9] font-sans mt-0.5">
-                      {m.subtitle}
-                    </p>
-                  </div>
-                </div>
+                <InteractiveMetricCard key={m.title} m={m} />
               ))}
             </div>
           </motion.div>
 
-          {/* Right Column: Circular Orbital Frame with Spider-Man Hover Effect (5 cols) */}
+          {/* Right Column: 3D Tilting Orbital Portrait Stage (5 cols) */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={{ opacity: 0, scale: 0.94 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
             className="lg:col-span-5 flex flex-col items-center order-1 lg:order-2"
+            style={{ perspective: 1000 }}
           >
-            <div className="relative p-6 sm:p-8 flex items-center justify-center">
-              {/* Tilted Orbital Dashed Ring */}
+            <motion.div
+              animate={{
+                rotateX: tilt.x,
+                rotateY: tilt.y,
+                scale: isHovered ? 1.02 : 1,
+              }}
+              transition={{ type: 'spring', stiffness: 280, damping: 24 }}
+              style={{ transformStyle: 'preserve-3d' }}
+              className="relative p-6 sm:p-8 flex items-center justify-center"
+            >
+              {/* Counter-Rotating Dual Orbital Rings */}
+              <div className="absolute inset-0 rounded-full border border-dashed border-[#73D9C2]/30 animate-[spin_26s_linear_infinite] pointer-events-none" />
+              <div className="absolute inset-3 rounded-full border border-[#16A6B6]/25 animate-[spin_18s_linear_infinite_reverse] pointer-events-none" />
+
+              {/* Dynamic Aura Glow Behind Portrait */}
               <div
-                className="absolute inset-0 rounded-full border border-dashed border-[#73D9C2]/30 pointer-events-none"
-                style={{ transform: 'rotate(-14deg) scale(1.02)' }}
+                className="absolute w-64 h-64 rounded-full blur-[70px] transition-opacity duration-300 pointer-events-none"
+                style={{
+                  opacity: isHovered ? 0.55 : 0.25,
+                  background: 'radial-gradient(circle, #16A6B6 0%, #174EA6 65%, transparent 100%)',
+                }}
               />
-              {/* Corner L-Bracket */}
-              <div className="absolute top-5 left-5 w-5 h-5 border-t-2 border-l-2 border-[#16A6B6]/70 pointer-events-none" />
 
               {/* Circular Interactive Portrait Stage */}
               <div
@@ -161,13 +205,14 @@ export default function About() {
                 onPointerMove={handlePointerMove}
                 onPointerEnter={() => setIsHovered(true)}
                 onPointerLeave={handlePointerLeave}
-                className="relative w-72 h-72 sm:w-[350px] sm:h-[350px] rounded-full overflow-hidden cursor-crosshair select-none group bg-[#05132E] border border-[#16A6B6]/45 shadow-[0_24px_60px_rgba(3,12,32,0.6)]"
+                style={{ transform: 'translateZ(20px)' }}
+                className="relative w-72 h-72 sm:w-[340px] sm:h-[340px] rounded-full overflow-hidden cursor-crosshair select-none group bg-[#05132E] border-2 border-[#16A6B6]/50 shadow-[0_24px_60px_rgba(3,12,32,0.65)]"
               >
                 <img
                   src="/images/kayla-cutout.png"
                   alt="Foto Kayla Alia Atarani"
-                  width={350}
-                  height={350}
+                  width={340}
+                  height={340}
                   className="absolute inset-0 w-full h-full object-contain object-bottom z-10 transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.03]"
                 />
 
@@ -182,13 +227,13 @@ export default function About() {
                   <img
                     src="/images/spiderman-miles-morales.png"
                     alt=""
-                    width={350}
-                    height={350}
+                    width={340}
+                    height={340}
                     className="w-full h-full object-contain object-bottom filter saturate-110 contrast-105 transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.03]"
                   />
                 </div>
               </div>
-            </div>
+            </motion.div>
 
             <p className="mt-2 font-mono text-[11px] text-[#8EB2D9] text-center">
               Arahkan kursor ke foto

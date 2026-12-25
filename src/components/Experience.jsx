@@ -6,6 +6,7 @@ import { playNavClickSound, playCardHoverSound } from '../utils/sound';
 
 export default function Experience() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [glare, setGlare] = useState({ x: 50, y: 50, active: false });
   const currentExp = experiences[activeIndex] || experiences[0];
 
   const handlePrev = () => {
@@ -32,11 +33,11 @@ export default function Experience() {
           </p>
         </div>
 
-        {/* Interactive Timeline Selector */}
-        <div className="relative py-4 max-w-3xl mx-auto">
-          <div className="absolute top-1/2 left-8 right-8 -translate-y-1/2 h-[1px] bg-[#174EA6]/60 z-0" />
-
-          <div className="relative z-10 flex items-center justify-between">
+        {/* Interactive Vertical Kinetic Split Showcase */}
+        <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+          
+          {/* Left Column: Interactive Vertical Milestone Rail (5 cols) */}
+          <div className="lg:col-span-5 flex flex-col justify-between gap-2.5">
             {experiences.map((exp, idx) => {
               const isActive = idx === activeIndex;
 
@@ -51,106 +52,136 @@ export default function Experience() {
                   onMouseEnter={() => playCardHoverSound()}
                   aria-label={`Lihat pengalaman ${exp.navLabel} (${exp.period})`}
                   aria-current={isActive ? 'step' : undefined}
-                  className="group flex flex-col items-center rounded-xl p-1"
+                  className={`relative text-left p-4 sm:p-5 rounded-[12px] border transition-[background-color,border-color,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] overflow-hidden group ${
+                    isActive
+                      ? 'bg-[#0E2E69]/90 border-[#16A6B6] translate-x-1.5'
+                      : 'bg-[#0B2352]/65 border-[#174EA6]/50 hover:border-[#16A6B6]/70 hover:bg-[#0E2A5E]/80 hover:translate-x-1'
+                  }`}
                 >
-                  <div
-                    className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center font-mono text-xs font-bold tabular-nums transition-[background-color,border-color,color,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${
-                      isActive
-                        ? 'bg-[#16A6B6] text-[#05132E] scale-105'
-                        : 'bg-[#0B2352] border border-[#174EA6]/60 text-[#B8D4F0] group-hover:text-[#E5FFF5] group-hover:border-[#16A6B6]'
-                    }`}
-                  >
-                    {exp.period.split(' ')[0]}
-                  </div>
+                  {/* Animated Active Sliding Bar */}
+                  {isActive && (
+                    <motion.div
+                      layoutId="exp-active-bar"
+                      className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-[#73D9C2]"
+                      transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                    />
+                  )}
 
-                  <p className={`text-[11px] font-sans mt-2.5 hidden sm:block transition-colors ${isActive ? 'text-[#73D9C2] font-medium' : 'text-[#8EB2D9]'}`}>
-                    {exp.navLabel}
-                  </p>
+                  <div className="flex items-center justify-between gap-3 pl-2">
+                    <div className="min-w-0">
+                      <span className={`font-mono text-[11px] tabular-nums block ${isActive ? 'text-[#73D9C2]' : 'text-[#8EB2D9]'}`}>
+                        {exp.period}
+                      </span>
+                      <p className={`font-heading font-bold text-sm sm:text-base truncate mt-0.5 ${isActive ? 'text-[#E5FFF5]' : 'text-[#B8D4F0] group-hover:text-[#E5FFF5]'}`}>
+                        {exp.navLabel}
+                      </p>
+                      <p className="text-xs text-[#8EB2D9] truncate mt-0.5 font-sans">
+                        {exp.role}
+                      </p>
+                    </div>
+                    <span className={`font-mono text-xs shrink-0 transition-transform duration-200 ${isActive ? 'text-[#73D9C2] translate-x-0.5' : 'text-[#174EA6] group-hover:text-[#73D9C2]'}`}>
+                      0{idx + 1}
+                    </span>
+                  </div>
                 </button>
               );
             })}
           </div>
-        </div>
 
-        {/* Featured Spotlight Milestone Pod */}
-        <div className="relative">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentExp.id}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
-              className="rounded-[12px] border border-[#73D9C2]/15 bg-[#0B2352]/85 p-6 sm:p-10 relative overflow-hidden"
-            >
-              <div className="grid md:grid-cols-12 gap-8 items-center relative z-10">
-                
-                {/* Left Side: Period (4 cols) */}
-                <div className="md:col-span-4 flex flex-col items-center md:items-start text-center md:text-left space-y-2 border-b md:border-b-0 md:border-r border-[#73D9C2]/15 pb-6 md:pb-0 md:pr-8">
-                  <span className="font-mono text-xs text-[#8EB2D9]">
-                    Periode
-                  </span>
-                  <span className="text-2xl sm:text-3xl font-bold font-heading text-[#E5FFF5] tracking-tight tabular-nums">
-                    {currentExp.period}
-                  </span>
-                </div>
+          {/* Right Column: 3D Depth Spotlight Card (7 cols) */}
+          <div className="lg:col-span-7 flex">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentExp.id}
+                initial={{ opacity: 0, y: 16, scale: 0.98, filter: 'blur(4px)' }}
+                animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+                exit={{ opacity: 0, y: -16, scale: 0.98, filter: 'blur(4px)' }}
+                transition={{ duration: 0.28, ease: [0.23, 1, 0.32, 1] }}
+                onMouseMove={(e) => {
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  setGlare({
+                    x: ((e.clientX - rect.left) / rect.width) * 100,
+                    y: ((e.clientY - rect.top) / rect.height) * 100,
+                    active: true,
+                  });
+                }}
+                onMouseLeave={() => setGlare((prev) => ({ ...prev, active: false }))}
+                className="w-full rounded-[14px] border border-[#16A6B6]/50 bg-[#0B2352]/90 p-7 sm:p-10 relative overflow-hidden flex flex-col justify-between shadow-[0_24px_60px_rgba(3,12,32,0.45)]"
+              >
+                {/* Dynamic Cursor Sheen */}
+                <div
+                  className="absolute inset-0 pointer-events-none transition-opacity duration-300"
+                  style={{
+                    opacity: glare.active ? 1 : 0,
+                    background: `radial-gradient(360px circle at ${glare.x}% ${glare.y}%, rgba(115, 217, 194, 0.14), transparent 70%)`,
+                  }}
+                />
+                <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#174EA6] via-[#16A6B6] to-[#73D9C2]" />
 
-                {/* Right Side: Role Details (8 cols) */}
-                <div className="md:col-span-8 space-y-4 text-left">
+                <div className="relative z-10 space-y-6">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <span className="px-3 py-1 rounded-[6px] bg-[#071A3D] border border-[#16A6B6]/50 font-mono text-xs text-[#73D9C2] tabular-nums">
+                      {currentExp.period}
+                    </span>
+                    <span className="font-mono text-xs text-[#8EB2D9] tabular-nums">
+                      {activeIndex + 1} / {experiences.length}
+                    </span>
+                  </div>
+
                   <div>
-                    <h3 className="text-xl sm:text-2xl font-bold font-heading text-[#E5FFF5] leading-snug">
+                    <h3 className="text-2xl sm:text-3xl font-bold font-heading text-[#E5FFF5] leading-snug">
                       {currentExp.role}
                     </h3>
-                    <p className="text-sm font-mono text-[#73D9C2] mt-1">
+                    <p className="text-sm font-mono text-[#73D9C2] mt-1.5">
                       {currentExp.organization} &middot; {currentExp.institution}
                     </p>
                   </div>
 
-                  <p className="text-sm text-[#B8D4F0] font-sans leading-relaxed max-w-[65ch]">
+                  <p className="text-sm sm:text-[15px] text-[#B8D4F0] font-sans leading-relaxed max-w-[62ch]">
                     {currentExp.summary}
                   </p>
 
-                  <div className="pt-1 flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-2 pt-1">
                     {currentExp.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-3 py-1 rounded-[6px] text-xs font-mono text-[#B8D4F0] bg-[#071A3D] border border-[#174EA6]/50"
+                        className="px-3 py-1.5 rounded-[6px] text-xs font-mono text-[#E5FFF5] bg-[#071A3D] border border-[#174EA6]/60"
                       >
                         {tag}
                       </span>
                     ))}
                   </div>
-
-                  <div className="pt-4 border-t border-[#73D9C2]/15 flex items-center justify-between text-xs font-mono">
-                    <span className="text-[#8EB2D9] tabular-nums">
-                      {activeIndex + 1} / {experiences.length}
-                    </span>
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={handlePrev}
-                        className="w-11 h-11 rounded-[8px] bg-[#071A3D] border border-[#174EA6]/60 hover:border-[#16A6B6] text-[#E5FFF5] hover:text-[#73D9C2] flex items-center justify-center transition-[border-color,color,transform] duration-150 active:scale-[0.95]"
-                        aria-label="Pengalaman sebelumnya"
-                        title="Sebelumnya"
-                      >
-                        <ChevronLeft size={16} aria-hidden="true" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={handleNext}
-                        className="w-11 h-11 rounded-[8px] bg-[#071A3D] border border-[#174EA6]/60 hover:border-[#16A6B6] text-[#E5FFF5] hover:text-[#73D9C2] flex items-center justify-center transition-[border-color,color,transform] duration-150 active:scale-[0.95]"
-                        aria-label="Pengalaman berikutnya"
-                        title="Berikutnya"
-                      >
-                        <ChevronRight size={16} aria-hidden="true" />
-                      </button>
-                    </div>
-                  </div>
                 </div>
 
-              </div>
-            </motion.div>
-          </AnimatePresence>
+                <div className="relative z-10 pt-6 mt-8 border-t border-[#73D9C2]/15 flex items-center justify-between">
+                  <span className="font-mono text-xs text-[#8EB2D9]">
+                    {currentExp.navLabel}
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handlePrev}
+                      className="w-11 h-11 rounded-[8px] bg-[#071A3D] border border-[#174EA6]/60 hover:border-[#16A6B6] text-[#E5FFF5] hover:text-[#73D9C2] flex items-center justify-center transition-[border-color,color,transform] duration-150 active:scale-[0.95]"
+                      aria-label="Pengalaman sebelumnya"
+                      title="Sebelumnya"
+                    >
+                      <ChevronLeft size={16} aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleNext}
+                      className="w-11 h-11 rounded-[8px] bg-[#071A3D] border border-[#174EA6]/60 hover:border-[#16A6B6] text-[#E5FFF5] hover:text-[#73D9C2] flex items-center justify-center transition-[border-color,color,transform] duration-150 active:scale-[0.95]"
+                      aria-label="Pengalaman berikutnya"
+                      title="Berikutnya"
+                    >
+                      <ChevronRight size={16} aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
         </div>
 
       </div>

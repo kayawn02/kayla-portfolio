@@ -86,6 +86,147 @@ const certCategories = [
   'Kepanitiaan & Organisasi'
 ];
 
+// Interactive 3D Parallax Project Showcase Card
+function ProjectCard3D({ proj, idx, onSelect }) {
+  const [tilt, setTilt] = useState({ x: 0, y: 0, active: false, mx: 50, my: 50 });
+
+  const handleMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    const y = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+    setTilt({
+      x: -y * 7,
+      y: x * 7,
+      active: true,
+      mx: ((e.clientX - rect.left) / rect.width) * 100,
+      my: ((e.clientY - rect.top) / rect.height) * 100,
+    });
+  };
+
+  const handleMouseLeave = () => {
+    setTilt((prev) => ({ ...prev, x: 0, y: 0, active: false }));
+  };
+
+  return (
+    <div style={{ perspective: 1100 }}>
+      <motion.div
+        role="button"
+        tabIndex={0}
+        aria-label={`Buka detail projek ${proj.title}`}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        onClick={() => onSelect(proj)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onSelect(proj);
+          }
+        }}
+        animate={{
+          rotateX: tilt.x,
+          rotateY: tilt.y,
+          y: tilt.active ? -6 : 0,
+        }}
+        transition={{ type: 'spring', stiffness: 300, damping: 24 }}
+        style={{ transformStyle: 'preserve-3d' }}
+        className="group relative rounded-[16px] overflow-hidden flex flex-col justify-between cursor-pointer select-none bg-[#0B2352]/85 border border-[#174EA6]/60 hover:border-[#16A6B6] shadow-[0_22px_55px_rgba(3,12,32,0.4)] transition-colors duration-200"
+      >
+        {/* Dynamic Cursor Spotlight Glare */}
+        <div
+          className="absolute inset-0 pointer-events-none z-30 transition-opacity duration-200"
+          style={{
+            opacity: tilt.active ? 1 : 0,
+            background: `radial-gradient(320px circle at ${tilt.mx}% ${tilt.my}%, rgba(115, 217, 194, 0.18), transparent 70%)`,
+          }}
+        />
+
+        {/* Top Animated Accent Beam */}
+        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#73D9C2] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20" />
+
+        <div>
+          {/* 3D Floating Preview Stage */}
+          <div
+            className="relative h-60 sm:h-64 w-full bg-[#05132E] overflow-hidden flex items-center justify-center border-b border-[#73D9C2]/15 p-5"
+            style={{ transform: 'translateZ(22px)' }}
+          >
+            <img
+              src={proj.thumbnail}
+              alt={proj.title}
+              className="w-full h-full object-contain transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.05]"
+            />
+
+            <div className="absolute inset-0 bg-[#05132E]/65 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+              <span className="px-4 py-2 rounded-[8px] bg-[#16A6B6] text-[#05132E] text-xs font-heading font-semibold flex items-center gap-2">
+                <Eye size={14} aria-hidden="true" />
+                <span>Lihat Detail</span>
+              </span>
+            </div>
+          </div>
+
+          <div className="p-6 space-y-3.5 relative z-10" style={{ transform: 'translateZ(14px)' }}>
+            <div className="flex items-center justify-between font-mono text-[11px]">
+              <span className="uppercase tracking-[0.16em] text-[#73D9C2]">
+                {proj.category}
+              </span>
+              <span className="text-[#8EB2D9] tabular-nums">
+                {String(idx + 1).padStart(2, '0')} &middot; {proj.year}
+              </span>
+            </div>
+
+            {proj.award && (
+              <p className="text-xs font-heading font-semibold text-[#73D9C2]">
+                {proj.id === 'fertiflow' ? 'Juara 3 AITEC Nasional' : 'Juara 1 UI/UX Point Project 3.0'}
+              </p>
+            )}
+
+            <h3 className="text-xl sm:text-2xl font-bold text-[#E5FFF5] group-hover:text-[#73D9C2] transition-colors font-heading leading-snug">
+              {proj.id === 'fertiflow' ? 'FertiFlow: Smart Irrigation System' : 'SangSmart: Agriculture Platform'}
+            </h3>
+
+            <p className="text-[#B8D4F0] text-xs sm:text-sm leading-relaxed font-sans line-clamp-2">
+              {proj.id === 'fertiflow'
+                ? 'Sistem otomasi irigasi dan telemetri kelembapan tanah berbasis IoT ESP32 & Flutter.'
+                : 'Aplikasi mobile pertanian pisang dengan fitur edukasi budidaya, monitoring lahan, dan konsultasi.'}
+            </p>
+
+            <div className="pt-1 flex items-center gap-2 flex-wrap">
+              {proj.tools?.map((toolName) => {
+                const IconComponent = toolLogoMap[toolName];
+                return (
+                  <span
+                    key={toolName}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[6px] bg-[#071A3D] border border-[#174EA6]/50 text-[11px] font-mono text-[#B8D4F0]"
+                  >
+                    {IconComponent && <IconComponent className="w-3.5 h-3.5 object-contain" />}
+                    <span>{toolName}</span>
+                  </span>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        <div className="px-6 py-4 border-t border-[#73D9C2]/15 flex items-center justify-between text-xs relative z-10" style={{ transform: 'translateZ(10px)' }}>
+          <span className="text-[#8EB2D9] font-mono">
+            Peran: <strong className="text-[#E5FFF5] font-medium">{proj.role}</strong>
+          </span>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onSelect(proj);
+            }}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[8px] bg-[#071A3D] border border-[#174EA6]/60 group-hover:border-[#16A6B6] text-[#E5FFF5] group-hover:text-[#73D9C2] font-heading font-semibold transition-colors"
+          >
+            <span>Detail Lengkap</span>
+            <ArrowUpRight size={13} aria-hidden="true" />
+          </button>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
 // Interactive 3D Holographic Certificate Card
 function CertificateCard3D({ cert, onSelect }) {
   const cardRef = useRef(null);
@@ -310,96 +451,12 @@ export default function PortfolioShowcase() {
                 className="grid md:grid-cols-2 gap-7"
               >
                 {projects.map((proj, idx) => (
-                  <div
+                  <ProjectCard3D
                     key={proj.id}
-                    role="button"
-                    tabIndex={0}
-                    aria-label={`Buka detail projek ${proj.title}`}
-                    onClick={() => setModalProject(proj)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        setModalProject(proj);
-                      }
-                    }}
-                    className="dp-card overflow-hidden flex flex-col justify-between group cursor-pointer select-none"
-                  >
-                    <div>
-                      <div className="relative h-60 sm:h-64 w-full bg-[#05132E] overflow-hidden flex items-center justify-center border-b border-[#73D9C2]/15 p-5">
-                        <img
-                          src={proj.thumbnail}
-                          alt={proj.title}
-                          className="w-full h-full object-contain transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.04]"
-                        />
-
-                        <div className="absolute inset-0 bg-[#05132E]/65 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
-                          <span className="px-4 py-2 rounded-[8px] bg-[#16A6B6] text-[#05132E] text-xs font-heading font-semibold flex items-center gap-2">
-                            <Eye size={14} aria-hidden="true" />
-                            <span>Lihat Detail</span>
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className="p-6 space-y-3.5">
-                        <div className="flex items-center justify-between font-mono text-[11px]">
-                          <span className="uppercase tracking-[0.16em] text-[#73D9C2]">
-                            {proj.category}
-                          </span>
-                          <span className="text-[#8EB2D9] tabular-nums">
-                            {String(idx + 1).padStart(2, '0')} &middot; {proj.year}
-                          </span>
-                        </div>
-
-                        {proj.award && (
-                          <p className="text-xs font-heading font-semibold text-[#73D9C2]">
-                            {proj.id === 'fertiflow' ? 'Juara 3 AITEC Nasional' : 'Juara 1 UI/UX Point Project 3.0'}
-                          </p>
-                        )}
-
-                        <h3 className="text-xl sm:text-2xl font-bold text-[#E5FFF5] group-hover:text-[#73D9C2] transition-colors font-heading leading-snug">
-                          {proj.id === 'fertiflow' ? 'FertiFlow: Smart Irrigation System' : 'SangSmart: Agriculture Platform'}
-                        </h3>
-
-                        <p className="text-[#B8D4F0] text-xs sm:text-sm leading-relaxed font-sans line-clamp-2">
-                          {proj.id === 'fertiflow'
-                            ? 'Sistem otomasi irigasi dan telemetri kelembapan tanah berbasis IoT ESP32 & Flutter.'
-                            : 'Aplikasi mobile pertanian pisang dengan fitur edukasi budidaya, monitoring lahan, dan konsultasi.'}
-                        </p>
-
-                        <div className="pt-1 flex items-center gap-2 flex-wrap">
-                          {proj.tools?.map((toolName) => {
-                            const IconComponent = toolLogoMap[toolName];
-                            return (
-                              <span
-                                key={toolName}
-                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[6px] bg-[#071A3D] border border-[#174EA6]/50 text-[11px] font-mono text-[#B8D4F0]"
-                              >
-                                {IconComponent && <IconComponent className="w-3.5 h-3.5 object-contain" />}
-                                <span>{toolName}</span>
-                              </span>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="px-6 py-4 border-t border-[#73D9C2]/15 flex items-center justify-between text-xs">
-                      <span className="text-[#8EB2D9] font-mono">
-                        Peran: <strong className="text-[#E5FFF5] font-medium">{proj.role}</strong>
-                      </span>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setModalProject(proj);
-                        }}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[8px] bg-[#071A3D] border border-[#174EA6]/60 group-hover:border-[#16A6B6] text-[#E5FFF5] group-hover:text-[#73D9C2] font-heading font-semibold transition-colors"
-                      >
-                        <span>Detail Lengkap</span>
-                        <ArrowUpRight size={13} aria-hidden="true" />
-                      </button>
-                    </div>
-                  </div>
+                    proj={proj}
+                    idx={idx}
+                    onSelect={setModalProject}
+                  />
                 ))}
               </motion.div>
             )}

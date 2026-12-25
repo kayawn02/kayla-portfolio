@@ -12,7 +12,7 @@ const navLinks = [
   { label: 'Kontak', href: '#contact' },
 ];
 
-export default function Navbar({ onNavigate }) {
+export default function Navbar({ onNavigate, isReady = true }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
@@ -55,7 +55,10 @@ export default function Navbar({ onNavigate }) {
 
   return (
     <>
-      <header
+      <motion.header
+        initial={{ y: -48, opacity: 0 }}
+        animate={isReady ? { y: 0, opacity: 1 } : { y: -48, opacity: 0 }}
+        transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
         className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${
           scrolled
             ? 'bg-[#071A3D]/80 backdrop-blur-[18px] border-b border-[#73D9C2]/15'
@@ -150,7 +153,7 @@ export default function Navbar({ onNavigate }) {
             {mobileOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
           </button>
         </div>
-      </header>
+      </motion.header>
 
       {/* Mobile Drawer */}
       <AnimatePresence>

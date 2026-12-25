@@ -4,6 +4,116 @@ import { ChevronLeft, ChevronRight, Maximize2, X, Eye } from 'lucide-react';
 import { designCategories, logos, socialMediaPosts } from '../data/designs';
 import { playNavClickSound, playCardHoverSound } from '../utils/sound';
 
+function LogoMedallion3D({ logo, cardBgClass, imageBgClass, textMutedClass, titleClass, onZoom }) {
+  const [tilt, setTilt] = useState({ x: 0, y: 0, active: false, mx: 50, my: 50 });
+
+  const handleMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    const y = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+    setTilt({
+      x: -y * 9,
+      y: x * 9,
+      active: true,
+      mx: ((e.clientX - rect.left) / rect.width) * 100,
+      my: ((e.clientY - rect.top) / rect.height) * 100,
+    });
+  };
+
+  const handleMouseLeave = () => {
+    setTilt((prev) => ({ ...prev, x: 0, y: 0, active: false }));
+  };
+
+  return (
+    <div style={{ perspective: 1000 }}>
+      <motion.div
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        onMouseEnter={() => playCardHoverSound()}
+        animate={{
+          rotateX: tilt.x,
+          rotateY: tilt.y,
+          y: tilt.active ? -6 : 0,
+        }}
+        transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+        style={{ transformStyle: 'preserve-3d' }}
+        className={`group relative rounded-[16px] border p-5 flex flex-col justify-between transition-colors duration-200 overflow-hidden ${cardBgClass}`}
+      >
+        {/* Specular Cyan Glare */}
+        <div
+          className="absolute inset-0 pointer-events-none transition-opacity duration-200"
+          style={{
+            opacity: tilt.active ? 1 : 0,
+            background: `radial-gradient(220px circle at ${tilt.mx}% ${tilt.my}%, rgba(115, 217, 194, 0.2), transparent 70%)`,
+          }}
+        />
+
+        {/* Top Accent Beam */}
+        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#16A6B6] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
+
+        <div className="flex items-center justify-between mb-4 relative z-10" style={{ transform: 'translateZ(12px)' }}>
+          <span className="px-2.5 py-1 rounded-[6px] text-[10px] font-mono uppercase bg-[#174EA6]/30 border border-[#16A6B6]/40 text-[#73D9C2]">
+            {logo.badge}
+          </span>
+          <span className={`text-[11px] font-mono tabular-nums ${textMutedClass}`}>
+            {logo.year}
+          </span>
+        </div>
+
+        {/* 3D Orbital Medallion Stage */}
+        <div
+          className="relative aspect-square w-full flex items-center justify-center my-2"
+          style={{ transform: 'translateZ(26px)' }}
+        >
+          <div className="absolute inset-0 rounded-full border border-dashed border-[#73D9C2]/25 group-hover:border-[#73D9C2]/70 animate-[spin_22s_linear_infinite] transition-colors pointer-events-none" />
+          <div className="absolute inset-2 rounded-full border border-[#16A6B6]/20 group-hover:border-[#16A6B6]/60 animate-[spin_16s_linear_infinite_reverse] transition-colors pointer-events-none" />
+
+          <div
+            onClick={onZoom}
+            role="button"
+            tabIndex={0}
+            aria-label={`Perbesar logo ${logo.title}`}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onZoom();
+              }
+            }}
+            className={`relative w-[84%] h-[84%] rounded-full overflow-hidden border p-5 flex items-center justify-center cursor-zoom-in transition-transform duration-300 group-hover:scale-105 ${imageBgClass}`}
+          >
+            <img
+              src={logo.image}
+              alt={logo.title}
+              className="w-full h-full object-contain"
+            />
+          </div>
+        </div>
+
+        <div className="space-y-1.5 pt-3 relative z-10" style={{ transform: 'translateZ(14px)' }}>
+          <h4 className={`text-base font-bold font-heading leading-snug ${titleClass}`}>
+            {logo.title}
+          </h4>
+          <p className={`text-xs font-sans line-clamp-2 leading-relaxed ${textMutedClass}`}>
+            {logo.summary}
+          </p>
+        </div>
+
+        <div className="pt-4 mt-4 border-t border-[#73D9C2]/15 flex items-center justify-between text-xs relative z-10" style={{ transform: 'translateZ(10px)' }}>
+          <span className={`font-mono ${textMutedClass}`}>{logo.tool}</span>
+          <button
+            type="button"
+            onClick={onZoom}
+            className="text-[#16A6B6] hover:text-[#73D9C2] flex items-center gap-1 font-semibold font-heading"
+          >
+            <Eye size={12} aria-hidden="true" />
+            <span>Detail</span>
+          </button>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
 export default function GraphicDesignShowcase() {
   const [activeCategory, setActiveCategory] = useState('Sosial Media');
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
@@ -274,50 +384,15 @@ export default function GraphicDesignShowcase() {
               const titleClass = logoBgMode === 'light' ? 'text-[#071A3D]' : 'text-[#E5FFF5]';
 
               return (
-                <div
+                <LogoMedallion3D
                   key={logo.id}
-                  onMouseEnter={() => playCardHoverSound()}
-                  className={`rounded-[14px] border p-5 flex flex-col justify-between transition-[transform,border-color] duration-200 hover:-translate-y-1 ${cardBgClass}`}
-                >
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="px-2.5 py-1 rounded-[6px] text-[10px] font-mono uppercase bg-[#174EA6]/30 border border-[#16A6B6]/40 text-[#73D9C2]">
-                      {logo.badge}
-                    </span>
-                    <span className={`text-[11px] font-mono tabular-nums ${textMutedClass}`}>
-                      {logo.year}
-                    </span>
-                  </div>
-
-                  <div className={`relative aspect-square w-full rounded-full overflow-hidden border p-6 flex items-center justify-center my-2 ${imageBgClass}`}>
-                    <img
-                      src={logo.image}
-                      alt={logo.title}
-                      className="w-full h-full object-contain cursor-zoom-in transition-transform duration-200 hover:scale-105"
-                      onClick={() => setLightboxImage(logo.image)}
-                    />
-                  </div>
-
-                  <div className="space-y-1.5 pt-3">
-                    <h4 className={`text-base font-bold font-heading leading-snug ${titleClass}`}>
-                      {logo.title}
-                    </h4>
-                    <p className={`text-xs font-sans line-clamp-2 leading-relaxed ${textMutedClass}`}>
-                      {logo.summary}
-                    </p>
-                  </div>
-
-                  <div className="pt-4 mt-4 border-t border-[#73D9C2]/15 flex items-center justify-between text-xs">
-                    <span className={`font-mono ${textMutedClass}`}>{logo.tool}</span>
-                    <button
-                      type="button"
-                      onClick={() => setLightboxImage(logo.image)}
-                      className="text-[#16A6B6] hover:text-[#73D9C2] flex items-center gap-1 font-semibold font-heading"
-                    >
-                      <Eye size={12} aria-hidden="true" />
-                      <span>Detail</span>
-                    </button>
-                  </div>
-                </div>
+                  logo={logo}
+                  cardBgClass={cardBgClass}
+                  imageBgClass={imageBgClass}
+                  textMutedClass={textMutedClass}
+                  titleClass={titleClass}
+                  onZoom={() => setLightboxImage(logo.image)}
+                />
               );
             })}
           </div>

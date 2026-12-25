@@ -11,7 +11,7 @@ const roles = [
   'Software Engineering Student'
 ];
 
-export default function Hero() {
+export default function Hero({ isReady = true }) {
   const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
   const [currentText, setCurrentText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
@@ -73,16 +73,15 @@ export default function Hero() {
       <div className="max-w-[1260px] mx-auto w-full relative z-10">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-6 items-center">
           
-          {/* Left Column (7 cols) */}
+          {/* Left Column (7 cols) - Coordinated POP Entrance on isReady */}
           <div className="lg:col-span-7 space-y-6 text-left">
             
-            {/* Kinetic Masked Display H1 */}
             <div className="overflow-hidden">
               <motion.h1
-                initial={{ opacity: 0, y: 28 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, ease: [0.23, 1, 0.32, 1] }}
-                className="font-heading font-bold uppercase tracking-[-0.06em] leading-[0.88] select-none"
+                initial={{ opacity: 0, y: 40, scale: 0.92 }}
+                animate={isReady ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 40, scale: 0.92 }}
+                transition={{ type: 'spring', stiffness: 220, damping: 18, delay: 0.05 }}
+                className="font-heading font-bold uppercase tracking-[-0.06em] leading-[0.88] select-none origin-left"
                 style={{ fontSize: 'clamp(2.8rem, 8.2vw, 7.2rem)' }}
               >
                 <span className="block text-[#E5FFF5]">KAYLA</span>
@@ -90,32 +89,29 @@ export default function Hero() {
               </motion.h1>
             </div>
 
-            {/* Typewriter Role Line */}
             <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.12, ease: [0.23, 1, 0.32, 1] }}
+              initial={{ opacity: 0, y: 20, scale: 0.96 }}
+              animate={isReady ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 20, scale: 0.96 }}
+              transition={{ type: 'spring', stiffness: 210, damping: 20, delay: 0.14 }}
               className="flex items-center gap-2 text-lg sm:text-xl font-medium text-[#B8D4F0] min-h-[2rem] font-heading"
             >
               <span className="font-bold text-[#73D9C2]">{currentText}</span>
               <span className="w-[2px] h-5 bg-[#16A6B6] animate-pulse inline-block" aria-hidden="true" />
             </motion.div>
 
-            {/* Clean Human Bio Description */}
             <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.18, ease: [0.23, 1, 0.32, 1] }}
+              initial={{ opacity: 0, y: 20 }}
+              animate={isReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              transition={{ duration: 0.45, delay: 0.2, ease: [0.23, 1, 0.32, 1] }}
               className="text-[#B8D4F0] text-sm sm:text-[15px] leading-[1.75] max-w-[54ch] font-sans"
             >
               Mahasiswa D4 Teknologi Rekayasa Perangkat Lunak di Politeknik Negeri Lampung. Fokus pada desain UI/UX, pengembangan aplikasi mobile Flutter, dan sistem IoT.
             </motion.p>
 
-            {/* Action Buttons */}
             <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.24, ease: [0.23, 1, 0.32, 1] }}
+              initial={{ opacity: 0, y: 20, scale: 0.94 }}
+              animate={isReady ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 20, scale: 0.94 }}
+              transition={{ type: 'spring', stiffness: 220, damping: 18, delay: 0.26 }}
               className="flex flex-wrap items-center gap-3.5 pt-1 font-heading"
             >
               <a
@@ -134,11 +130,10 @@ export default function Hero() {
               </a>
             </motion.div>
 
-            {/* Interactive Real Highlights Strip */}
             <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.3, ease: [0.23, 1, 0.32, 1] }}
+              initial={{ opacity: 0, y: 16 }}
+              animate={isReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+              transition={{ duration: 0.45, delay: 0.32, ease: [0.23, 1, 0.32, 1] }}
               className="pt-2"
             >
               <a
@@ -151,11 +146,10 @@ export default function Hero() {
               </a>
             </motion.div>
 
-            {/* Circular Icon-Only Social Links */}
             <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.45, delay: 0.35 }}
+              initial={{ opacity: 0, y: 12 }}
+              animate={isReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+              transition={{ duration: 0.45, delay: 0.38 }}
               className="flex items-center gap-2.5 pt-1"
             >
               {socialLinks.map(({ label, href, Icon, external }) => (
@@ -175,14 +169,13 @@ export default function Hero() {
 
           </div>
 
-          {/* Right Column: Orbital Focal Stage + 3D Interactive Lanyard (5 cols) */}
+          {/* Right Column: Orbital Focal Stage + 3D Interactive Lanyard Pop-Drop */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.55, delay: 0.15, ease: [0.23, 1, 0.32, 1] }}
+            initial={{ opacity: 0, y: -55, scale: 0.86 }}
+            animate={isReady ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: -55, scale: 0.86 }}
+            transition={{ type: 'spring', stiffness: 170, damping: 16, delay: 0.14 }}
             className="lg:col-span-5 flex justify-center relative"
           >
-            {/* Orbital Architectural Stage Behind 3D ID Card */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
               <div className="w-[340px] h-[340px] sm:w-[440px] sm:h-[440px] rounded-full border border-[#73D9C2]/15 animate-[spin_28s_linear_infinite]" />
               <div className="absolute w-[280px] h-[280px] sm:w-[360px] sm:h-[360px] rounded-full border border-dashed border-[#16A6B6]/25 animate-[spin_22s_linear_infinite_reverse]" />

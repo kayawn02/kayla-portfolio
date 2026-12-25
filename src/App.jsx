@@ -42,11 +42,11 @@ export default function App() {
           style={{ scaleX }}
         />
 
-        {/* Deep Blue Gradient & Grid Background */}
+        {/* Deep Blue-Aqua Mesh Gradient Background */}
         <GalaxyBackground />
 
         {/* Fixed Top Navbar */}
-        <Navbar onNavigate={handleCloseProject} />
+        <Navbar onNavigate={handleCloseProject} isReady={!loading} />
 
         {/* Main Content */}
         <AnimatePresence mode="wait">
@@ -58,7 +58,7 @@ export default function App() {
             />
           ) : (
             <main className="relative z-10">
-              <Hero />
+              <Hero isReady={!loading} />
               <Marquee />
               <About />
               <PortfolioShowcase />
