@@ -62,26 +62,28 @@ const MARQUEE_TOOLS = [
   { name: 'VS Code', Logo: VSCodeLogo }
 ];
 
-// Muncul halus saat masuk layar (sama seperti referensi).
+// Muncul setiap kali masuk layar, baik saat scroll ke bawah maupun ke atas.
+// Elemen yang keluar lewat atas akan masuk lagi dari atas, yang keluar lewat bawah masuk dari bawah.
 function Reveal({ children, delay = 0, className = '' }) {
   const ref = useRef(null);
-  const [shown, setShown] = useState(false);
+  const [pos, setPos] = useState('below');
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const io = new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting) {
-          setShown(true);
-          io.disconnect();
-        }
+        if (e.isIntersecting) setPos('in');
+        else setPos(e.boundingClientRect.top < 0 ? 'above' : 'below');
       },
-      { threshold: 0.12 }
+      { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
     );
     io.observe(el);
     return () => io.disconnect();
   }, []);
+
+  const shown = pos === 'in';
+  const offset = pos === 'above' ? 'translateY(-40px) scale(0.98)' : 'translateY(48px) scale(0.98)';
 
   return (
     <div
@@ -89,8 +91,9 @@ function Reveal({ children, delay = 0, className = '' }) {
       className={className}
       style={{
         opacity: shown ? 1 : 0,
-        transform: shown ? 'translateY(0)' : 'translateY(32px)',
-        transition: `opacity .9s ease ${delay}ms, transform .9s cubic-bezier(.2,.8,.2,1) ${delay}ms`
+        transform: shown ? 'translateY(0) scale(1)' : offset,
+        filter: shown ? 'blur(0px)' : 'blur(6px)',
+        transition: `opacity .8s ease ${shown ? delay : 0}ms, transform .9s cubic-bezier(.2,.8,.2,1) ${shown ? delay : 0}ms, filter .8s ease ${shown ? delay : 0}ms`
       }}
     >
       {children}
@@ -394,6 +397,19 @@ export default function App() {
     setCoarsePointer(window.matchMedia('(pointer: coarse)').matches);
   }, []);
 
+  // Setiap kali website dibuka atau di-refresh, mulai dari paling atas.
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+    if (window.location.hash) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    window.scrollTo(0, 0);
+  }, []);
+
+  useEffect(() => {
+    if (!loading) window.scrollTo(0, 0);
+  }, [loading]);
+
   // Kunci scroll selama loading berjalan.
   useEffect(() => {
     document.body.style.overflow = loading ? 'hidden' : '';
@@ -613,26 +629,21 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="relative h-full min-h-0 flex items-center justify-center md:justify-end">
-                <div
-                  {...pop(260, 'relative h-full max-h-[46svh] md:max-h-[78vh] flex items-center justify-center')}
-                >
+              {/* Foto: tinggi disamakan dengan blok teks, tepi bawah memudar ke latar */}
+              <div className="relative min-h-0 h-full md:h-auto flex items-center justify-center md:justify-end">
+                <div {...pop(260, 'relative h-full md:h-[min(60vh,540px)] max-h-[44svh] md:max-h-none flex items-center justify-center')}>
                   <div
                     className="relative h-full flex items-center justify-center will-change-transform"
                     style={{ transform: 'scale(var(--cs, 1)) translateY(var(--cty, 0px))' }}
                   >
-                    {/* Piringan lembut di belakang foto supaya siluet terbaca jelas */}
+                    {/* Cahaya biru lembut di belakang bahu, tanpa garis tepi */}
                     <div
                       aria-hidden="true"
-                      className="absolute left-1/2 bottom-[6%] -translate-x-1/2 w-[92%] aspect-square rounded-full"
+                      className="absolute left-1/2 top-[38%] -translate-x-1/2 -translate-y-1/2 w-[150%] aspect-square rounded-full pointer-events-none"
                       style={{
                         background:
-                          'radial-gradient(circle at 50% 40%, rgba(22,166,182,0.35), rgba(23,78,166,0.22) 45%, transparent 70%)'
+                          'radial-gradient(circle, rgba(22,166,182,0.28) 0%, rgba(23,78,166,0.2) 35%, transparent 65%)'
                       }}
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="absolute left-1/2 bottom-[6%] -translate-x-1/2 w-[92%] aspect-square rounded-full border border-white/10"
                     />
                     <HalftoneReveal
                       srcA="/images/kayla-cutout.png"
@@ -642,6 +653,10 @@ export default function App() {
                       disabled={photoLocked}
                       label="Ganti foto Kayla dan Spider-Man"
                       className="relative h-full max-w-full focus-visible:ring-2 focus-visible:ring-[#73D9C2] rounded-3xl"
+                      style={{
+                        WebkitMaskImage: 'linear-gradient(to bottom, #000 68%, transparent 100%)',
+                        maskImage: 'linear-gradient(to bottom, #000 68%, transparent 100%)'
+                      }}
                     />
                   </div>
                 </div>
