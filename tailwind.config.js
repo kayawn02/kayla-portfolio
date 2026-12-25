@@ -1,4 +1,6 @@
 /** @type {import('tailwindcss').Config} */
+// Dua keluarga font saja:
+// Manrope untuk judul (tegas, geometris), Plus Jakarta Sans untuk teks dan label.
 export default {
   content: [
     "./index.html",
@@ -10,9 +12,11 @@ export default {
         obsidian: '#08080A',
       },
       fontFamily: {
-        mono: ['"JetBrains Mono"', 'monospace'],
+        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
         body: ['"Plus Jakarta Sans"', 'sans-serif'],
-        heading: ['"Manrope"', '"Plus Jakarta Sans"', 'sans-serif'],
+        mono: ['"Plus Jakarta Sans"', 'sans-serif'],
+        heading: ['"Manrope"', 'sans-serif'],
+        display: ['"Manrope"', 'sans-serif'],
       },
     },
   },

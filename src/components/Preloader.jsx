@@ -102,7 +102,7 @@ export default function Preloader({ onComplete }) {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: exiting ? 0 : 1, y: 0 }}
           transition={{ duration: 0.4 }}
-          className="font-mono text-[11px] tracking-[0.26em] uppercase text-[#73D9C2] mb-3"
+          className="text-xs tracking-[0.18em] uppercase text-[#73D9C2] mb-3"
         >
           Selamat Datang
         </motion.p>
@@ -119,10 +119,7 @@ export default function Preloader({ onComplete }) {
           className="text-5xl sm:text-7xl lg:text-8xl font-bold leading-none select-none"
         >
           <span className="font-heading text-[#E5FFF5]">Port</span>
-          <span
-            className="italic font-normal text-[#16A6B6]"
-            style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
-          >
+          <span className="font-heading italic font-semibold text-[#16A6B6]">
             ofolio
           </span>
         </motion.h1>
@@ -139,7 +136,7 @@ export default function Preloader({ onComplete }) {
 
       {/* Bottom Progress Line & Counter */}
       <div className="absolute bottom-12 left-1/2 -translate-x-1/2 w-64 sm:w-80 px-4">
-        <div className="flex items-center justify-between font-mono text-[11px] tracking-[0.18em] text-[#8EB2D9] mb-2">
+        <div className="flex items-center justify-between text-[11px] tracking-[0.14em] text-[#8EB2D9] mb-2">
           <span>MEMUAT</span>
           <span className="text-[#73D9C2] font-semibold tabular-nums">{paddedProgress}%</span>
         </div>

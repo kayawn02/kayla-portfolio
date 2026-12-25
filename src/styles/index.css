@@ -11,29 +11,125 @@
 
   html {
     scroll-behavior: smooth;
-    background-color: #08080A;
+    background-color: #02040b;
   }
 
   body {
-    background-color: #fafaf8;
-    color: #111111;
+    background-color: #02040b;
+    color: #ffffff;
     font-family: 'Plus Jakarta Sans', sans-serif;
     overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Manrope', sans-serif;
+  }
+
+  a[href], button, summary, label[for], [role='button'], [role='tab'] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #73D9C2;
+    outline-offset: 3px;
+    border-radius: 10px;
   }
 
   ::-webkit-scrollbar {
     width: 5px;
   }
   ::-webkit-scrollbar-track {
-    background: #08080A;
+    background: #02040b;
   }
   ::-webkit-scrollbar-thumb {
-    background: #27272A;
+    background: #1b2a4a;
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #38bdf8;
+    background: #16A6B6;
   }
+}
+
+@layer components {
+  /* Kaca tipis: isi transparan, satu garis tepi, sedikit blur. Tanpa glow. */
+  .glass {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.02));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  }
+  .glass-hover {
+    transition: border-color 0.35s ease, background-color 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .glass-hover:hover {
+    border-color: rgba(115, 217, 194, 0.32);
+    transform: translateY(-4px);
+  }
+}
+
+/* Latar gradasi biru dan hitam yang bergerak pelan */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: linear-gradient(125deg, #000000 0%, #030a1c 30%, #071A3D 52%, #0b2c6e 68%, #02040b 100%);
+  background-size: 260% 260%;
+  animation: aurora-shift 26s ease-in-out infinite alternate;
+}
+.aurora__blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  will-change: transform;
+}
+.aurora__blob--a {
+  width: 55vw;
+  height: 55vw;
+  top: -18vw;
+  left: -12vw;
+  background: radial-gradient(circle, rgba(23, 78, 166, 0.55), transparent 65%);
+  animation: blob-a 22s ease-in-out infinite alternate;
+}
+.aurora__blob--b {
+  width: 46vw;
+  height: 46vw;
+  bottom: -16vw;
+  right: -10vw;
+  background: radial-gradient(circle, rgba(22, 166, 182, 0.32), transparent 65%);
+  animation: blob-b 28s ease-in-out infinite alternate;
+}
+.aurora__blob--c {
+  width: 38vw;
+  height: 38vw;
+  top: 40%;
+  left: 38%;
+  background: radial-gradient(circle, rgba(7, 26, 61, 0.9), transparent 70%);
+  animation: blob-c 34s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-shift {
+  0% { background-position: 0% 30%; }
+  100% { background-position: 100% 70%; }
+}
+@keyframes blob-a {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(18vw, 14vh, 0) scale(1.15); }
+}
+@keyframes blob-b {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-20vw, -18vh, 0) scale(1.2); }
+}
+@keyframes blob-c {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-16vw, 10vh, 0); }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
