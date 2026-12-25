@@ -7,6 +7,7 @@ import FlexCarousel from './components/FlexCarousel';
 import GlowCursor from './components/GlowCursor';
 import Preloader from './components/Preloader';
 import ProjectModal from './components/ProjectModal';
+import MusicPlayer from './components/MusicPlayer';
 import { playClickSound, setClickSoundEnabled } from './utils/clickSound';
 import {
   FigmaLogo,
@@ -31,37 +32,6 @@ import { experiences } from './data/experience';
 import { logos, socialMediaPosts } from './data/designs';
 import { personalInfo } from './data/socials';
 
-const ABOUT_PILLARS = [
-  {
-    id: 'uiux',
-    label: 'Desain Grafis & UI/UX',
-    headline: 'Antarmuka yang rapi dan visual yang komunikatif.',
-    desc: 'Merancang user flow, wireframe, design system, hingga prototipe interaktif di Figma serta materi publikasi media sosial dan poster kompetisi.',
-    tools: ['Figma', 'Canva', 'Design System', 'Prototyping']
-  },
-  {
-    id: 'mobile',
-    label: 'Mobile Flutter',
-    headline: 'Aplikasi mobile lintas platform yang responsif.',
-    desc: 'Mengembangkan aplikasi Flutter & Dart yang terhubung langsung ke Firebase Realtime Database untuk pemantauan dan kontrol jarak jauh.',
-    tools: ['Flutter', 'Dart', 'Firebase RTDB', 'VS Code']
-  },
-  {
-    id: 'iot',
-    label: 'IoT ESP32',
-    headline: 'Integrasi perangkat keras sensor dan aktuator.',
-    desc: 'Membangun sistem otomasi berbasis ESP32 dan Arduino untuk pembacaan kelembapan tanah, kontrol pompa, serta telemetri data real-time.',
-    tools: ['ESP32', 'Arduino', 'Sensor Tanah', 'Relay Control']
-  },
-  {
-    id: 'branding',
-    label: 'Branding Media HMJ TI',
-    headline: 'Identitas visual organisasi dan publikasi kampus.',
-    desc: 'Aktif sebagai Wakil Departemen Media & Informasi HMJ TI Polinela serta Polinela Creative dalam memproduksi poster, twibbon, dan konten digital.',
-    tools: ['Media & Informasi', 'Pamflet', 'Twibbon', 'Identitas Logo']
-  }
-];
-
 // Monogram K geometris kustom (potongan bilah diagonal, bukan lingkaran default).
 function BrandMark({ className = 'w-7 h-7' }) {
   return (
@@ -79,203 +49,212 @@ function BrandMark({ className = 'w-7 h-7' }) {
   );
 }
 
+// Tentang Saya: kartu editorial dengan rel vertikal ABOUT di kiri + judul miring & 3 baris sorotan di kanan.
 function AboutSection({ onDownloadCV, downloadingCV }) {
-  const [pillarId, setPillarId] = useState(ABOUT_PILLARS[0].id);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
-  const statsRef = useRef(null);
-  const [statsInView, setStatsInView] = useState(false);
-
-  const activePillar = ABOUT_PILLARS.find(p => p.id === pillarId) || ABOUT_PILLARS[0];
-
-  useEffect(() => {
-    const el = statsRef.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      entries => {
-        if (entries.some(e => e.isIntersecting)) {
-          setStatsInView(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.25 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
 
   const handleCardMove = e => {
     const r = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - r.left) / r.width - 0.5;
     const py = (e.clientY - r.top) / r.height - 0.5;
-    setTilt({ rx: -py * 8, ry: px * 10 });
+    setTilt({ rx: -py * 7, ry: px * 9 });
   };
 
+  const highlights = [
+    {
+      title: 'D4 TRPL Polinela',
+      sub: 'Teknologi Rekayasa Perangkat Lunak (2024 - Sekarang)',
+      badge: 'Polinela',
+      icon: (
+        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+          <path d="M22 10L12 5 2 10l10 5 10-5z" />
+          <path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5" />
+        </svg>
+      )
+    },
+    {
+      title: '2+ Projek Rekayasa',
+      sub: 'Aplikasi Mobile Flutter, Desain UI/UX & Sistem IoT ESP32',
+      badge: 'Flutter & IoT',
+      icon: (
+        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+          <polyline points="16 18 22 12 16 6" />
+          <polyline points="8 6 2 12 8 18" />
+        </svg>
+      )
+    },
+    {
+      title: `${certificates.length} Sertifikat & Prestasi`,
+      sub: 'Juara 1 UI/UX ITERA & Juara 3 Nasional AITEC VIII',
+      badge: 'Nasional',
+      icon: (
+        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+          <circle cx="12" cy="8" r="5" />
+          <path d="M8.5 12.5L7 21l5-2.5L17 21l-1.5-8.5" />
+        </svg>
+      )
+    }
+  ];
+
   return (
-    <section id="about" className="scroll-mt-20 relative py-20 sm:py-32 px-5 sm:px-8">
-      <div className="max-w-7xl mx-auto">
-        <SectionHead
-          title="Tentang"
-          accent="Saya"
-          sub="D4 Teknologi Rekayasa Perangkat Lunak, Politeknik Negeri Lampung"
-        />
+    <section id="about" className="scroll-mt-20 relative py-20 sm:py-32 px-5 sm:px-8 overflow-hidden">
+      {/* Teks latar belakang halus */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute -top-6 left-4 sm:left-8 font-display font-extrabold text-[28vw] sm:text-[18vw] leading-none tracking-tighter text-white/[0.03]"
+      >
+        ABOUT
+      </div>
 
-        <div className="mt-10 sm:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* Kolom kiri: bio + eksplorasi fokus interaktif + statistik */}
-          <Reveal delay={60} className="lg:col-span-7 space-y-7">
-            <p className="font-display text-xl sm:text-2xl md:text-[26px] font-semibold text-white/90 leading-snug tracking-tight">
-              Saya mendalami perancangan antarmuka aplikasi, desain grafis publikasi, serta pengembangan aplikasi mobile Flutter yang terhubung ke sistem IoT.
-            </p>
-
-            {/* Tab interaktif bidang fokus */}
-            <div className="glass rounded-3xl p-5 sm:p-6">
-              <div className="flex flex-wrap gap-2" role="tablist" aria-label="Fokus keahlian Kayla">
-                {ABOUT_PILLARS.map(item => {
-                  const selected = item.id === pillarId;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={selected}
-                      onClick={() => setPillarId(item.id)}
-                      className={`min-h-[38px] px-3.5 sm:px-4 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 ${
-                        selected
-                          ? 'bg-white text-[#030a1c]'
-                          : 'border border-white/15 text-white/70 hover:text-white hover:border-[#73D9C2]/40'
-                      }`}
-                    >
-                      {item.label}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="mt-5 min-h-[126px]">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activePillar.id}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.25 }}
-                  >
-                    <h3 className="font-display text-lg sm:text-xl font-bold text-[#73D9C2]">
-                      {activePillar.headline}
-                    </h3>
-                    <p className="mt-2 text-sm sm:text-base text-white/70 leading-relaxed">
-                      {activePillar.desc}
-                    </p>
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      {activePillar.tools.map(t => (
-                        <span
-                          key={t}
-                          className="px-2.5 py-1 rounded-full text-xs border border-white/12 bg-white/[0.04] text-white/80"
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-            </div>
-
-            {/* Strip angka ringkas */}
-            <div ref={statsRef} className="grid grid-cols-3 gap-3 sm:gap-4">
-              {[
-                { val: '2+', label: 'Projek Rekayasa' },
-                { val: `${certificates.length}`, label: 'Sertifikat Resmi' },
-                { val: '2024', label: 'D4 TRPL Polinela' }
-              ].map((stat, i) => (
-                <motion.div
-                  key={stat.label}
-                  initial={false}
-                  animate={statsInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
-                  transition={{ duration: 0.5, delay: i * 0.08 }}
-                  className="glass rounded-2xl p-4 sm:p-5"
-                >
-                  <div className="font-display text-2xl sm:text-3xl font-extrabold text-white tabular-nums">
-                    {stat.val}
-                  </div>
-                  <div className="mt-1 text-[11px] sm:text-xs text-white/55 leading-tight">
-                    {stat.label}
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </Reveal>
-
-          {/* Kolom kanan: kartu profil interaktif 3D tilt */}
-          <Reveal delay={140} className="lg:col-span-5">
+      <div className="relative max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          {/* Kolom kiri: kartu profil editorial dengan rel vertikal ABOUT */}
+          <Reveal delay={60} className="lg:col-span-5 flex justify-center lg:justify-start">
             <motion.div
               onMouseMove={handleCardMove}
               onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
               animate={{ rotateX: tilt.rx, rotateY: tilt.ry }}
               transition={{ type: 'spring', stiffness: 220, damping: 20 }}
-              style={{ transformPerspective: 900 }}
-              className="glass rounded-3xl p-5 sm:p-7"
+              style={{ transformPerspective: 1000 }}
+              className="w-full max-w-[390px] rounded-[24px] overflow-hidden border border-white/15 bg-[#061229] shadow-[0_28px_70px_rgba(2,6,18,0.75)]"
             >
-              <div className="flex items-center gap-4 pb-5 border-b border-white/10">
-                <div className="w-16 h-16 rounded-2xl overflow-hidden bg-gradient-to-br from-[#174EA6]/40 to-[#030a1c] border border-white/15 shrink-0">
+              {/* Area atas: rel kiri vertikal + foto */}
+              <div className="relative grid grid-cols-[52px_1fr] bg-gradient-to-br from-[#173668] via-[#0e2348] to-[#081630]">
+                {/* Rel vertikal kiri */}
+                <div className="bg-[#061229] border-r border-white/10 py-5 flex flex-col items-center justify-between select-none">
+                  <span
+                    className="text-[10px] font-bold tracking-[0.22em] text-white/55 uppercase"
+                    style={{ writingMode: 'vertical-rl' }}
+                  >
+                    KA · 01
+                  </span>
+                  <div className="flex flex-col items-center gap-1.5 font-display font-extrabold text-sm sm:text-base tracking-widest text-white">
+                    <span>A</span>
+                    <span>B</span>
+                    <span>O</span>
+                    <span>U</span>
+                    <span>T</span>
+                  </div>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#73D9C2]" aria-hidden="true" />
+                </div>
+
+                {/* Foto Kayla dengan pita nama diagonal di bawah */}
+                <div className="relative pt-5 px-3 flex flex-col justify-end min-h-[320px] sm:min-h-[360px]">
                   <img
                     src="/images/kayla-hero-cutout.png"
                     alt={personalInfo.name}
-                    width="128"
-                    height="128"
-                    className="w-full h-full object-cover object-top"
+                    width="560"
+                    height="690"
+                    className="w-full h-[300px] sm:h-[340px] object-contain object-bottom mx-auto drop-shadow-[0_14px_24px_rgba(2,6,18,0.55)]"
                     loading="lazy"
                   />
+                  {/* Pita diagonal bertakik */}
+                  <div
+                    className="absolute bottom-0 right-0 left-0 bg-[#061229] pt-4 pb-3 pr-5 pl-8 text-right"
+                    style={{ clipPath: 'polygon(14% 0, 100% 0, 100% 100%, 0 100%, 0 28%)' }}
+                  >
+                    <p className="font-display font-extrabold text-base sm:text-lg text-white leading-tight">
+                      UI/UX &amp; Mobile Dev
+                    </p>
+                    <p className="text-xs font-semibold text-[#73D9C2] mt-0.5">
+                      {personalInfo.name}
+                    </p>
+                  </div>
                 </div>
-                <div className="min-w-0">
-                  <h3 className="font-display text-lg sm:text-xl font-bold text-white truncate">
-                    {personalInfo.name}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#73D9C2] mt-0.5">
-                    {personalInfo.headline}
+              </div>
+
+              {/* Strip bawah bergaris halus */}
+              <div
+                className="px-5 py-4 border-t border-white/10 grid grid-cols-2 gap-4 bg-[#050f23]"
+                style={{
+                  backgroundImage:
+                    'repeating-linear-gradient(-45deg, rgba(255,255,255,0.025) 0, rgba(255,255,255,0.025) 2px, transparent 2px, transparent 10px)'
+                }}
+              >
+                <div>
+                  <p className="text-[10px] font-bold tracking-[0.18em] uppercase text-[#73D9C2]">
+                    Fokus
+                  </p>
+                  <p className="mt-1 text-xs sm:text-sm font-semibold text-white">
+                    UI/UX, Flutter &amp; IoT
+                  </p>
+                </div>
+                <div>
+                  <p className="text-[10px] font-bold tracking-[0.18em] uppercase text-[#73D9C2]">
+                    Pendekatan
+                  </p>
+                  <p className="mt-1 text-xs sm:text-sm font-semibold text-white">
+                    Rapi, presisi &amp; fungsional
                   </p>
                 </div>
               </div>
-
-              <dl className="divide-y divide-white/10 text-sm">
-                {[
-                  ['Kampus', personalInfo.campus],
-                  ['Program Studi', personalInfo.major],
-                  ['Periode', personalInfo.period],
-                  ['Lokasi', personalInfo.location],
-                  ['Email', personalInfo.email]
-                ].map(([k, v]) => (
-                  <div key={k} className="py-3 flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-4">
-                    <dt className="text-xs sm:text-sm text-white/50 shrink-0">{k}</dt>
-                    <dd className="sm:text-right text-white font-medium break-words min-w-0">{v}</dd>
-                  </div>
-                ))}
-              </dl>
-
-              <div className="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={onDownloadCV}
-                  disabled={downloadingCV}
-                  className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-white text-[#030a1c] font-bold text-sm hover:bg-[#E5FFF5] transition-colors whitespace-nowrap"
-                >
-                  {downloadingCV ? 'Mengunduh...' : 'Unduh CV'}
-                </button>
-                <a
-                  href="#work"
-                  className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full border border-white/15 text-white font-semibold text-sm hover:border-[#73D9C2]/50 transition-colors whitespace-nowrap"
-                >
-                  Lihat Karya
-                </a>
-                <a
-                  href={personalInfo.instagram.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center min-h-[40px] px-2 text-xs sm:text-sm font-semibold text-[#73D9C2] hover:text-white transition-colors"
-                >
-                  {personalInfo.instagram.handle}
-                </a>
-              </div>
             </motion.div>
+          </Reveal>
+
+          {/* Kolom kanan: judul besar miring + bio + 3 kartu sorotan + Unduh CV */}
+          <Reveal delay={140} className="lg:col-span-7">
+            <h2 className="font-display font-extrabold tracking-[-0.03em] leading-[1.06] text-3xl sm:text-5xl md:text-[54px] text-white">
+              Merancang antarmuka{' '}
+              <span
+                className="italic font-semibold text-transparent bg-clip-text block sm:inline pr-1"
+                style={ACCENT_TEXT}
+              >
+                dan aplikasi mobile dari konsep hingga jadi.
+              </span>
+            </h2>
+
+            <p className="mt-5 text-sm sm:text-base md:text-lg text-white/75 leading-relaxed max-w-2xl">
+              {personalInfo.bio}
+            </p>
+
+            {/* 3 baris sorotan horizontal */}
+            <div className="mt-7 space-y-3">
+              {highlights.map(item => (
+                <motion.div
+                  key={item.title}
+                  initial={false}
+                  whileHover={{ x: 6 }}
+                  transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+                  className="glass rounded-2xl px-4 sm:px-5 py-4 flex items-center justify-between gap-4 hover:border-[#73D9C2]/40 transition-colors"
+                >
+                  <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+                    <span className="w-10 h-10 rounded-xl bg-white/[0.06] border border-white/10 text-[#73D9C2] flex items-center justify-center shrink-0">
+                      {item.icon}
+                    </span>
+                    <div className="min-w-0">
+                      <h3 className="font-display font-bold text-sm sm:text-base text-white">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-white/60 truncate sm:whitespace-normal">
+                        {item.sub}
+                      </p>
+                    </div>
+                  </div>
+                  <span className="hidden sm:inline-flex shrink-0 px-3 py-1 rounded-full text-xs font-bold bg-white text-[#030a1c]">
+                    {item.badge}
+                  </span>
+                </motion.div>
+              ))}
+            </div>
+
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={onDownloadCV}
+                disabled={downloadingCV}
+                className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-full bg-white text-[#030a1c] font-bold text-sm hover:bg-[#E5FFF5] transition-colors whitespace-nowrap"
+              >
+                {downloadingCV ? 'Mengunduh...' : 'Unduh CV'}
+              </button>
+              <a
+                href={personalInfo.instagram.url}
+                target="_blank"
+                rel="noreferrer"
+                className="glass inline-flex items-center justify-center min-h-[44px] px-5 rounded-full text-sm font-semibold text-[#73D9C2] hover:text-white hover:border-[#73D9C2]/45 transition-colors whitespace-nowrap"
+              >
+                {personalInfo.instagram.handle}
+              </a>
+            </div>
           </Reveal>
         </div>
       </div>
@@ -616,172 +595,102 @@ function FitText({ text }) {
   );
 }
 
-function ProjectCarousel3D({ items, onSelect }) {
-  const [active, setActive] = useState(0);
-  const count = items.length;
-
-  const prev = () => setActive(i => (i - 1 + count) % count);
-  const next = () => setActive(i => (i + 1) % count);
+// Sticky Stacking Split Cards (terinspirasi muhamad-rusdiana.vercel.app)
+function ProjectStackShowcase({ items, onSelect }) {
+  const total = String(items.length).padStart(2, '0');
+  const panelBgs = ['bg-[#06142e]', 'bg-[#0a1d3d]'];
 
   return (
-    <div className="mt-10 sm:mt-12">
-      <div className="relative flex items-center justify-center min-h-[390px] sm:min-h-[500px] overflow-hidden sm:overflow-visible">
-        <button
-          type="button"
-          onClick={prev}
-          aria-label="Projek sebelumnya"
-          className="hidden md:flex absolute left-2 lg:left-6 z-30 w-11 h-11 rounded-full bg-white text-[#030a1c] shadow-lg hover:bg-[#E5FFF5] transition-colors items-center justify-center"
-        >
-          <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-            <path d="M15 18l-6-6 6-6" />
-          </svg>
-        </button>
+    <div className="mt-10 sm:mt-12 space-y-6 sm:space-y-8">
+      {items.map((proj, idx) => {
+        const [shortTitle] = proj.title.split(':');
+        const num = String(idx + 1).padStart(2, '0');
+        const topOffset = 92 + idx * 32;
 
-        <div className="relative w-full max-w-5xl min-h-[385px] sm:h-[490px] flex items-center justify-center">
-          {items.map((proj, idx) => {
-            const isCenter = idx === active;
-            let rel = idx - active;
-            if (count > 2) {
-              if (rel > count / 2) rel -= count;
-              if (rel < -count / 2) rel += count;
-            }
-            const sideDir = rel === 0 ? 0 : rel > 0 ? 1 : -1;
-            const [shortTitle] = proj.title.split(':');
+        return (
+          <article
+            key={proj.id}
+            style={{ top: `${topOffset}px`, zIndex: 10 + idx }}
+            className="lg:sticky rounded-[26px] sm:rounded-[30px] overflow-hidden border border-white/15 shadow-[0_24px_70px_rgba(2,6,18,0.7)] grid grid-cols-1 lg:grid-cols-12 bg-[#040d21] transition-transform duration-300"
+          >
+            {/* Kiri: cover 16:9 utuh + badge nomor projek */}
+            <div className="relative lg:col-span-7 aspect-[16/9] lg:aspect-auto lg:min-h-[380px] overflow-hidden bg-[#030a1c]">
+              <img
+                src={proj.thumbnail}
+                alt={proj.title}
+                width="1600"
+                height="900"
+                className="w-full h-full object-cover"
+                loading="lazy"
+              />
+              <span className="absolute top-4 left-4 px-3.5 py-1.5 rounded-full text-[11px] font-bold tracking-[0.16em] uppercase bg-[#030a1c]/85 border border-white/15 text-white backdrop-blur-md">
+                PROJECT {num} / {total}
+              </span>
+            </div>
 
-            return (
-              <motion.article
-                key={proj.id}
-                onClick={() => {
-                  if (!isCenter) setActive(idx);
-                }}
-                initial={false}
-                animate={{
-                  x: isCenter ? 0 : sideDir * 330,
-                  y: isCenter ? 0 : 18,
-                  scale: isCenter ? 1 : 0.84,
-                  rotate: isCenter ? 0 : sideDir * 5,
-                  opacity: isCenter ? 1 : 0.68
-                }}
-                transition={{ type: 'spring', stiffness: 220, damping: 24 }}
-                style={{ zIndex: isCenter ? 20 : 10 }}
-                className={`w-full md:absolute md:max-w-[580px] rounded-[24px] sm:rounded-[26px] overflow-hidden border bg-[#040d21] transition-shadow duration-300 ${
-                  isCenter
-                    ? 'border-[#73D9C2]/55 shadow-[0_26px_64px_rgba(22,166,182,0.24)]'
-                    : 'hidden md:block border-white/15 cursor-pointer hover:opacity-90'
-                }`}
-              >
-                {/* Cover utuh rasio 16:9 sesuai bentuk gambar asli */}
-                <div className="relative w-full aspect-[16/9] overflow-hidden bg-[#030a1c]">
-                  <img
-                    src={proj.thumbnail}
-                    alt={proj.title}
-                    width="1600"
-                    height="900"
-                    className="w-full h-full object-cover"
-                    loading="lazy"
-                  />
-                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                    <span className="px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-[#030a1c]/80 border border-white/15 text-white backdrop-blur-sm">
-                      {String(idx + 1).padStart(2, '0')} · {proj.category}
-                    </span>
-                    <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#030a1c]/80 border border-white/15 text-white/90 backdrop-blur-sm">
-                      {proj.year}
-                    </span>
-                  </div>
+            {/* Kanan: panel detail ringkas bergaya split card */}
+            <div className={`lg:col-span-5 ${panelBgs[idx % panelBgs.length]} p-6 sm:p-8 lg:p-9 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-white/10`}>
+              <div>
+                <div className="flex items-center justify-between text-[11px] font-bold tracking-[0.18em] uppercase text-white/55">
+                  <span>SELECTED WORK · {num}</span>
+                  <span className="text-[#73D9C2]">{proj.year}</span>
                 </div>
 
-                {/* Informasi ringkas di bawah cover */}
-                <div className="p-5 sm:p-6 bg-gradient-to-b from-[#071A3D]/90 to-[#030a1c]">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div className="min-w-0">
-                      <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#73D9C2]">
-                        {proj.role}
-                      </p>
-                      <h3 className="mt-1 font-display text-xl sm:text-2xl font-extrabold tracking-tight text-white">
-                        {shortTitle}
-                      </h3>
-                      <p className="mt-1.5 text-xs sm:text-sm text-white/70 line-clamp-2">
-                        {proj.summary}
-                      </p>
-                    </div>
+                <p className="mt-6 text-xs font-bold tracking-[0.16em] uppercase text-[#73D9C2]">
+                  {proj.category}
+                </p>
+                <h3 className="mt-1.5 font-display font-extrabold text-3xl sm:text-4xl tracking-[-0.03em] text-white">
+                  {shortTitle}
+                </h3>
+                <p className="mt-4 text-sm sm:text-base text-white/70 leading-relaxed">
+                  {proj.summary}
+                </p>
 
-                    {isCenter && (
-                      <button
-                        type="button"
-                        onClick={e => {
-                          e.stopPropagation();
-                          onSelect(proj);
-                        }}
-                        className="shrink-0 inline-flex items-center justify-center min-h-[42px] px-5 rounded-full bg-white text-[#030a1c] text-xs font-extrabold tracking-wide uppercase hover:bg-[#E5FFF5] transition-colors self-start sm:self-center"
-                      >
-                        Lihat Detail
-                      </button>
-                    )}
-                  </div>
-
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {(proj.tools || []).slice(0, 4).map(tech => (
-                      <span
-                        key={tech}
-                        className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/10 border border-white/15 text-white/85"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
+                <div className="mt-5 flex flex-wrap gap-1.5">
+                  {(proj.tools || []).map(tech => (
+                    <span
+                      key={tech}
+                      className="px-2.5 py-1 rounded-full text-xs border border-white/15 bg-white/[0.04] text-white/80"
+                    >
+                      {tech}
+                    </span>
+                  ))}
                 </div>
-              </motion.article>
-            );
-          })}
-        </div>
+              </div>
 
-        <button
-          type="button"
-          onClick={next}
-          aria-label="Projek berikutnya"
-          className="hidden md:flex absolute right-2 lg:right-6 z-30 w-11 h-11 rounded-full bg-white text-[#030a1c] shadow-lg hover:bg-[#E5FFF5] transition-colors items-center justify-center"
-        >
-          <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-            <path d="M9 18l6-6-6-6" />
-          </svg>
-        </button>
-      </div>
-
-      <div className="mt-6 flex items-center justify-center gap-4">
-        <button
-          type="button"
-          onClick={prev}
-          aria-label="Projek sebelumnya"
-          className="md:hidden w-10 h-10 rounded-full bg-white text-[#030a1c] flex items-center justify-center"
-        >
-          <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-            <path d="M15 18l-6-6 6-6" />
-          </svg>
-        </button>
-        <div className="flex items-center gap-2">
-          {items.map((proj, idx) => (
-            <button
-              key={proj.id}
-              type="button"
-              onClick={() => setActive(idx)}
-              aria-label={`Tampilkan projek ${proj.title}`}
-              className={`h-2 rounded-full transition-all duration-300 ${
-                idx === active ? 'w-8 bg-[#73D9C2]' : 'w-2 bg-white/25 hover:bg-white/50'
-              }`}
-            />
-          ))}
-        </div>
-        <button
-          type="button"
-          onClick={next}
-          aria-label="Projek berikutnya"
-          className="md:hidden w-10 h-10 rounded-full bg-white text-[#030a1c] flex items-center justify-center"
-        >
-          <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-            <path d="M9 18l6-6-6-6" />
-          </svg>
-        </button>
-      </div>
+              <div className="mt-7 pt-5 border-t border-white/10 flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => onSelect(proj)}
+                  className="inline-flex items-center justify-center min-h-[42px] px-5 rounded-full bg-white text-[#030a1c] text-xs font-extrabold tracking-wide uppercase hover:bg-[#E5FFF5] transition-colors whitespace-nowrap"
+                >
+                  Lihat Detail
+                </button>
+                {proj.github && (
+                  <a
+                    href={proj.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center justify-center min-h-[42px] px-4 rounded-full border border-white/15 text-xs font-semibold text-white/85 hover:border-[#73D9C2]/50 hover:text-white transition-colors whitespace-nowrap"
+                  >
+                    GitHub
+                  </a>
+                )}
+                {proj.demo && (
+                  <a
+                    href={proj.demo}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center justify-center min-h-[42px] px-4 rounded-full border border-white/15 text-xs font-semibold text-[#73D9C2] hover:border-[#73D9C2]/60 transition-colors whitespace-nowrap"
+                  >
+                    Prototype
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        );
+      })}
     </div>
   );
 }
@@ -1215,9 +1124,7 @@ export default function App() {
             />
 
             {workTab === 'projects' && (
-              <Reveal>
-                <ProjectCarousel3D items={projects} onSelect={setSelectedProject} />
-              </Reveal>
+              <ProjectStackShowcase items={projects} onSelect={setSelectedProject} />
             )}
 
             {workTab === 'certificates' && (
@@ -1537,6 +1444,8 @@ export default function App() {
           </div>
         </div>
       )}
+
+      <MusicPlayer />
     </div>
   );
 }
