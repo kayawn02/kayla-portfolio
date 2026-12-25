@@ -90,17 +90,7 @@
 /* Hollow Outline Display Text */
 .hero-outline-text {
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(229, 255, 245, 0.65);
-}
-
-/* Ambient Subtle Grid Overlay */
-.ambient-grid {
-  background-image:
-    linear-gradient(to right, rgba(229, 255, 245, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(229, 255, 245, 0.04) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, black 35%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, black 35%, transparent 100%);
+  -webkit-text-stroke: 1.5px rgba(229, 255, 245, 0.72);
 }
 
 /* Blue Surface Card Elevation */
