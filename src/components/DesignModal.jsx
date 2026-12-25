@@ -1,9 +1,18 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ExternalLink, Sparkles, CheckCircle2, Layers, Palette, Eye, Download } from 'lucide-react';
+import { X, Award, Layers } from 'lucide-react';
 import { FigmaLogo, CanvaLogo } from './TechLogos';
 
 export default function DesignModal({ design, onClose }) {
+  useEffect(() => {
+    if (!design) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [design, onClose]);
+
   if (!design) return null;
 
   return (
@@ -12,35 +21,38 @@ export default function DesignModal({ design, onClose }) {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+        transition={{ duration: 0.2 }}
+        className="fixed inset-0 z-50 bg-[#040B16]/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
         onClick={onClose}
       >
         <motion.div
-          initial={{ scale: 0.94, opacity: 0, y: 20 }}
+          role="dialog"
+          aria-modal="true"
+          aria-label={design.title}
+          initial={{ scale: 0.96, opacity: 0, y: 16 }}
           animate={{ scale: 1, opacity: 1, y: 0 }}
-          exit={{ scale: 0.94, opacity: 0, y: 20 }}
-          transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+          exit={{ scale: 0.96, opacity: 0, y: 16 }}
+          transition={{ duration: 0.24, ease: [0.23, 1, 0.32, 1] }}
           onClick={(e) => e.stopPropagation()}
-          className="bg-[#081426] border border-[#4A74A7]/40 rounded-3xl max-w-4xl w-full overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.9)] my-8 max-h-[90vh] flex flex-col relative"
+          className="bg-[#0B172A] border border-[#4A74A7]/40 rounded-2xl max-w-4xl w-full overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.85)] my-8 max-h-[90vh] flex flex-col relative"
         >
-          {/* Top Glow Header Bar */}
-          <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#4A74A7] to-transparent z-10" />
-
           {/* Modal Header */}
-          <div className="p-5 sm:p-6 border-b border-white/10 flex items-center justify-between bg-black/50 backdrop-blur-sm shrink-0">
+          <div className="p-5 sm:p-6 border-b border-[#4A74A7]/25 flex items-center justify-between bg-[#0B172A] shrink-0">
             <div className="flex items-center gap-3">
-              <span className="px-3 py-1 rounded-full text-[11px] font-mono font-bold tracking-wider uppercase bg-[#142A44]/80 border border-[#4A74A7]/40 text-[#DCEAF7]">
+              <span className="px-3 py-1 rounded-md text-xs font-heading font-semibold bg-[#142A44] border border-[#4A74A7]/40 text-[#DCEAF7]">
                 {design.category}
               </span>
-              <span className="text-xs text-neutral-400 font-mono">
+              <span className="text-xs text-[#A9C1DC] font-mono tabular-nums">
                 {design.year}
               </span>
             </div>
             <button
+              type="button"
               onClick={onClose}
-              className="p-2 rounded-full bg-white/5 hover:bg-[#142A44] border border-white/10 hover:border-[#4A74A7] text-neutral-400 hover:text-white transition-all duration-200"
+              aria-label="Tutup pratinjau desain"
+              className="w-10 h-10 rounded-full bg-[#142A44] border border-[#4A74A7]/35 hover:border-[#38bdf8] text-[#A9C1DC] hover:text-[#F0F6FC] flex items-center justify-center transition-[color,border-color] duration-150"
             >
-              <X size={18} />
+              <X size={18} aria-hidden="true" />
             </button>
           </div>
 
@@ -50,15 +62,15 @@ export default function DesignModal({ design, onClose }) {
             {/* Title & Badge */}
             <div>
               {design.award && (
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-950/30 border border-amber-600/30 text-amber-300 text-xs font-semibold mb-3">
-                  <Sparkles size={13} className="text-amber-400" />
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#142A44] border border-[#38bdf8]/40 text-[#DCEAF7] text-xs font-semibold mb-3 font-heading">
+                  <Award size={13} className="text-[#38bdf8]" aria-hidden="true" />
                   <span>{design.award}</span>
                 </div>
               )}
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-snug">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#F0F6FC] tracking-tight leading-snug font-heading">
                 {design.title}
               </h2>
-              <p className="text-sm text-neutral-300 mt-2 leading-relaxed">
+              <p className="text-sm text-[#A9C1DC] mt-2 leading-relaxed">
                 {design.summary}
               </p>
             </div>

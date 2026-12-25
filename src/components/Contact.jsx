@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
 import { Mail, Github, Linkedin, MessageSquare, Send, ArrowUpRight, CheckCircle2, Instagram } from 'lucide-react';
 import { personalInfo } from '../data/socials';
 
@@ -33,44 +32,29 @@ export default function Contact() {
     <section id="contact" className="py-24 px-6 relative">
       <div className="max-w-6xl mx-auto">
         
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.3 }}
-          transition={{ duration: 0.5 }}
-          className="mb-14"
-        >
-          <p className="text-xs font-semibold tracking-wider text-[#4A74A7] uppercase mb-2">
-            Kontak
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#DCEAF7] tracking-tight">
+        {/* Section Header (No eyebrow kicker) */}
+        <div className="mb-12">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#F0F6FC] tracking-[-0.025em] font-heading">
             Hubungi Saya
           </h2>
-          <p className="text-neutral-300 text-sm mt-1.5 max-w-md">
+          <p className="text-[#A9C1DC] text-sm mt-2 max-w-md font-sans">
             Terbuka untuk peluang magang, kolaborasi UI/UX, dan pengembangan mobile Flutter.
           </p>
-        </motion.div>
+        </div>
 
         {/* 2-Column Split: Direct Form & Social Channels */}
         <div className="grid lg:grid-cols-12 gap-8 items-start">
           
           {/* Direct Message Form (7 cols) */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: false, amount: 0.2 }}
-            transition={{ type: 'spring', stiffness: 90, damping: 16 }}
-            className="lg:col-span-7 card-glass card-interactive p-7 sm:p-8 rounded-2xl relative"
-          >
-            <h3 className="text-base font-bold text-white mb-1">Kirim Pesan Langsung</h3>
-            <p className="text-xs text-neutral-400 mb-6">
+          <div className="lg:col-span-7 bg-[#0D1D35] border border-[#4A74A7]/30 p-7 sm:p-8 rounded-2xl">
+            <h3 className="text-base font-bold text-[#F0F6FC] mb-1 font-heading">Kirim Pesan Langsung</h3>
+            <p className="text-xs text-[#A9C1DC] mb-6 font-sans">
               Silakan tulis pesan Anda di bawah ini, saya akan segera merespons melalui email.
             </p>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label htmlFor="name" className="text-xs text-neutral-300 block mb-1.5 font-medium">
+                <label htmlFor="name" className="text-xs text-[#DCEAF7] block mb-1.5 font-medium font-heading">
                   Nama Anda
                 </label>
                 <input
@@ -80,12 +64,12 @@ export default function Contact() {
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="Nama lengkap"
-                  className="w-full bg-[#081426] border border-[#4A74A7]/30 focus:border-[#4A74A7] rounded-xl px-4 py-3 text-sm text-white placeholder:text-neutral-500 focus:outline-none transition-colors"
+                  className="w-full bg-[#081426] border border-[#4A74A7]/35 focus:border-[#38bdf8] rounded-xl px-4 py-3 text-sm text-[#F0F6FC] placeholder:text-[#7A97B8] transition-colors duration-150"
                 />
               </div>
 
               <div>
-                <label htmlFor="email" className="text-xs text-neutral-300 block mb-1.5 font-medium">
+                <label htmlFor="email" className="text-xs text-[#DCEAF7] block mb-1.5 font-medium font-heading">
                   Alamat Email
                 </label>
                 <input
@@ -95,12 +79,12 @@ export default function Contact() {
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   placeholder="email@contoh.com"
-                  className="w-full bg-[#081426] border border-[#4A74A7]/30 focus:border-[#4A74A7] rounded-xl px-4 py-3 text-sm text-white placeholder:text-neutral-500 focus:outline-none transition-colors"
+                  className="w-full bg-[#081426] border border-[#4A74A7]/35 focus:border-[#38bdf8] rounded-xl px-4 py-3 text-sm text-[#F0F6FC] placeholder:text-[#7A97B8] transition-colors duration-150"
                 />
               </div>
 
               <div>
-                <label htmlFor="message" className="text-xs text-neutral-300 block mb-1.5 font-medium">
+                <label htmlFor="message" className="text-xs text-[#DCEAF7] block mb-1.5 font-medium font-heading">
                   Pesan
                 </label>
                 <textarea
@@ -110,60 +94,54 @@ export default function Contact() {
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   placeholder="Tulis pesan atau tawaran kolaborasi Anda di sini..."
-                  className="w-full bg-[#081426] border border-[#4A74A7]/30 focus:border-[#4A74A7] rounded-xl px-4 py-3 text-sm text-white placeholder:text-neutral-500 focus:outline-none transition-colors resize-none"
+                  className="w-full bg-[#081426] border border-[#4A74A7]/35 focus:border-[#38bdf8] rounded-xl px-4 py-3 text-sm text-[#F0F6FC] placeholder:text-[#7A97B8] transition-colors duration-150 resize-none"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-[#142A44] to-[#4A74A7] hover:from-[#1b385a] hover:to-[#5a86bc] text-white font-semibold text-sm py-3 rounded-xl shadow-[0_0_15px_rgba(74,116,167,0.3)] hover:shadow-[0_0_25px_rgba(74,116,167,0.5)] transition-all"
+                className="w-full flex items-center justify-center gap-2 bg-[#38bdf8] hover:bg-[#5ccbfa] text-[#081426] font-bold text-sm py-3.5 rounded-xl transition-[background-color,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.98] font-heading"
               >
                 {submitted ? (
                   <>
-                    <CheckCircle2 size={16} className="text-emerald-300" />
-                    <span>Pesan Terkirim</span>
+                    <CheckCircle2 size={16} aria-hidden="true" />
+                    <span>Membuka Aplikasi Email</span>
                   </>
                 ) : (
                   <>
-                    <Send size={15} />
-                    <span>Kirim Pesan</span>
+                    <Send size={15} aria-hidden="true" />
+                    <span>Kirim Pesan via Email</span>
                   </>
                 )}
               </button>
             </form>
-          </motion.div>
+          </div>
 
           {/* Social Channels (5 cols) */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: false, amount: 0.2 }}
-            transition={{ type: 'spring', stiffness: 90, damping: 16, delay: 0.1 }}
-            className="lg:col-span-5 space-y-4"
-          >
-            {/* WhatsApp Card */}
+          <div className="lg:col-span-5 space-y-4">
+            {/* WhatsApp Card (Harmonized Celestial Palette) */}
             <a
               href={personalInfo.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-5 rounded-2xl bg-gradient-to-br from-emerald-950/30 via-[#0a120e] to-[#081426] border border-emerald-500/30 hover:border-emerald-500/60 flex items-center justify-between group transition-all block card-interactive"
+              className="p-5 rounded-2xl bg-[#0D1D35] border border-[#38bdf8]/40 hover:border-[#38bdf8] flex items-center justify-between group transition-[border-color,transform] duration-200 active:scale-[0.99] block"
             >
               <div className="flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-emerald-600/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400 group-hover:scale-105 transition-transform">
-                  <MessageSquare size={18} />
+                <div className="w-11 h-11 rounded-xl bg-[#142A44] border border-[#38bdf8]/40 flex items-center justify-center text-[#38bdf8]">
+                  <MessageSquare size={18} aria-hidden="true" />
                 </div>
                 <div>
-                  <p className="text-[10px] text-emerald-400 uppercase font-semibold">Respon Cepat</p>
-                  <p className="text-sm font-bold text-white">WhatsApp Langsung</p>
-                  <p className="text-xs text-neutral-400">{personalInfo.phone}</p>
+                  <p className="text-xs text-[#38bdf8] font-semibold font-heading">Respon Cepat</p>
+                  <p className="text-sm font-bold text-[#F0F6FC] font-heading">WhatsApp Langsung</p>
+                  <p className="text-xs text-[#A9C1DC] tabular-nums">{personalInfo.phone}</p>
                 </div>
               </div>
-              <ArrowUpRight size={16} className="text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              <ArrowUpRight size={16} className="text-[#38bdf8] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-150" aria-hidden="true" />
             </a>
 
             {/* Social List */}
-            <div className="card-glass card-interactive p-5 rounded-2xl space-y-2.5">
-              <p className="text-xs font-semibold text-[#DCEAF7] mb-3">
+            <div className="bg-[#0D1D35] border border-[#4A74A7]/30 p-5 rounded-2xl space-y-2.5">
+              <p className="text-xs font-semibold text-[#F0F6FC] mb-3 font-heading">
                 Terhubung di Media Sosial &amp; Profil
               </p>
 
@@ -175,23 +153,23 @@ export default function Contact() {
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between p-3 rounded-xl bg-[#081426]/70 border border-[#4A74A7]/20 hover:border-[#4A74A7] hover:bg-[#142A44]/40 transition-all group"
+                    className="flex items-center justify-between p-3 rounded-xl bg-[#081426] border border-[#4A74A7]/25 hover:border-[#38bdf8]/60 hover:bg-[#142A44]/50 transition-[background-color,border-color] duration-150 group"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-lg bg-[#142A44]/80 border border-[#4A74A7]/30 flex items-center justify-center text-[#DCEAF7] group-hover:bg-[#4A74A7] group-hover:text-white transition-colors">
-                        <Icon size={14} />
+                      <div className="w-9 h-9 rounded-lg bg-[#142A44] border border-[#4A74A7]/35 flex items-center justify-center text-[#DCEAF7] group-hover:text-[#38bdf8] transition-colors duration-150">
+                        <Icon size={14} aria-hidden="true" />
                       </div>
                       <div>
-                        <p className="text-xs font-semibold text-white">{social.name}</p>
-                        <p className="text-[11px] text-neutral-400">{social.handle}</p>
+                        <p className="text-xs font-semibold text-[#F0F6FC] font-heading">{social.name}</p>
+                        <p className="text-[11px] text-[#A9C1DC]">{social.handle}</p>
                       </div>
                     </div>
-                    <ArrowUpRight size={14} className="text-neutral-500 group-hover:text-white transition-colors" />
+                    <ArrowUpRight size={14} className="text-[#7A97B8] group-hover:text-[#38bdf8] transition-colors duration-150" aria-hidden="true" />
                   </a>
                 );
               })}
             </div>
-          </motion.div>
+          </div>
 
         </div>
 

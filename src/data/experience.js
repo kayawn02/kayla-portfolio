@@ -14,11 +14,11 @@ export const experiences = [
   },
   {
     id: "polinela-creative",
-    period: "2025 — Sekarang",
+    period: "2025 - Sekarang",
     yearGhost: "2025",
     navLabel: "Polinela Creative",
     pulseColor: "#38bdf8",
-    role: "Anggota Polinela Creative — Divisi Flyer",
+    role: "Anggota Polinela Creative (Divisi Flyer)",
     organization: "Polinela Creative",
     institution: "Politeknik Negeri Lampung",
     summary: "Bertanggung jawab merancang pamflet kegiatan, cover reels Instagram, poster promosi, dan berbagai aset desain grafis visual kampus.",
@@ -40,7 +40,7 @@ export const experiences = [
   },
   {
     id: "polinela-study",
-    period: "2024 — Sekarang",
+    period: "2024 - Sekarang",
     yearGhost: "2024",
     navLabel: "TRPL Polinela",
     pulseColor: "#38bdf8",

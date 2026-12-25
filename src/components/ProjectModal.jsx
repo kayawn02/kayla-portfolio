@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ExternalLink, Github, Award, CheckCircle2, Layers } from 'lucide-react';
+import { X, ExternalLink, Github, Award, CheckCircle2 } from 'lucide-react';
 import {
   FigmaLogo,
   FlutterLogo,
@@ -32,6 +32,15 @@ const toolLogoMap = {
 };
 
 export default function ProjectModal({ project, isOpen = true, onClose }) {
+  useEffect(() => {
+    if (!project || !isOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [project, isOpen, onClose]);
+
   if (!project) return null;
 
   const d = project.details;
@@ -45,32 +54,34 @@ export default function ProjectModal({ project, isOpen = true, onClose }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/85 backdrop-blur-md z-50"
+            className="fixed inset-0 bg-[#040B16]/85 backdrop-blur-md z-50"
           />
 
           {/* Modal Container */}
           <motion.div
-            initial={{ opacity: 0, y: 40, scale: 0.96 }}
+            role="dialog"
+            aria-modal="true"
+            aria-label={project.title}
+            initial={{ opacity: 0, y: 24, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 40, scale: 0.96 }}
-            transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className="fixed inset-x-4 top-[4%] bottom-[4%] md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:max-w-2xl md:w-full z-50 overflow-y-auto rounded-3xl bg-[#081426] border border-[#4A74A7]/35 shadow-[0_25px_60px_rgba(0,0,0,0.9),0_0_35px_rgba(74,116,167,0.25)]"
+            exit={{ opacity: 0, y: 24, scale: 0.97 }}
+            transition={{ duration: 0.24, ease: [0.23, 1, 0.32, 1] }}
+            className="fixed inset-x-4 top-[4%] bottom-[4%] md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:max-w-2xl md:w-full z-50 overflow-y-auto rounded-2xl bg-[#0B172A] border border-[#4A74A7]/40 shadow-[0_24px_60px_rgba(0,0,0,0.85)]"
           >
             {/* Header Bar */}
-            <div className="sticky top-0 bg-[#081426]/95 backdrop-blur-md border-b border-[#4A74A7]/20 px-6 py-4 flex items-center justify-between z-10">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#4A74A7] animate-pulse" />
-                <span className="text-xs font-mono text-[#DCEAF7] uppercase tracking-wider">
-                  Detail Studi Kasus
-                </span>
-              </div>
+            <div className="sticky top-0 bg-[#0B172A] border-b border-[#4A74A7]/25 px-6 py-4 flex items-center justify-between z-10">
+              <span className="text-xs font-heading font-semibold text-[#38bdf8] tracking-wide">
+                Detail Studi Kasus
+              </span>
               <button
+                type="button"
                 onClick={onClose}
-                className="w-8 h-8 rounded-full bg-[#142A44]/60 border border-[#4A74A7]/30 flex items-center justify-center text-neutral-300 hover:text-white hover:bg-[#142A44] transition-colors"
-                aria-label="Tutup"
+                className="w-10 h-10 rounded-full bg-[#142A44] border border-[#4A74A7]/35 flex items-center justify-center text-[#A9C1DC] hover:text-[#F0F6FC] hover:border-[#38bdf8] transition-[color,border-color] duration-150"
+                aria-label="Tutup detail projek"
               >
-                <X size={16} />
+                <X size={16} aria-hidden="true" />
               </button>
             </div>
 

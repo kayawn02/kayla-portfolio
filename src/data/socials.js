@@ -5,7 +5,7 @@ export const personalInfo = {
   headline: "UI/UX Designer & Mobile App Developer",
   campus: "Politeknik Negeri Lampung",
   major: "D4 Teknologi Rekayasa Perangkat Lunak",
-  period: "2024 — Sekarang",
+  period: "2024 - Sekarang",
   bio: "Mahasiswa Teknologi Rekayasa Perangkat Lunak di Politeknik Negeri Lampung yang memiliki minat dalam pengembangan perangkat lunak, UI/UX Design, dan teknologi digital. Memiliki pengalaman dalam pengembangan aplikasi mobile, perancangan antarmuka, serta proyek berbasis IoT. Aktif, kreatif, dan mampu bekerja sama dalam tim.",
   phone: "+62 897-9076-918",
   whatsappUrl: "https://wa.me/628979076918?text=Halo%20Kayla,%20saya%20tertarik%20untuk%20berdiskusi%20mengenai%20proyek/kolaborasi.",

@@ -8,7 +8,7 @@ export const projectCategories = [
 export const projects = [
   {
     id: "fertiflow",
-    title: "FertiFlow — Intelligent Precision Irrigation & Fertigation System",
+    title: "FertiFlow: Intelligent Precision Irrigation & Fertigation System",
     category: "Mobile App & IoT",
     year: "2026",
     role: "Project Development & Mobile Dev",
@@ -32,7 +32,7 @@ export const projects = [
         "Menyediakan sistem diagnosa penyakit tanaman cerdas menggunakan model Edge AI YOLO/TFLite dan konsultasi agrikultur generatif.",
         "Menyimpan log riwayat aktivitas penyiraman, penjadwalan multi-zona, dan parameter kelembapan tanah pada Firebase Realtime Database."
       ],
-      peranSaya: "Project Development & Mobile Developer — Mengembangkan seluruh arsitektur dan antarmuka aplikasi mobile Flutter, integrasi firmware komunikasi ESP32 via Firebase RTDB, serta implementasi inferensi model deteksi penyakit tanaman.",
+      peranSaya: "Project Development & Mobile Developer. Mengembangkan seluruh arsitektur dan antarmuka aplikasi mobile Flutter, integrasi firmware komunikasi ESP32 via Firebase RTDB, serta implementasi inferensi model deteksi penyakit tanaman.",
       fiturUtama: [
         {
           judul: "Telemetri & Kontrol Aktuator Real-Time",
@@ -56,7 +56,7 @@ export const projects = [
   },
   {
     id: "sangsmart",
-    title: "SangSmart — Smart Agriculture Application",
+    title: "SangSmart: Smart Agriculture Application",
     category: "UI/UX Design",
     year: "2026",
     role: "UI/UX Designer",
@@ -80,7 +80,7 @@ export const projects = [
         "Menghadirkan antarmuka monitoring lahan digital untuk memantau status kelembapan tanah dan kondisi tanaman pisang.",
         "Membangun jalur konsultasi langsung dengan pakar agrikultur serta asisten AI chatbot pertanian untuk tanya jawab instan 24/7."
       ],
-      peranSaya: "UI/UX Designer — Bertanggung jawab penuh atas riset persona petani, penyusunan arsitektur informasi, wireframing, pembuatan design system lengkap, dan perancangan prototipe interaktif di Figma.",
+      peranSaya: "UI/UX Designer. Bertanggung jawab penuh atas riset persona petani, penyusunan arsitektur informasi, wireframing, pembuatan design system lengkap, dan perancangan prototipe interaktif di Figma.",
       fiturUtama: [
         {
           judul: "Edukasi Pertanian (Agricultural Education)",

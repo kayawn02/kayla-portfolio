@@ -1,19 +1,13 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Award,
   Trophy,
-  ExternalLink,
-  ArrowUpRight,
-  CheckCircle2,
   Code2,
   Eye,
   Download,
   X,
-  Calendar,
-  Layers,
   Cpu,
-  Sparkles,
   Palette,
   ShieldCheck,
   Zap,
@@ -125,17 +119,21 @@ function CertificateCard3D({ cert, idx, onSelect }) {
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35, delay: (idx % 3) * 0.06 }}
-      style={{ perspective: 1000 }}
-    >
+    <div style={{ perspective: 1000 }}>
       <motion.div
         ref={cardRef}
+        role="button"
+        tabIndex={0}
+        aria-label={`Lihat sertifikat ${cert.title}`}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         onClick={() => onSelect(cert)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onSelect(cert);
+          }
+        }}
         animate={{
           rotateX: rotate.x,
           rotateY: rotate.y,
@@ -144,10 +142,10 @@ function CertificateCard3D({ cert, idx, onSelect }) {
         style={{
           transformStyle: 'preserve-3d',
         }}
-        className={`group relative rounded-2xl overflow-hidden backdrop-blur-xl flex flex-col justify-between cursor-pointer transition-all duration-300 shadow-xl select-none ${
+        className={`group relative rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer transition-colors duration-200 select-none ${
           isTopAward
-            ? 'border-2 border-[#38bdf8]/40 hover:border-[#38bdf8] bg-gradient-to-b from-[#142A44]/90 via-[#0e1d32]/90 to-[#081426] shadow-[0_15px_40px_rgba(56,189,248,0.18)] hover:shadow-[0_20px_50px_rgba(56,189,248,0.35)]'
-            : 'border border-[#4A74A7]/30 hover:border-[#4A74A7]/70 bg-gradient-to-b from-[#142A44]/75 via-[#0e1d32]/85 to-[#081426]/95 hover:shadow-[0_20px_45px_rgba(74,116,167,0.25)]'
+            ? 'border border-[#38bdf8]/50 hover:border-[#38bdf8] bg-[#0D1D35]'
+            : 'border border-[#4A74A7]/30 hover:border-[#38bdf8]/60 bg-[#0D1D35]'
         }`}
       >
         {/* Dynamic Holographic Glare Sheen Sweep */}
@@ -238,8 +236,8 @@ function CertificateCard3D({ cert, idx, onSelect }) {
             <span>&rarr;</span>
           </span>
         </div>
-      </motion.div>
     </motion.div>
+  </div>
   );
 }
 
@@ -256,6 +254,15 @@ export default function PortfolioShowcase({ onSelectProject }) {
     setActiveTab(tabId);
   };
 
+  useEffect(() => {
+    if (!selectedCert) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedCert(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedCert]);
+
   const filteredCerts = certificates.filter(
     (c) => activeCertCategory === 'Semua' || c.category === activeCertCategory
   );
@@ -268,41 +275,43 @@ export default function PortfolioShowcase({ onSelectProject }) {
     <section id="portfolio" className="py-24 px-6 relative">
       <div className="max-w-6xl mx-auto">
         
-        {/* Section Header */}
-        <div className="text-center mb-10">
-          <p className="text-xs font-heading font-semibold tracking-wider text-[#4A74A7] uppercase mb-2">
-            Portofolio &amp; Karya
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight font-heading">
-            Projek, Desain &amp; Prestasi
-          </h2>
-          <p className="text-neutral-400 text-sm mt-1.5 max-w-md mx-auto font-sans">
-            Karya aplikasi nyata, karya grafis &amp; pamflet, dokumen prestasi resmi, dan tools teknologi.
-          </p>
+        {/* Section Header (No eyebrow kicker) */}
+        <div className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#F0F6FC] tracking-[-0.025em] font-heading">
+              Projek, Desain &amp; Prestasi
+            </h2>
+            <p className="text-[#A9C1DC] text-sm mt-1.5 max-w-lg font-sans">
+              Karya aplikasi nyata, karya grafis dan pamflet, dokumen prestasi resmi, serta tools teknologi.
+            </p>
+          </div>
         </div>
 
-        {/* Tab Selector Capsule (Clean Minimalist Glass Pill) */}
-        <div className="flex justify-center mb-12">
-          <div className="inline-flex p-1.5 rounded-2xl sm:rounded-full bg-[#081426]/80 border border-[#4A74A7]/30 shadow-lg backdrop-blur-md flex-wrap justify-center gap-1">
+        {/* Tab Selector Capsule */}
+        <div className="flex justify-start md:justify-center mb-10">
+          <div role="tablist" aria-label="Kategori Portofolio" className="inline-flex p-1.5 rounded-2xl sm:rounded-full bg-[#0D1D35] border border-[#4A74A7]/30 flex-wrap justify-center gap-1">
             {tabsConfig.map((tab) => {
               const isActive = activeTab === tab.id;
               const TabIcon = tab.icon;
               return (
                 <button
                   key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
                   onClick={() => handleTabChange(tab.id)}
-                  className={`relative flex items-center gap-2 px-4 sm:px-5 py-2 rounded-xl sm:rounded-full text-xs font-medium font-heading transition-all duration-200 ${
-                    isActive ? 'text-white font-semibold shadow-md' : 'text-neutral-400 hover:text-white hover:bg-white/[0.04]'
+                  className={`relative flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl sm:rounded-full text-xs font-medium font-heading transition-colors duration-150 ${
+                    isActive ? 'text-[#F0F6FC] font-semibold' : 'text-[#A9C1DC] hover:text-[#F0F6FC]'
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="portfolio-tab-pill"
-                      className="absolute inset-0 bg-gradient-to-r from-[#142A44] to-[#4A74A7] rounded-xl sm:rounded-full shadow-[0_0_15px_rgba(74,116,167,0.45)] border border-[#4A74A7]"
-                      transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+                      className="absolute inset-0 bg-[#1A3558] rounded-xl sm:rounded-full border border-[#38bdf8]/50"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                     />
                   )}
-                  <TabIcon size={14} className="relative z-10" />
+                  <TabIcon size={14} className="relative z-10" aria-hidden="true" />
                   <span className="relative z-10">{tab.label}</span>
                 </button>
               );
@@ -374,8 +383,8 @@ export default function PortfolioShowcase({ onSelectProject }) {
                         </div>
                       )}
 
-                      <h3 className="text-xl sm:text-2xl font-extrabold text-white group-hover:text-[#38bdf8] transition-colors font-heading leading-snug">
-                        {proj.id === 'fertiflow' ? 'FertiFlow — Smart Irrigation System' : 'SangSmart — Agriculture Platform'}
+                      <h3 className="text-xl sm:text-2xl font-extrabold text-[#F0F6FC] group-hover:text-[#38bdf8] transition-colors font-heading leading-snug">
+                        {proj.id === 'fertiflow' ? 'FertiFlow: Smart Irrigation System' : 'SangSmart: Agriculture Platform'}
                       </h3>
 
                       {/* Concise 1-Line Tagline */}
@@ -754,32 +763,39 @@ export default function PortfolioShowcase({ onSelectProject }) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
+              transition={{ duration: 0.2 }}
+              className="fixed inset-0 z-50 bg-[#040B16]/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
               onClick={() => setSelectedCert(null)}
             >
               <motion.div
-                initial={{ scale: 0.95, opacity: 0 }}
+                role="dialog"
+                aria-modal="true"
+                aria-label={selectedCert.title}
+                initial={{ scale: 0.96, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0.95, opacity: 0 }}
+                exit={{ scale: 0.96, opacity: 0 }}
+                transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
                 onClick={(e) => e.stopPropagation()}
-                className="bg-[#081426] border border-[#4A74A7]/50 rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl flex flex-col"
+                className="bg-[#0B172A] border border-[#4A74A7]/50 rounded-2xl max-w-4xl w-full overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.85)] flex flex-col"
               >
                 {/* Modal Header */}
-                <div className="p-4 sm:px-6 sm:py-4 border-b border-[#DCEAF7]/10 flex items-center justify-between bg-[#081426]/90">
+                <div className="p-4 sm:px-6 sm:py-4 border-b border-[#4A74A7]/25 flex items-center justify-between bg-[#0B172A]">
                   <div>
                     <span className="px-2.5 py-1 rounded-md text-[10px] font-heading font-semibold bg-[#142A44] text-[#DCEAF7] border border-[#4A74A7]/40 uppercase tracking-wider">
                       {selectedCert.badge} &bull; {selectedCert.category}
                     </span>
-                    <h3 className="text-base sm:text-lg font-bold text-white mt-1.5 font-heading">
+                    <h3 className="text-base sm:text-lg font-bold text-[#F0F6FC] mt-1.5 font-heading">
                       {selectedCert.title}
                     </h3>
-                    <p className="text-xs text-neutral-400 mt-0.5 font-sans">{selectedCert.organizer} &bull; {selectedCert.date || selectedCert.year}</p>
+                    <p className="text-xs text-[#A9C1DC] mt-0.5 font-sans">{selectedCert.organizer} &bull; {selectedCert.date || selectedCert.year}</p>
                   </div>
                   <button
+                    type="button"
                     onClick={() => setSelectedCert(null)}
-                    className="p-2 rounded-xl bg-white/5 hover:bg-[#4A74A7] text-neutral-400 hover:text-white transition-colors"
+                    aria-label="Tutup pratinjau sertifikat"
+                    className="w-10 h-10 rounded-full bg-[#142A44] border border-[#4A74A7]/35 hover:border-[#38bdf8] text-[#A9C1DC] hover:text-[#F0F6FC] flex items-center justify-center transition-[color,border-color] duration-150"
                   >
-                    <X size={18} />
+                    <X size={18} aria-hidden="true" />
                   </button>
                 </div>
 

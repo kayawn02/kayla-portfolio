@@ -37,7 +37,7 @@ export const certificates = [
   },
   {
     id: "bootcamp-uiux-hima-astech-2025",
-    title: "Sertifikat Peserta — Bootcamp UI/UX Batch 1",
+    title: "Sertifikat Peserta: Bootcamp UI/UX Batch 1",
     event: "HIMA ASTECH Polinela",
     theme: "Dasar Desain Antarmuka, User Flow & Prototyping Figma",
     organizer: "HIMA ASTECH Politeknik Negeri Lampung",
@@ -55,7 +55,7 @@ export const certificates = [
   },
   {
     id: "panitia-innovation-4force-2026",
-    title: "Organizing Committee Member — Innovation 4Force",
+    title: "Organizing Committee Member: Innovation 4Force",
     event: "Innovation 4Force • Event Internasional",
     theme: "Tech and Creativity in Action: Engineering Smart Solutions for the Future",
     organizer: "Politeknik Negeri Lampung (DIKTISAINTEK BERDAMPAK)",
@@ -73,7 +73,7 @@ export const certificates = [
   },
   {
     id: "panitia-innovation-4force-sumbagsel-2025",
-    title: "Panitia Pelaksana — Innovation 4 Force Sumbagsel",
+    title: "Panitia Pelaksana: Innovation 4 Force Sumbagsel",
     event: "HMJ TI Polinela",
     theme: "Next Level of Technology and Creativity",
     organizer: "HMJ TI Politeknik Negeri Lampung",
@@ -91,7 +91,7 @@ export const certificates = [
   },
   {
     id: "peserta-lomba-poster-hibicom-2025",
-    title: "Peserta — Lomba Poster Ilmiah HIBICOM",
+    title: "Peserta: Lomba Poster Ilmiah HIBICOM",
     event: "HIBICOM Nasional",
     theme: "Cegah Stunting Sejak dalam Kandungan",
     organizer: "HIMDAN Fakultas Kesehatan dan Teknologi, Univ. Muhammadiyah Klaten",
@@ -109,7 +109,7 @@ export const certificates = [
   },
   {
     id: "peserta-webinar-kepenulisan-smart-2026",
-    title: "Peserta — Webinar Riset & Kepenulisan Ilmiah",
+    title: "Peserta: Webinar Riset & Kepenulisan Ilmiah",
     event: "UKM SMART Polinela",
     theme: "Mentransformasi Ide Menjadi Karya Tulis yang Solutif di Era Digital",
     organizer: "Bidang PKR UKM SMART Politeknik Negeri Lampung",

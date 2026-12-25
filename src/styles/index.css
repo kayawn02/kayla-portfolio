@@ -2,6 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -10,13 +15,48 @@
 
   body {
     background-color: #081426;
-    color: #f1f5f9;
+    color: #F0F6FC;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     overflow-x: hidden;
+    caret-color: #38bdf8;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Poppins', 'Inter', sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type='checkbox']:not(:disabled),
+  input[type='radio']:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  [role='tab']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: rgba(56, 189, 248, 0.28);
+    color: #F0F6FC;
   }
 
   /* Minimal Galaxy Blue Scrollbar */
@@ -73,90 +113,46 @@
   }
 }
 
-/* True Ultra-Modern Glassmorphism Cards */
+/* Elevated Navy Surface Cards (Border-first discipline, no blur stacking) */
 .card-glass {
-  background: rgba(20, 42, 68, 0.45);
-  border: 1px solid rgba(220, 234, 247, 0.1);
-  box-shadow: inset 0 1px 1px rgba(220, 234, 247, 0.08), 
-              0 12px 32px -8px rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  background: #0D1D35;
+  border: 1px solid rgba(74, 116, 167, 0.28);
   position: relative;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 200ms var(--ease-out), background-color 200ms var(--ease-out);
 }
 
 .card-glass:hover {
-  background: rgba(30, 58, 92, 0.6);
-  border-color: rgba(74, 116, 167, 0.55);
-  box-shadow: inset 0 1px 1px rgba(220, 234, 247, 0.15),
-              0 16px 36px -10px rgba(74, 116, 167, 0.32);
+  background: #112442;
+  border-color: rgba(56, 189, 248, 0.55);
 }
 
-/* Minimalist Tech Stack Glassmorphism Tile */
+/* Minimalist Tech Stack Tile */
 .tech-glass-tile {
-  background: rgba(20, 42, 68, 0.35);
-  border: 1px solid rgba(220, 234, 247, 0.08);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: inset 0 1px 0 rgba(220, 234, 247, 0.05),
-              0 8px 24px -6px rgba(0, 0, 0, 0.5);
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.3s ease,
-              background 0.3s ease,
-              box-shadow 0.3s ease;
+  background: #0D1D35;
+  border: 1px solid rgba(74, 116, 167, 0.24);
+  transition: transform 200ms var(--ease-out),
+              border-color 200ms var(--ease-out),
+              background-color 200ms var(--ease-out);
 }
 
 .tech-glass-tile:hover {
-  transform: translateY(-6px) scale(1.02);
-  background: rgba(30, 58, 92, 0.5);
-  border-color: rgba(74, 116, 167, 0.55);
-  box-shadow: inset 0 1px 1px rgba(220, 234, 247, 0.12),
-              0 14px 28px -6px rgba(74, 116, 167, 0.3);
+  transform: translateY(-4px);
+  background: #132849;
+  border-color: rgba(56, 189, 248, 0.55);
 }
 
-/* Interactive Cursor Animation on Every Card */
+/* Interactive Surface Tile */
 .card-interactive {
   position: relative;
   overflow: hidden;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), 
-              border-color 0.35s ease, 
-              box-shadow 0.35s ease,
-              background 0.35s ease;
-  transform-style: preserve-3d;
-  will-change: transform, box-shadow;
-}
-
-.card-interactive::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -150%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(220, 234, 247, 0.04) 40%,
-    rgba(74, 116, 167, 0.22) 50%,
-    rgba(220, 234, 247, 0.04) 60%,
-    transparent 100%
-  );
-  transform: skewX(-25deg);
-  pointer-events: none;
-  transition: left 0.75s ease-in-out;
-  z-index: 20;
+  transition: transform 220ms var(--ease-out),
+              border-color 220ms var(--ease-out),
+              background-color 220ms var(--ease-out);
 }
 
 .card-interactive:hover {
-  transform: translateY(-7px) scale(1.015);
-  border-color: rgba(74, 116, 167, 0.65);
-  box-shadow: 0 16px 36px -10px rgba(74, 116, 167, 0.35), 
-              0 0 1px 1px rgba(74, 116, 167, 0.45), 
-              inset 0 1px 2px rgba(220, 234, 247, 0.15);
-}
-
-.card-interactive:hover::before {
-  left: 200%;
+  transform: translateY(-3px);
+  border-color: rgba(56, 189, 248, 0.55);
 }
 
 .nav-glass {
