@@ -70,10 +70,10 @@ export default function Lanyard3D() {
 
     const cardGroup = new THREE.Group();
 
-    // Core Frame (Deep Galaxy Blue Metallic Bezel)
+    // Core Frame (Obsidian Metallic Bezel)
     const frameGeo = new THREE.BoxGeometry(cardW, cardH, cardThick);
     const frameMat = new THREE.MeshStandardMaterial({
-      color: 0x142A44,
+      color: 0x0e1613,
       metalness: 0.85,
       roughness: 0.2,
     });
@@ -372,10 +372,10 @@ export default function Lanyard3D() {
         title="Klik dan geser untuk mengayunkan ID Card 3D"
       />
 
-      {/* Floating Action Pill */}
-      <div className="absolute bottom-2 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#081426]/85 backdrop-blur-md border border-[#4A74A7]/40 text-[11px] text-[#DCEAF7] pointer-events-none shadow-lg font-heading">
-        <span className="w-2 h-2 rounded-full bg-[#4A74A7] animate-ping" />
-        <span>Tarik / ayunkan ID Card 3D dengan mouse</span>
+      {/* Subtle Interaction Hint */}
+      <div className="absolute bottom-2 flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#0e1613]/90 border border-[#ddfff6]/10 text-[11px] font-mono text-[#b7c4c0] pointer-events-none">
+        <span className="w-1.5 h-1.5 rounded-full bg-[#00e5c3] animate-pulse" />
+        <span>Tarik / ayunkan ID Card 3D</span>
       </div>
     </div>
   );

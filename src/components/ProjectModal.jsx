@@ -68,17 +68,17 @@ export default function ProjectModal({ project, isOpen = true, onClose }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.97 }}
             transition={{ duration: 0.24, ease: [0.23, 1, 0.32, 1] }}
-            className="fixed inset-x-4 top-[4%] bottom-[4%] md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:max-w-2xl md:w-full z-50 overflow-y-auto rounded-2xl bg-[#0B172A] border border-[#4A74A7]/40 shadow-[0_24px_60px_rgba(0,0,0,0.85)]"
+            className="fixed inset-x-4 top-[4%] bottom-[4%] md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:max-w-2xl md:w-full z-50 overflow-y-auto rounded-[12px] bg-[#0e1613] border border-[#00e5c3]/35 shadow-[0_24px_60px_rgba(0,0,0,0.85)]"
           >
             {/* Header Bar */}
-            <div className="sticky top-0 bg-[#0B172A] border-b border-[#4A74A7]/25 px-6 py-4 flex items-center justify-between z-10">
-              <span className="text-xs font-heading font-semibold text-[#38bdf8] tracking-wide">
+            <div className="sticky top-0 bg-[#0a0d0c] border-b border-[#ddfff6]/[0.09] px-6 py-4 flex items-center justify-between z-10">
+              <span className="text-xs font-mono text-[#00e5c3] tracking-wider uppercase">
                 Detail Studi Kasus
               </span>
               <button
                 type="button"
                 onClick={onClose}
-                className="w-10 h-10 rounded-full bg-[#142A44] border border-[#4A74A7]/35 flex items-center justify-center text-[#A9C1DC] hover:text-[#F0F6FC] hover:border-[#38bdf8] transition-[color,border-color] duration-150"
+                className="w-10 h-10 rounded-[8px] bg-[#0e1613] border border-[#ddfff6]/[0.12] flex items-center justify-center text-[#899792] hover:text-[#f1f7f5] hover:border-[#00e5c3] transition-[color,border-color] duration-150"
                 aria-label="Tutup detail projek"
               >
                 <X size={16} aria-hidden="true" />

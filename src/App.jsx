@@ -19,15 +19,10 @@ export default function App() {
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 100,
+    stiffness: 120,
     damping: 30,
     restDelta: 0.001,
   });
-
-  const handleOpenProject = (project) => {
-    setActiveProject(project);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
 
   const handleCloseProject = () => {
     setActiveProject(null);
@@ -35,26 +30,25 @@ export default function App() {
 
   return (
     <>
-      {/* 1. Clean Loading Screen on initial visit */}
       <AnimatePresence mode="wait">
         {loading && <Preloader onComplete={() => setLoading(false)} />}
       </AnimatePresence>
 
-      <div className="relative min-h-screen bg-[#081426] text-[#DCEAF7] font-sans antialiased selection:bg-[#4A74A7]/40 selection:text-white overflow-x-hidden ambient-glow">
+      <div className="relative min-h-screen bg-[#0a0d0c] text-[#f1f7f5] font-sans antialiased selection:bg-[#00e5c3]/25 selection:text-[#f1f7f5] overflow-x-hidden">
         
-        {/* Top Scroll Progress Bar */}
+        {/* Top Scroll Progress Line */}
         <motion.div
-          className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#142A44] via-[#4A74A7] to-[#DCEAF7] z-[60] origin-left shadow-[0_0_10px_rgba(74,116,167,0.8)]"
+          className="fixed top-0 left-0 right-0 h-[2px] bg-[#00e5c3] z-[60] origin-left"
           style={{ scaleX }}
         />
 
-        {/* Modern Cosmic Galaxy Blue Background with Star Particles & Meteors */}
+        {/* Ambient Obsidian-Emerald Grid Background */}
         <GalaxyBackground />
 
-        {/* Fixed Navigation */}
+        {/* Fixed Top Navbar */}
         <Navbar onNavigate={handleCloseProject} />
 
-        {/* Main Content Sections or Dedicated Full-Page Project View */}
+        {/* Main Content */}
         <AnimatePresence mode="wait">
           {activeProject ? (
             <ProjectPage
@@ -75,9 +69,7 @@ export default function App() {
           )}
         </AnimatePresence>
 
-        {/* Footer */}
         <Footer />
-
       </div>
     </>
   );

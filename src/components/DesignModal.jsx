@@ -34,15 +34,15 @@ export default function DesignModal({ design, onClose }) {
           exit={{ scale: 0.96, opacity: 0, y: 16 }}
           transition={{ duration: 0.24, ease: [0.23, 1, 0.32, 1] }}
           onClick={(e) => e.stopPropagation()}
-          className="bg-[#0B172A] border border-[#4A74A7]/40 rounded-2xl max-w-4xl w-full overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.85)] my-8 max-h-[90vh] flex flex-col relative"
+          className="bg-[#0e1613] border border-[#00e5c3]/35 rounded-[12px] max-w-4xl w-full overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.85)] my-8 max-h-[90vh] flex flex-col relative"
         >
           {/* Modal Header */}
-          <div className="p-5 sm:p-6 border-b border-[#4A74A7]/25 flex items-center justify-between bg-[#0B172A] shrink-0">
+          <div className="p-5 sm:p-6 border-b border-[#ddfff6]/[0.09] flex items-center justify-between bg-[#0a0d0c] shrink-0">
             <div className="flex items-center gap-3">
-              <span className="px-3 py-1 rounded-md text-xs font-heading font-semibold bg-[#142A44] border border-[#4A74A7]/40 text-[#DCEAF7]">
+              <span className="px-3 py-1 rounded-md text-xs font-mono bg-[#00e5c3]/10 border border-[#00e5c3]/30 text-[#00e5c3]">
                 {design.category}
               </span>
-              <span className="text-xs text-[#A9C1DC] font-mono tabular-nums">
+              <span className="text-xs text-[#899792] font-mono tabular-nums">
                 {design.year}
               </span>
             </div>
@@ -50,7 +50,7 @@ export default function DesignModal({ design, onClose }) {
               type="button"
               onClick={onClose}
               aria-label="Tutup pratinjau desain"
-              className="w-10 h-10 rounded-full bg-[#142A44] border border-[#4A74A7]/35 hover:border-[#38bdf8] text-[#A9C1DC] hover:text-[#F0F6FC] flex items-center justify-center transition-[color,border-color] duration-150"
+              className="w-10 h-10 rounded-[8px] bg-[#0e1613] border border-[#ddfff6]/[0.12] hover:border-[#00e5c3] text-[#899792] hover:text-[#f1f7f5] flex items-center justify-center transition-[color,border-color] duration-150"
             >
               <X size={18} aria-hidden="true" />
             </button>

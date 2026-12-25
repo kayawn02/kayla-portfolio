@@ -22,22 +22,25 @@ export default function Experience() {
   };
 
   return (
-    <section id="experience" className="py-24 px-6 relative overflow-hidden">
-      <div className="max-w-5xl mx-auto space-y-12 relative z-10">
+    <section id="experience" className="py-24 px-5 sm:px-8 relative overflow-hidden">
+      <div className="max-w-[1260px] mx-auto space-y-12 relative z-10">
         
-        {/* Section Header (No eyebrow kicker, left-aligned editorial contrast with Portfolio) */}
-        <div className="max-w-xl">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#F0F6FC] tracking-[-0.025em] font-heading">
-            Pengalaman &amp; Milestone
+        {/* Section Header (daffaputra.id Mono Eyebrow + Sora Display) */}
+        <div className="space-y-2 max-w-2xl">
+          <p className="font-mono text-[11px] tracking-[0.23em] uppercase text-[#00e5c3]">
+            03 / PENGALAMAN
+          </p>
+          <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.05em] leading-[1.02] text-[#f1f7f5] font-heading">
+            Pengalaman &amp; <span className="text-[#00e5c3]">Milestone</span>
           </h2>
-          <p className="text-[#A9C1DC] text-sm mt-2 font-sans">
+          <p className="text-[#899792] text-sm font-sans">
             Jejak peran kepemimpinan organisasi, instruktur desain antarmuka, dan rekayasa perangkat lunak.
           </p>
         </div>
 
         {/* Interactive Orbital Timeline Track */}
-        <div className="relative py-4 max-w-2xl mx-auto">
-          <div className="absolute top-1/2 left-8 right-8 -translate-y-1/2 h-[2px] bg-[#1E3B60] z-0" />
+        <div className="relative py-4 max-w-3xl mx-auto">
+          <div className="absolute top-1/2 left-8 right-8 -translate-y-1/2 h-[1px] bg-[#ddfff6]/[0.12] z-0" />
 
           <div className="relative z-10 flex items-center justify-between">
             {experiences.map((exp, idx) => {
@@ -61,7 +64,7 @@ export default function Experience() {
                     {isActive && (
                       <motion.div
                         layoutId="activeTimelineRing"
-                        className="absolute -inset-2 rounded-full border border-[#38bdf8]"
+                        className="absolute -inset-2 rounded-full border border-[#00e5c3]/60"
                         transition={{ type: 'spring', stiffness: 360, damping: 30 }}
                       />
                     )}
@@ -69,8 +72,8 @@ export default function Experience() {
                     <div
                       className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center transition-[background-color,border-color,color,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${
                         isActive
-                          ? 'bg-[#38bdf8] text-[#081426] scale-105 border-2 border-[#F0F6FC]'
-                          : 'bg-[#0D1D35] border border-[#4A74A7]/35 text-[#A9C1DC] group-hover:text-[#F0F6FC] group-hover:border-[#38bdf8]/60'
+                          ? 'bg-[#00e5c3] text-[#06201b] scale-105'
+                          : 'bg-[#0e1613] border border-[#ddfff6]/[0.12] text-[#899792] group-hover:text-[#f1f7f5] group-hover:border-[#00e5c3]/50'
                       }`}
                     >
                       <NodeIcon size={isActive ? 20 : 18} aria-hidden="true" />
@@ -79,13 +82,13 @@ export default function Experience() {
 
                   <div className="mt-3 text-center">
                     <span
-                      className={`text-xs font-heading font-bold tabular-nums transition-colors duration-150 ${
-                        isActive ? 'text-[#38bdf8]' : 'text-[#A9C1DC] group-hover:text-[#F0F6FC]'
+                      className={`text-xs font-mono font-bold tabular-nums transition-colors duration-150 ${
+                        isActive ? 'text-[#00e5c3]' : 'text-[#b7c4c0] group-hover:text-[#f1f7f5]'
                       }`}
                     >
                       {exp.period.split(' ')[0]}
                     </span>
-                    <p className="text-[11px] text-[#7A97B8] font-sans hidden sm:block">
+                    <p className="text-[11px] text-[#899792] font-sans hidden sm:block mt-0.5">
                       {exp.navLabel}
                     </p>
                   </div>
@@ -104,18 +107,21 @@ export default function Experience() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
-              className="rounded-2xl border border-[#4A74A7]/35 bg-[#0D1D35] p-6 sm:p-10 relative overflow-hidden"
+              className="rounded-[10px] border border-[#ddfff6]/[0.09] bg-[#0e1613]/85 p-6 sm:p-10 relative overflow-hidden"
             >
               <div className="grid md:grid-cols-12 gap-8 items-center relative z-10">
                 
                 {/* Left Side: Icon & Period (4 cols) */}
-                <div className="md:col-span-4 flex flex-col items-center md:items-start text-center md:text-left space-y-4 border-b md:border-b-0 md:border-r border-[#4A74A7]/25 pb-6 md:pb-0 md:pr-8">
-                  <div className="w-14 h-14 rounded-xl bg-[#142A44] border border-[#38bdf8]/40 flex items-center justify-center text-[#38bdf8]">
-                    <CurrentIcon size={24} aria-hidden="true" />
+                <div className="md:col-span-4 flex flex-col items-center md:items-start text-center md:text-left space-y-4 border-b md:border-b-0 md:border-r border-[#ddfff6]/[0.08] pb-6 md:pb-0 md:pr-8">
+                  <div className="w-12 h-12 rounded-[8px] bg-[#0a0d0c] border border-[#00e5c3]/35 flex items-center justify-center text-[#00e5c3]">
+                    <CurrentIcon size={22} aria-hidden="true" />
                   </div>
 
                   <div>
-                    <span className="text-2xl sm:text-3xl font-black font-heading text-[#F0F6FC] tracking-tight tabular-nums">
+                    <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#899792] block mb-1">
+                      Periode
+                    </span>
+                    <span className="text-2xl sm:text-3xl font-bold font-heading text-[#f1f7f5] tracking-tight tabular-nums">
                       {currentExp.period}
                     </span>
                   </div>
@@ -124,15 +130,15 @@ export default function Experience() {
                 {/* Right Side: Role Details & Impact (8 cols) */}
                 <div className="md:col-span-8 space-y-4 text-left">
                   <div>
-                    <h3 className="text-xl sm:text-2xl font-bold font-heading text-[#F0F6FC] leading-snug">
+                    <h3 className="text-xl sm:text-2xl font-bold font-heading text-[#f1f7f5] leading-snug">
                       {currentExp.role}
                     </h3>
-                    <p className="text-sm font-sans font-medium text-[#38bdf8] mt-1">
+                    <p className="text-sm font-mono text-[#00e5c3] mt-1">
                       {currentExp.organization} &middot; {currentExp.institution}
                     </p>
                   </div>
 
-                  <p className="text-sm text-[#A9C1DC] font-sans leading-relaxed max-w-[65ch]">
+                  <p className="text-sm text-[#b7c4c0] font-sans leading-relaxed max-w-[65ch]">
                     {currentExp.summary}
                   </p>
 
@@ -140,22 +146,22 @@ export default function Experience() {
                     {currentExp.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-3 py-1 rounded-lg text-xs font-heading font-medium text-[#DCEAF7] bg-[#081426] border border-[#4A74A7]/30"
+                        className="px-3 py-1 rounded-[6px] text-xs font-mono text-[#b7c4c0] bg-[#0a0d0c] border border-[#ddfff6]/[0.08]"
                       >
                         {tag}
                       </span>
                     ))}
                   </div>
 
-                  <div className="pt-4 border-t border-[#4A74A7]/20 flex items-center justify-between text-xs font-heading">
-                    <span className="text-[#7A97B8] tabular-nums">
-                      Milestone {activeIndex + 1} dari {experiences.length}
+                  <div className="pt-4 border-t border-[#ddfff6]/[0.07] flex items-center justify-between text-xs font-mono">
+                    <span className="text-[#899792] tabular-nums">
+                      {String(activeIndex + 1).padStart(2, '0')} / {String(experiences.length).padStart(2, '0')}
                     </span>
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
                         onClick={handlePrev}
-                        className="w-11 h-11 rounded-xl bg-[#081426] border border-[#4A74A7]/35 hover:border-[#38bdf8] text-[#F0F6FC] flex items-center justify-center transition-[border-color,transform] duration-150 active:scale-[0.95]"
+                        className="w-11 h-11 rounded-[8px] bg-[#0a0d0c] border border-[#ddfff6]/[0.1] hover:border-[#00e5c3]/50 text-[#f1f7f5] hover:text-[#00e5c3] flex items-center justify-center transition-[border-color,color,transform] duration-150 active:scale-[0.95]"
                         aria-label="Milestone sebelumnya"
                         title="Milestone sebelumnya"
                       >
@@ -164,7 +170,7 @@ export default function Experience() {
                       <button
                         type="button"
                         onClick={handleNext}
-                        className="w-11 h-11 rounded-xl bg-[#081426] border border-[#4A74A7]/35 hover:border-[#38bdf8] text-[#F0F6FC] flex items-center justify-center transition-[border-color,transform] duration-150 active:scale-[0.95]"
+                        className="w-11 h-11 rounded-[8px] bg-[#0a0d0c] border border-[#ddfff6]/[0.1] hover:border-[#00e5c3]/50 text-[#f1f7f5] hover:text-[#00e5c3] flex items-center justify-center transition-[border-color,color,transform] duration-150 active:scale-[0.95]"
                         aria-label="Milestone berikutnya"
                         title="Milestone berikutnya"
                       >

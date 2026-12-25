@@ -11,11 +11,11 @@ import {
   Palette,
   ShieldCheck,
   Zap,
-  ArrowRight
+  ArrowUpRight
 } from 'lucide-react';
 import { projects } from '../data/projects';
 import { certificates, achievements } from '../data/certificates';
-import { designs, designCategories } from '../data/designs';
+import { designs } from '../data/designs';
 import DesignModal from './DesignModal';
 import ProjectModal from './ProjectModal';
 import GraphicDesignShowcase from './GraphicDesignShowcase';
@@ -54,22 +54,24 @@ const toolLogoMap = {
   'VS Code': VSCodeLogo,
 };
 
-// Clean Tools Stack (Visual-First, Simple, Modern)
-const myTechTools = [
-  { name: 'Figma', Logo: FigmaLogo, glow: 'rgba(162, 89, 255, 0.45)', border: 'hover:border-purple-500/50' },
-  { name: 'Canva', Logo: CanvaLogo, glow: 'rgba(125, 42, 232, 0.45)', border: 'hover:border-purple-400/50' },
-  { name: 'Flutter', Logo: FlutterLogo, glow: 'rgba(2, 117, 194, 0.45)', border: 'hover:border-sky-500/50' },
-  { name: 'Dart', Logo: DartLogo, glow: 'rgba(0, 180, 171, 0.45)', border: 'hover:border-teal-500/50' },
-  { name: 'ESP32', Logo: Esp32Logo, glow: 'rgba(239, 68, 68, 0.45)', border: 'hover:border-red-500/50' },
-  { name: 'Arduino', Logo: ArduinoLogo, glow: 'rgba(0, 151, 157, 0.45)', border: 'hover:border-teal-500/50' },
-  { name: 'HTML5', Logo: Html5Logo, glow: 'rgba(241, 101, 41, 0.45)', border: 'hover:border-orange-500/50' },
-  { name: 'CSS3', Logo: Css3Logo, glow: 'rgba(41, 101, 241, 0.45)', border: 'hover:border-blue-500/50' },
-  { name: 'Tailwind CSS', Logo: TailwindLogo, glow: 'rgba(56, 189, 248, 0.45)', border: 'hover:border-sky-400/50' },
-  { name: 'WordPress', Logo: WordPressLogo, glow: 'rgba(33, 117, 155, 0.45)', border: 'hover:border-blue-600/50' },
-  { name: 'Firebase', Logo: FirebaseLogo, glow: 'rgba(245, 124, 0, 0.45)', border: 'hover:border-amber-500/50' },
-  { name: 'Git', Logo: GitLogo, glow: 'rgba(240, 80, 50, 0.45)', border: 'hover:border-red-500/50' },
-  { name: 'GitHub', Logo: GitHubLogo, glow: 'rgba(255, 255, 255, 0.35)', border: 'hover:border-white/50' },
-  { name: 'VS Code', Logo: VSCodeLogo, glow: 'rgba(0, 122, 204, 0.45)', border: 'hover:border-blue-500/50' },
+const leftTechTools = [
+  { name: 'Figma', role: 'UI/UX & Prototyping', Logo: FigmaLogo },
+  { name: 'Canva', role: 'Graphic & Social Media', Logo: CanvaLogo },
+  { name: 'Flutter', role: 'Cross-platform Mobile', Logo: FlutterLogo },
+  { name: 'Dart', role: 'Mobile Language', Logo: DartLogo },
+  { name: 'ESP32', role: 'IoT Microcontroller', Logo: Esp32Logo },
+  { name: 'Arduino', role: 'Embedded Firmware', Logo: ArduinoLogo },
+  { name: 'HTML5', role: 'Web Structure', Logo: Html5Logo },
+];
+
+const rightTechTools = [
+  { name: 'CSS3', role: 'Visual Styling', Logo: Css3Logo },
+  { name: 'Tailwind CSS', role: 'Utility CSS Framework', Logo: TailwindLogo },
+  { name: 'WordPress', role: 'CMS Platform', Logo: WordPressLogo },
+  { name: 'Firebase', role: 'Realtime Database', Logo: FirebaseLogo },
+  { name: 'Git', role: 'Version Control', Logo: GitLogo },
+  { name: 'GitHub', role: 'Code Collaboration', Logo: GitHubLogo },
+  { name: 'VS Code', role: 'Primary Editor', Logo: VSCodeLogo },
 ];
 
 const tabsConfig = [
@@ -87,8 +89,8 @@ const certCategories = [
   'Kepanitiaan & Organisasi'
 ];
 
-// Interactive 3D Holographic Certificate Card (Antimainstream, Parallax Depth, Minimalist Text)
-function CertificateCard3D({ cert, idx, onSelect }) {
+// Interactive 3D Holographic Certificate Card
+function CertificateCard3D({ cert, onSelect }) {
   const cardRef = useRef(null);
   const [rotate, setRotate] = useState({ x: 0, y: 0 });
   const [glare, setGlare] = useState({ x: 50, y: 50, opacity: 0 });
@@ -102,14 +104,14 @@ function CertificateCard3D({ cert, idx, onSelect }) {
     const centerX = rect.width / 2;
     const centerY = rect.height / 2;
 
-    const rotateX = ((centerY - y) / centerY) * 11;
-    const rotateY = ((x - centerX) / centerX) * 11;
+    const rotateX = ((centerY - y) / centerY) * 10;
+    const rotateY = ((x - centerX) / centerX) * 10;
 
     setRotate({ x: rotateX, y: rotateY });
     setGlare({
       x: (x / rect.width) * 100,
       y: (y / rect.height) * 100,
-      opacity: 0.35,
+      opacity: 0.3,
     });
   };
 
@@ -139,115 +141,98 @@ function CertificateCard3D({ cert, idx, onSelect }) {
           rotateY: rotate.y,
         }}
         transition={{ type: 'spring', stiffness: 350, damping: 25 }}
-        style={{
-          transformStyle: 'preserve-3d',
-        }}
-        className={`group relative rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer transition-colors duration-200 select-none ${
+        style={{ transformStyle: 'preserve-3d' }}
+        className={`group relative rounded-[10px] overflow-hidden flex flex-col justify-between cursor-pointer transition-colors duration-200 select-none bg-[#0e1613]/85 ${
           isTopAward
-            ? 'border border-[#38bdf8]/50 hover:border-[#38bdf8] bg-[#0D1D35]'
-            : 'border border-[#4A74A7]/30 hover:border-[#38bdf8]/60 bg-[#0D1D35]'
+            ? 'border border-[#00e5c3]/45 hover:border-[#00e5c3]'
+            : 'border border-[#ddfff6]/[0.09] hover:border-[#00e5c3]/45'
         }`}
       >
-        {/* Dynamic Holographic Glare Sheen Sweep */}
+        {/* Dynamic Holographic Glare Sheen */}
         <div
           className="absolute inset-0 pointer-events-none z-30 transition-opacity duration-300"
           style={{
             opacity: glare.opacity,
-            background: `radial-gradient(circle at ${glare.x}% ${glare.y}%, rgba(220, 234, 247, 0.35) 0%, rgba(56, 189, 248, 0.15) 30%, transparent 70%)`,
+            background: `radial-gradient(circle at ${glare.x}% ${glare.y}%, rgba(99, 246, 220, 0.32) 0%, rgba(0, 229, 195, 0.12) 32%, transparent 70%)`,
           }}
         />
 
-        {/* Top Edge Animated Shimmer Beam */}
+        {/* Certificate Visual Frame */}
         <div
-          className={`absolute top-0 left-0 right-0 h-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20 ${
-            isTopAward
-              ? 'bg-gradient-to-r from-transparent via-[#38bdf8] to-transparent'
-              : 'bg-gradient-to-r from-transparent via-[#4A74A7] to-transparent'
-          }`}
-        />
-
-        {/* 3D Certificate Visual Frame with Floating translateZ */}
-        <div
-          className="relative h-52 sm:h-56 w-full bg-[#050c18] overflow-hidden flex items-center justify-center p-3.5 border-b border-[#DCEAF7]/5"
+          className="relative h-52 sm:h-56 w-full bg-[#101a17] overflow-hidden flex items-center justify-center p-3.5 border-b border-[#ddfff6]/[0.07]"
           style={{ transform: 'translateZ(20px)' }}
         >
           <img
             src={cert.thumbnail}
             alt={cert.title}
-            className="max-h-full max-w-full object-contain rounded-lg filter drop-shadow-md group-hover:scale-105 transition-transform duration-500"
+            className="max-h-full max-w-full object-contain rounded-md group-hover:scale-[1.04] transition-transform duration-300"
             loading="lazy"
           />
 
-          {/* Hover View Fullscreen Icon */}
-          <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-[2px]">
-            <span className="px-4 py-1.5 rounded-full bg-gradient-to-r from-[#142A44] to-[#4A74A7] text-white text-xs font-semibold flex items-center gap-1.5 shadow-lg font-heading border border-[#38bdf8]/50">
-              <Eye size={14} />
+          <div className="absolute inset-0 bg-[#080d0c]/60 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+            <span className="px-4 py-1.5 rounded-[8px] bg-[#00e5c3] text-[#06201b] text-xs font-semibold flex items-center gap-1.5 font-heading">
+              <Eye size={14} aria-hidden="true" />
               <span>Lihat Dokumen Asli</span>
             </span>
           </div>
 
-          {/* Floating Badges */}
           <div
             className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none"
             style={{ transform: 'translateZ(30px)' }}
           >
             <span
-              className={`px-2.5 py-1 rounded-md text-[10px] font-heading font-semibold tracking-wide uppercase border backdrop-blur-md shadow-sm ${
+              className={`px-2.5 py-1 rounded-md text-[10px] font-mono uppercase tracking-wider border ${
                 isTopAward
-                  ? 'bg-[#142A44] text-[#DCEAF7] border-[#38bdf8]/50'
-                  : 'bg-[#081426]/90 text-neutral-200 border-[#4A74A7]/30'
+                  ? 'bg-[#080d0c]/90 text-[#00e5c3] border-[#00e5c3]/45'
+                  : 'bg-[#080d0c]/90 text-[#b7c4c0] border-[#ddfff6]/15'
               }`}
             >
               {cert.badge}
             </span>
-            <span className="px-2 py-0.5 rounded text-[10px] font-heading font-medium text-neutral-300 bg-[#081426]/80 border border-white/10 backdrop-blur-md">
+            <span className="px-2 py-0.5 rounded text-[10px] font-mono text-[#b7c4c0] bg-[#080d0c]/85 border border-[#ddfff6]/10 tabular-nums">
               {cert.year}
             </span>
           </div>
         </div>
 
-        {/* Minimal Information Body */}
-        <div
-          className="p-5 space-y-1.5"
-          style={{ transform: 'translateZ(15px)' }}
-        >
-          <h4 className="text-base font-bold text-white group-hover:text-[#38bdf8] transition-colors line-clamp-1 leading-snug font-heading">
+        {/* Minimal Info */}
+        <div className="p-5 space-y-1.5" style={{ transform: 'translateZ(15px)' }}>
+          <h4 className="text-base font-bold text-[#f1f7f5] group-hover:text-[#00e5c3] transition-colors line-clamp-1 leading-snug font-heading">
             {cert.title}
           </h4>
-          <p className="text-xs text-neutral-400 line-clamp-1 font-medium font-sans">
+          <p className="text-xs text-[#899792] line-clamp-1 font-sans">
             {cert.event || cert.organizer}
           </p>
-          <div className="flex items-center gap-1.5 text-[11px] text-neutral-400 font-heading pt-0.5">
-            <ShieldCheck size={13} className="text-[#38bdf8] shrink-0" />
+          <div className="flex items-center gap-1.5 text-[11px] text-[#b7c4c0] font-mono pt-0.5">
+            <ShieldCheck size={13} className="text-[#00e5c3] shrink-0" aria-hidden="true" />
             <span className="truncate">{cert.level}</span>
           </div>
         </div>
 
-        {/* Card Footer Action */}
+        {/* Card Footer */}
         <div
-          className="p-5 pt-3 border-t border-white/5 flex items-center justify-between text-xs"
+          className="p-5 pt-3 border-t border-[#ddfff6]/[0.06] flex items-center justify-between text-xs"
           style={{ transform: 'translateZ(10px)' }}
         >
-          <span className="text-[11px] text-neutral-500 font-heading">
+          <span className="text-[11px] text-[#899792] font-mono">
             {cert.category}
           </span>
-          <span className="text-[#38bdf8] font-semibold group-hover:translate-x-1 transition-transform flex items-center gap-1 shrink-0 font-heading">
+          <span className="text-[#00e5c3] font-semibold flex items-center gap-1 shrink-0 font-heading">
             <span>Perbesar</span>
-            <span>&rarr;</span>
+            <ArrowUpRight size={13} aria-hidden="true" />
           </span>
         </div>
-    </motion.div>
-  </div>
+      </motion.div>
+    </div>
   );
 }
 
-export default function PortfolioShowcase({ onSelectProject }) {
+export default function PortfolioShowcase() {
   const [activeTab, setActiveTab] = useState('Projects');
   const [modalProject, setModalProject] = useState(null);
   const [selectedCert, setSelectedCert] = useState(null);
   const [selectedDesign, setSelectedDesign] = useState(null);
   const [activeCertCategory, setActiveCertCategory] = useState('Semua');
-  const [activeDesignCategory, setActiveDesignCategory] = useState('Semua');
 
   const handleTabChange = (tabId) => {
     playNavClickSound();
@@ -267,29 +252,30 @@ export default function PortfolioShowcase({ onSelectProject }) {
     (c) => activeCertCategory === 'Semua' || c.category === activeCertCategory
   );
 
-  const filteredDesigns = designs.filter(
-    (d) => activeDesignCategory === 'Semua' || d.category === activeDesignCategory
-  );
-
   return (
-    <section id="portfolio" className="py-24 px-6 relative">
-      <div className="max-w-6xl mx-auto">
+    <section id="portfolio" className="py-24 px-5 sm:px-8 relative">
+      <div className="max-w-[1260px] mx-auto">
         
-        {/* Section Header (No eyebrow kicker) */}
-        <div className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#F0F6FC] tracking-[-0.025em] font-heading">
-              Projek, Desain &amp; Prestasi
+        {/* Section Header (daffaputra.id Style) */}
+        <div className="mb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="space-y-2">
+            <p className="font-mono text-[11px] tracking-[0.23em] uppercase text-[#00e5c3]">
+              02 / WORK &amp; PORTOFOLIO
+            </p>
+            <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.05em] leading-[1.02] text-[#f1f7f5] font-heading">
+              Projek, Desain &amp; <span className="text-[#00e5c3]">Prestasi</span>
             </h2>
-            <p className="text-[#A9C1DC] text-sm mt-1.5 max-w-lg font-sans">
+            <p className="text-[#899792] text-sm max-w-lg font-sans">
               Karya aplikasi nyata, karya grafis dan pamflet, dokumen prestasi resmi, serta tools teknologi.
             </p>
           </div>
-        </div>
 
-        {/* Tab Selector Capsule */}
-        <div className="flex justify-start md:justify-center mb-10">
-          <div role="tablist" aria-label="Kategori Portofolio" className="inline-flex p-1.5 rounded-2xl sm:rounded-full bg-[#0D1D35] border border-[#4A74A7]/30 flex-wrap justify-center gap-1">
+          {/* Segmented Architectural Tab Bar */}
+          <div
+            role="tablist"
+            aria-label="Kategori Portofolio"
+            className="inline-flex p-1 rounded-[10px] bg-[#0e1613] border border-[#ddfff6]/[0.09] flex-wrap gap-1 self-start lg:self-auto"
+          >
             {tabsConfig.map((tab) => {
               const isActive = activeTab === tab.id;
               const TabIcon = tab.icon;
@@ -300,14 +286,14 @@ export default function PortfolioShowcase({ onSelectProject }) {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => handleTabChange(tab.id)}
-                  className={`relative flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl sm:rounded-full text-xs font-medium font-heading transition-colors duration-150 ${
-                    isActive ? 'text-[#F0F6FC] font-semibold' : 'text-[#A9C1DC] hover:text-[#F0F6FC]'
+                  className={`relative flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-[7px] text-xs font-medium font-heading transition-colors duration-150 ${
+                    isActive ? 'text-[#06201b] font-semibold' : 'text-[#899792] hover:text-[#f1f7f5]'
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="portfolio-tab-pill"
-                      className="absolute inset-0 bg-[#1A3558] rounded-xl sm:rounded-full border border-[#38bdf8]/50"
+                      className="absolute inset-0 bg-[#00e5c3] rounded-[7px]"
                       transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                     />
                   )}
@@ -323,437 +309,406 @@ export default function PortfolioShowcase({ onSelectProject }) {
         <div className="relative min-h-[480px]">
           <AnimatePresence>
             
-            {/* ===================== PROJECTS TAB (DYNAMIC 3D TILT & EYE-CATCHING MINIMALIST) ===================== */}
+            {/* ===================== PROJECTS TAB (daffaputra.id 2-Column Showcase) ===================== */}
             {activeTab === 'Projects' && (
               <motion.div
                 key="projects"
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.25 }}
-                className="grid md:grid-cols-2 gap-8"
+                transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
+                className="grid md:grid-cols-2 gap-7"
               >
                 {projects.map((proj, idx) => (
-                  <motion.div
+                  <div
                     key={proj.id}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ type: 'spring', stiffness: 140, damping: 18, delay: idx * 0.08 }}
-                    whileHover={{ y: -8, scale: 1.015 }}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`Buka detail projek ${proj.title}`}
                     onClick={() => setModalProject(proj)}
-                  className="rounded-3xl border border-[#4A74A7]/30 hover:border-[#38bdf8] bg-gradient-to-b from-[#142A44]/80 via-[#0e1d32]/90 to-[#081426]/95 backdrop-blur-xl overflow-hidden flex flex-col justify-between transition-all duration-300 shadow-2xl group cursor-pointer select-none relative"
-                >
-                  {/* Top Edge Animated Shimmer Beam */}
-                  <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#38bdf8] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20" />
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setModalProject(proj);
+                      }
+                    }}
+                    className="dp-card overflow-hidden flex flex-col justify-between group cursor-pointer select-none"
+                  >
+                    <div>
+                      {/* Top Preview Thumbnail Well (#101a17) */}
+                      <div className="relative h-60 sm:h-64 w-full bg-[#101a17] overflow-hidden flex items-center justify-center border-b border-[#ddfff6]/[0.07] p-5">
+                        <img
+                          src={proj.thumbnail}
+                          alt={proj.title}
+                          className="w-full h-full object-contain transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.04]"
+                        />
 
-                  <div>
-                    {/* Visual Mockup Frame with Interactive Hover Zoom */}
-                    <div className="relative h-56 sm:h-60 w-full bg-[#050c18] overflow-hidden flex items-center justify-center border-b border-[#DCEAF7]/5 p-4">
-                      <img
-                        src={proj.thumbnail}
-                        alt={proj.title}
-                        className="w-full h-full object-contain filter drop-shadow-xl transition-transform duration-500 group-hover:scale-105"
-                      />
-                      
-                      {/* Floating Glass Badges in Image Header */}
-                      <div className="absolute top-3.5 left-4 right-4 flex items-center justify-between pointer-events-none">
-                        <span className="px-3 py-1 rounded-full text-xs font-heading font-semibold uppercase bg-[#081426]/90 text-[#DCEAF7] border border-[#4A74A7]/40 backdrop-blur-md shadow-md">
-                          {proj.category}
-                        </span>
-                        <span className="px-2.5 py-1 rounded-full text-xs font-heading font-semibold text-[#DCEAF7] bg-[#081426]/85 border border-[#4A74A7]/30 backdrop-blur-md">
-                          {proj.year}
-                        </span>
-                      </div>
-
-                      {/* Hover Overlay Hint */}
-                      <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-[2px]">
-                        <span className="px-4 py-2 rounded-full bg-gradient-to-r from-[#142A44] to-[#4A74A7] text-white text-xs font-heading font-semibold flex items-center gap-2 shadow-xl scale-95 group-hover:scale-100 transition-transform border border-[#38bdf8]/50">
-                          <Eye size={14} />
-                          <span>Buka Detail Studi Kasus</span>
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Content Body: Clean, Bold, Minimal Text */}
-                    <div className="p-6 space-y-3">
-                      {proj.award && (
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#142A44] border border-[#4A74A7]/60 text-[#DCEAF7] text-xs font-heading font-semibold shadow-sm">
-                          <Award size={13} className="text-[#38bdf8] shrink-0" />
-                          <span>{proj.id === 'fertiflow' ? 'Juara 3 AITEC Nasional' : 'Juara 1 UI/UX Point Project 3.0'}</span>
+                        <div className="absolute inset-0 bg-[#080d0c]/55 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                          <span className="px-4 py-2 rounded-[8px] bg-[#00e5c3] text-[#06201b] text-xs font-heading font-semibold flex items-center gap-2">
+                            <Eye size={14} aria-hidden="true" />
+                            <span>Buka Detail Studi Kasus</span>
+                          </span>
                         </div>
-                      )}
+                      </div>
 
-                      <h3 className="text-xl sm:text-2xl font-extrabold text-[#F0F6FC] group-hover:text-[#38bdf8] transition-colors font-heading leading-snug">
-                        {proj.id === 'fertiflow' ? 'FertiFlow: Smart Irrigation System' : 'SangSmart: Agriculture Platform'}
-                      </h3>
+                      {/* Card Body */}
+                      <div className="p-6 space-y-3.5">
+                        <div className="flex items-center justify-between font-mono text-[11px]">
+                          <span className="uppercase tracking-[0.18em] text-[#00e5c3]">
+                            {proj.category}
+                          </span>
+                          <span className="text-[#899792] tabular-nums">
+                            {String(idx + 1).padStart(2, '0')} &middot; {proj.year}
+                          </span>
+                        </div>
 
-                      {/* Concise 1-Line Tagline */}
-                      <p className="text-neutral-300 text-xs sm:text-sm leading-relaxed font-sans line-clamp-2">
-                        {proj.id === 'fertiflow'
-                          ? 'Sistem otomasi irigasi dan telemetri kelembapan tanah presisi berbasis IoT ESP32 & Flutter.'
-                          : 'Platform digital agrikultur transparansi harga komoditas dan rental alat mesin tani modern.'}
-                      </p>
+                        {proj.award && (
+                          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#00e5c3]/10 border border-[#00e5c3]/25 text-[#63f6dc] text-xs font-heading font-medium">
+                            <Award size={13} className="text-[#00e5c3] shrink-0" aria-hidden="true" />
+                            <span>{proj.id === 'fertiflow' ? 'Juara 3 AITEC Nasional' : 'Juara 1 UI/UX Point Project 3.0'}</span>
+                          </div>
+                        )}
 
-                      {/* Tools Used (Clean Logo Icons Only) */}
-                      <div className="pt-1 flex items-center gap-2">
-                        <span className="text-[11px] font-heading font-medium text-neutral-400 mr-1">
-                          Tools:
-                        </span>
-                        <div className="flex flex-wrap gap-2">
+                        <h3 className="text-xl sm:text-2xl font-bold text-[#f1f7f5] group-hover:text-[#00e5c3] transition-colors font-heading leading-snug">
+                          {proj.id === 'fertiflow' ? 'FertiFlow: Smart Irrigation System' : 'SangSmart: Agriculture Platform'}
+                        </h3>
+
+                        <p className="text-[#899792] text-xs sm:text-sm leading-relaxed font-sans line-clamp-2">
+                          {proj.id === 'fertiflow'
+                            ? 'Sistem otomasi irigasi dan telemetri kelembapan tanah presisi berbasis IoT ESP32 & Flutter.'
+                            : 'Platform digital agrikultur transparansi harga komoditas dan rental alat mesin tani modern.'}
+                        </p>
+
+                        {/* Tech Tool Chips */}
+                        <div className="pt-1 flex items-center gap-2 flex-wrap">
                           {proj.tools?.map((toolName) => {
                             const IconComponent = toolLogoMap[toolName];
                             return (
-                              <div
+                              <span
                                 key={toolName}
-                                title={toolName}
-                                className="w-8 h-8 rounded-xl bg-white/[0.04] border border-[#4A74A7]/30 flex items-center justify-center p-1.5 group-hover:border-[#38bdf8] group-hover:scale-110 transition-all shadow-sm"
+                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[6px] bg-[#0a0d0c] border border-[#ddfff6]/[0.08] text-[11px] font-mono text-[#b7c4c0]"
                               >
-                                {IconComponent ? (
-                                  <IconComponent className="w-full h-full object-contain" />
-                                ) : (
-                                  <span className="text-[10px] font-bold text-neutral-400">{toolName[0]}</span>
-                                )}
-                              </div>
+                                {IconComponent && <IconComponent className="w-3.5 h-3.5 object-contain" />}
+                                <span>{toolName}</span>
+                              </span>
                             );
                           })}
                         </div>
                       </div>
                     </div>
+
+                    {/* Footer Action */}
+                    <div className="px-6 py-4 border-t border-[#ddfff6]/[0.07] flex items-center justify-between text-xs">
+                      <span className="text-[#899792] font-mono">
+                        Peran: <strong className="text-[#f1f7f5] font-medium">{proj.role}</strong>
+                      </span>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setModalProject(proj);
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[8px] bg-[#101a17] border border-[#ddfff6]/[0.1] group-hover:border-[#00e5c3]/50 text-[#f1f7f5] group-hover:text-[#00e5c3] font-heading font-semibold transition-colors"
+                      >
+                        <span>Detail Lengkap</span>
+                        <ArrowUpRight size={13} aria-hidden="true" />
+                      </button>
+                    </div>
                   </div>
+                ))}
+              </motion.div>
+            )}
 
-                  {/* Card Action */}
-                  <div className="p-6 pt-0 border-t border-white/5 flex items-center justify-between text-xs">
-                    <span className="text-neutral-400 font-heading">
-                      Peran: <strong className="text-white">{proj.role}</strong>
-                    </span>
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setModalProject(proj);
-                      }}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#081426] hover:bg-[#142A44] border border-[#4A74A7]/40 text-[#DCEAF7] font-heading font-semibold transition-all hover:scale-105"
-                    >
-                      <span>Detail Lengkap</span>
-                      <ArrowRight size={13} className="text-[#38bdf8]" />
-                    </button>
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div>
-          )}
+            {/* ===================== GRAPHIC DESIGN TAB ===================== */}
+            {activeTab === 'Designs' && (
+              <motion.div
+                key="designs"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
+              >
+                <GraphicDesignShowcase />
+              </motion.div>
+            )}
 
-          {/* ===================== GRAPHIC DESIGN TAB (INTERACTIVE MULTI-SLIDER & CREATIVE LOGOS) ===================== */}
-          {activeTab === 'Designs' && (
-            <motion.div
-              key="designs"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.35 }}
-            >
-              <GraphicDesignShowcase />
-            </motion.div>
-          )}
+            {/* ===================== CERTIFICATES TAB ===================== */}
+            {activeTab === 'Certificates' && (
+              <motion.div
+                key="certificates"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
+                className="space-y-8"
+              >
+                <div className="flex flex-wrap justify-start sm:justify-center gap-2">
+                  {certCategories.map((cat) => {
+                    const isSelected = activeCertCategory === cat;
+                    return (
+                      <button
+                        key={cat}
+                        type="button"
+                        onClick={() => {
+                          playNavClickSound();
+                          setActiveCertCategory(cat);
+                        }}
+                        className={`px-4 py-2 rounded-[8px] text-xs font-mono transition-colors duration-150 ${
+                          isSelected
+                            ? 'bg-[#00e5c3] text-[#06201b] font-semibold'
+                            : 'bg-[#0e1613] border border-[#ddfff6]/[0.09] text-[#899792] hover:text-[#f1f7f5] hover:border-[#00e5c3]/40'
+                        }`}
+                      >
+                        {cat}
+                      </button>
+                    );
+                  })}
+                </div>
 
-          {/* ===================== CERTIFICATES TAB ===================== */}
-          {activeTab === 'Certificates' && (
-            <motion.div
-              key="certificates"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.35 }}
-              className="space-y-8"
-            >
-              {/* Category Filter Pills (Aligned with Heading Font - Poppins) */}
-              <div className="flex flex-wrap justify-center gap-2">
-                {certCategories.map((cat) => {
-                  const isSelected = activeCertCategory === cat;
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {filteredCerts.map((cert, idx) => (
+                    <CertificateCard3D
+                      key={cert.id}
+                      cert={cert}
+                      idx={idx}
+                      onSelect={setSelectedCert}
+                    />
+                  ))}
+                </div>
+              </motion.div>
+            )}
+
+            {/* ===================== ACHIEVEMENTS TAB ===================== */}
+            {activeTab === 'Achievements' && (
+              <motion.div
+                key="achievements"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
+                className="grid md:grid-cols-3 gap-6"
+              >
+                {achievements.map((item) => {
+                  const targetCert = certificates.find((c) => c.id === item.certId) || item;
+                  const isFirst = item.rank === '01';
+
                   return (
-                    <button
-                      key={cat}
-                      onClick={() => {
-                        playNavClickSound();
-                        setActiveCertCategory(cat);
+                    <div
+                      key={item.id}
+                      role="button"
+                      tabIndex={0}
+                      aria-label={`Lihat piagam ${item.title}`}
+                      onClick={() => setSelectedCert(targetCert)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setSelectedCert(targetCert);
+                        }
                       }}
-                      className={`px-4 py-2 rounded-full text-xs font-heading font-medium transition-all duration-200 ${
-                        isSelected
-                          ? 'bg-gradient-to-r from-[#142A44] to-[#4A74A7] text-[#DCEAF7] font-semibold shadow-[0_0_15px_rgba(74,116,167,0.45)] border border-[#4A74A7]'
-                          : 'bg-[#142A44]/40 border border-[#DCEAF7]/10 text-neutral-300 hover:text-white hover:border-[#4A74A7]/50'
+                      className={`dp-card p-6 flex flex-col justify-between cursor-pointer select-none ${
+                        isFirst ? 'border-[#00e5c3]/40' : ''
                       }`}
                     >
-                      {cat}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Cards Grid: 3D Parallax Tilt with Dynamic Holographic Glare */}
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {filteredCerts.map((cert, idx) => (
-                  <CertificateCard3D
-                    key={cert.id}
-                    cert={cert}
-                    idx={idx}
-                    onSelect={setSelectedCert}
-                  />
-                ))}
-              </div>
-            </motion.div>
-          )}
-
-          {/* ===================== ACHIEVEMENTS TAB (TROPHY PODIUM / HONOR SHOWCASE) ===================== */}
-          {activeTab === 'Achievements' && (
-            <motion.div
-              key="achievements"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.25 }}
-              className="grid md:grid-cols-3 gap-6"
-            >
-              {achievements.map((item, idx) => {
-                const targetCert = certificates.find((c) => c.id === item.certId) || item;
-                const isFirst = item.rank === '01';
-
-                return (
-                  <motion.div
-                    key={item.id}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ type: 'spring', stiffness: 140, damping: 18, delay: idx * 0.08 }}
-                    whileHover={{ y: -8, scale: 1.02 }}
-                    onClick={() => setSelectedCert(targetCert)}
-                    className={`group relative rounded-3xl p-6 sm:p-7 overflow-hidden backdrop-blur-xl cursor-pointer select-none flex flex-col justify-between transition-all duration-300 shadow-2xl ${
-                      isFirst
-                        ? 'border-2 border-[#38bdf8]/40 hover:border-[#38bdf8] bg-gradient-to-b from-[#142A44]/90 via-[#0e1d32]/95 to-[#081426] shadow-[0_20px_50px_rgba(56,189,248,0.2)]'
-                        : 'border border-[#4A74A7]/25 hover:border-[#4A74A7]/60 bg-gradient-to-b from-[#142A44]/80 via-[#0e1d32]/90 to-[#081426]/95'
-                    }`}
-                  >
-                    {/* Top Radiant Beam */}
-                    <div
-                      className="absolute top-0 left-0 right-0 h-[2px] opacity-40 group-hover:opacity-100 transition-opacity duration-300"
-                      style={{ background: `linear-gradient(90deg, transparent, ${item.accentColor}, transparent)` }}
-                    />
-
-                    {/* Top Ambient Glow */}
-                    <div
-                      className="absolute -top-16 -right-16 w-36 h-36 rounded-full opacity-25 group-hover:opacity-45 blur-2xl transition-opacity duration-300 pointer-events-none"
-                      style={{ backgroundColor: item.accentColor }}
-                    />
-
-                    <div>
-                      {/* Header Badge */}
-                      <div className="flex items-center justify-between mb-4">
-                        <span
-                          className="text-xs font-heading font-semibold px-3 py-1 rounded-full tracking-wider uppercase border"
-                          style={{
-                            color: item.accentColor,
-                            borderColor: `${item.accentColor}40`,
-                            backgroundColor: `${item.accentColor}15`
-                          }}
-                        >
-                          {item.rankBadge}
-                        </span>
-                        <span className="text-xs font-heading font-medium text-neutral-400">
-                          {item.year}
-                        </span>
-                      </div>
-
-                      {/* Embedded Visual Certificate Preview Box */}
-                      <div className="relative h-40 w-full rounded-2xl bg-[#050c18] border border-[#DCEAF7]/10 overflow-hidden flex items-center justify-center p-2 my-3 group-hover:border-[#4A74A7]/40 transition-all">
-                        <img
-                          src={targetCert.thumbnail}
-                          alt={item.title}
-                          className="max-h-full max-w-full object-contain rounded-lg filter drop-shadow-md group-hover:scale-105 transition-transform duration-300"
-                        />
-                        <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                          <span className="px-3 py-1 rounded-full bg-gradient-to-r from-[#142A44] to-[#4A74A7] text-white text-[11px] font-semibold flex items-center gap-1 font-heading border border-[#4A74A7]/50">
-                            <Eye size={12} />
-                            <span>Lihat Sertifikat</span>
+                      <div>
+                        <div className="flex items-center justify-between mb-4">
+                          <span className="text-[11px] font-mono font-semibold px-2.5 py-1 rounded-md uppercase border border-[#00e5c3]/35 bg-[#00e5c3]/10 text-[#00e5c3]">
+                            {item.rankBadge}
                           </span>
+                          <span className="text-xs font-mono text-[#899792] tabular-nums">
+                            {item.year}
+                          </span>
+                        </div>
+
+                        <div className="relative h-40 w-full rounded-[8px] bg-[#101a17] border border-[#ddfff6]/[0.07] overflow-hidden flex items-center justify-center p-2 my-3 group">
+                          <img
+                            src={targetCert.thumbnail}
+                            alt={item.title}
+                            className="max-h-full max-w-full object-contain rounded transition-transform duration-300 group-hover:scale-105"
+                          />
+                        </div>
+
+                        <div className="flex items-baseline justify-between mt-3 mb-1">
+                          <span className="text-3xl sm:text-4xl font-bold tracking-tight font-heading text-[#00e5c3]">
+                            {item.rank === '01' ? '#1' : item.rank === '03' ? '#3' : 'OC'}
+                          </span>
+                          <span className="text-[10px] font-mono text-[#b7c4c0] uppercase tracking-widest px-2 py-0.5 rounded bg-[#0a0d0c] border border-[#ddfff6]/[0.08]">
+                            {item.scope}
+                          </span>
+                        </div>
+
+                        <div className="space-y-1 mt-2">
+                          <h4 className="text-base sm:text-lg font-bold text-[#f1f7f5] leading-snug font-heading">
+                            {item.title}
+                          </h4>
+                          <p className="text-xs text-[#899792] leading-relaxed font-sans">
+                            {item.event} &middot; {item.organizer}
+                          </p>
                         </div>
                       </div>
 
-                      {/* Rank & Scope */}
-                      <div className="flex items-baseline justify-between mt-3 mb-1">
-                        <span
-                          className="text-4xl sm:text-5xl font-black tracking-tight font-heading"
-                          style={{ color: item.accentColor }}
-                        >
-                          {item.rank === '01' ? '#1' : item.rank === '03' ? '#3' : 'OC'}
+                      <div className="mt-5 pt-3.5 border-t border-[#ddfff6]/[0.07] flex items-center justify-between text-xs">
+                        <span className="text-[11px] font-mono text-[#b7c4c0] bg-[#0a0d0c] border border-[#ddfff6]/[0.08] px-2.5 py-1 rounded">
+                          {item.project}
                         </span>
-                        <span className="text-[11px] font-heading font-semibold text-neutral-400 uppercase tracking-widest px-2.5 py-0.5 rounded bg-white/[0.04] border border-white/10">
-                          {item.scope}
+                        <span className="text-[#00e5c3] font-semibold flex items-center gap-1 shrink-0 font-heading">
+                          <span>Lihat</span>
+                          <ArrowUpRight size={13} aria-hidden="true" />
                         </span>
                       </div>
-
-                      {/* Title & Organization */}
-                      <div className="space-y-1 mt-2">
-                        <h4 className="text-base sm:text-lg font-bold text-white group-hover:text-[#DCEAF7] transition-colors leading-snug font-heading">
-                          {item.title}
-                        </h4>
-                        <p className="text-xs text-neutral-400 font-medium leading-relaxed font-sans">
-                          {item.event} &middot; {item.organizer}
-                        </p>
-                      </div>
                     </div>
-
-                    {/* Bottom Project Tag & Button */}
-                    <div className="mt-5 pt-3.5 border-t border-white/5 flex items-center justify-between text-xs">
-                      <span className="text-[11px] font-semibold text-neutral-300 bg-white/[0.04] border border-white/10 px-2.5 py-1 rounded-lg font-heading">
-                        {item.project}
-                      </span>
-                      <span className="text-[#4A74A7] font-semibold group-hover:translate-x-1 transition-transform flex items-center gap-1 shrink-0 font-heading">
-                        <span>Dokumen Asli</span>
-                        <span>&rarr;</span>
-                      </span>
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </motion.div>
-          )}
-
-          {/* ===================== TECH STACK (PURE VISUAL TOOLS + CONTINUOUS RUNNING TICKER) ===================== */}
-          {activeTab === 'Tech Stack' && (
-            <motion.div
-              key="techarsenal"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.25 }}
-              className="space-y-10"
-            >
-              {/* Clean Minimalist Grid of Used Tools (No Text Clutter, Sleek Glassmorphism) */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-4">
-                {myTechTools.map((tool, idx) => {
-                  const ToolLogo = tool.Logo;
-                  return (
-                    <motion.div
-                      key={tool.name}
-                      initial={{ opacity: 0, y: 15, scale: 0.95 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      transition={{ delay: idx * 0.03 }}
-                      whileHover={{ y: -6, scale: 1.04 }}
-                      className={`p-5 rounded-2xl bg-gradient-to-b from-[#142A44]/75 to-[#081426]/90 border border-[#4A74A7]/25 ${tool.border} flex flex-col items-center justify-center gap-3 backdrop-blur-xl shadow-lg transition-all duration-300 group cursor-default select-none relative overflow-hidden`}
-                    >
-                      {/* Ambient hover glow */}
-                      <div
-                        className="absolute inset-0 opacity-0 group-hover:opacity-20 blur-xl transition-opacity duration-300 pointer-events-none"
-                        style={{ backgroundColor: tool.glow }}
-                      />
-
-                      <div className="w-12 h-12 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 drop-shadow-md relative z-10">
-                        <ToolLogo className="w-full h-full object-contain" />
-                      </div>
-                      <span className="text-xs font-semibold text-neutral-300 group-hover:text-white transition-colors font-heading relative z-10">
-                        {tool.name}
-                      </span>
-                    </motion.div>
                   );
                 })}
-              </div>
+              </motion.div>
+            )}
 
-              {/* Dual Infinite Running Marquee Ticker at the Bottom */}
-              <div className="p-6 sm:p-7 rounded-3xl bg-[#081426]/60 border border-[#4A74A7]/25 space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-heading font-semibold tracking-wider text-neutral-400 uppercase">
-                    Continuous Ecosystem &amp; Workflow
-                  </span>
-                  <span className="text-[11px] font-heading font-medium text-[#4A74A7]">
-                    Live Ticker
-                  </span>
-                </div>
-
-                {/* Marquee Row 1 */}
-                <div className="flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_15%,white_85%,transparent)]">
-                  <motion.div
-                    animate={{ x: ['0%', '-50%'] }}
-                    transition={{ repeat: Infinity, duration: 25, ease: 'linear' }}
-                    className="flex shrink-0 items-center gap-3 py-1"
-                  >
-                    {[
-                      { name: 'Flutter', Logo: FlutterLogo },
-                      { name: 'CSS3', Logo: Css3Logo },
-                      { name: 'Figma', Logo: FigmaLogo },
-                      { name: 'Canva Pro', Logo: CanvaLogo },
-                      { name: 'Git', Logo: GitLogo },
-                      { name: 'GitHub', Logo: GitHubLogo },
-                      { name: 'VS Code', Logo: VSCodeLogo },
-                      { name: 'Firebase RTDB', Logo: FirebaseLogo },
-                      { name: 'Tailwind CSS', Logo: TailwindLogo },
-                      { name: 'WordPress CMS', Logo: WordPressLogo },
-                      // Duplicate for seamless infinite loop
-                      { name: 'Flutter', Logo: FlutterLogo },
-                      { name: 'CSS3', Logo: Css3Logo },
-                      { name: 'Figma', Logo: FigmaLogo },
-                      { name: 'Canva Pro', Logo: CanvaLogo },
-                      { name: 'Git', Logo: GitLogo },
-                      { name: 'GitHub', Logo: GitHubLogo },
-                      { name: 'VS Code', Logo: VSCodeLogo },
-                      { name: 'Firebase RTDB', Logo: FirebaseLogo },
-                      { name: 'Tailwind CSS', Logo: TailwindLogo },
-                      { name: 'WordPress CMS', Logo: WordPressLogo },
-                    ].map((item, i) => {
-                      const IconComp = item.Logo;
+            {/* ===================== TECH STACK (daffaputra.id Circuit-Board Architecture) ===================== */}
+            {activeTab === 'Tech Stack' && (
+              <motion.div
+                key="techarsenal"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
+                className="space-y-10"
+              >
+                {/* Circuit-Board 3-Column Layout: Left Stack | Central Hub | Right Stack */}
+                <div className="relative grid lg:grid-cols-12 gap-6 items-center">
+                  
+                  {/* Left Column (5 cols) */}
+                  <div className="lg:col-span-5 space-y-3 relative z-10">
+                    {leftTechTools.map((tool) => {
+                      const ToolLogo = tool.Logo;
                       return (
                         <div
-                          key={i}
-                          className="flex items-center gap-2.5 px-4 py-2 rounded-xl bg-[#142A44]/40 border border-[#4A74A7]/20 hover:border-[#4A74A7] hover:bg-[#142A44]/70 transition-all cursor-default select-none group"
+                          key={tool.name}
+                          className="min-h-[72px] px-4 py-3 rounded-[8px] bg-[#0e1613]/80 hover:bg-[#10221d] border border-[#ddfff6]/[0.09] hover:border-[#00e5c3]/40 flex items-center gap-4 transition-[background-color,border-color,transform] duration-200 hover:translate-x-1"
                         >
-                          <IconComp className="w-4 h-4 object-contain group-hover:scale-110 transition-transform" />
-                          <span className="text-xs font-heading font-medium text-neutral-300 group-hover:text-white transition-colors">
-                            {item.name}
-                          </span>
+                          <div className="w-10 h-10 rounded-[8px] bg-[#0a0d0c] border border-[#ddfff6]/[0.08] flex items-center justify-center p-2 shrink-0">
+                            <ToolLogo className="w-full h-full object-contain" />
+                          </div>
+                          <div className="min-w-0">
+                            <p className="text-sm font-semibold text-[#f1f7f5] font-heading truncate">
+                              {tool.name}
+                            </p>
+                            <p className="text-xs text-[#899792] font-mono truncate">
+                              {tool.role}
+                            </p>
+                          </div>
                         </div>
                       );
                     })}
-                  </motion.div>
+                  </div>
+
+                  {/* Center Glowing Microchip Hub + SVG Circuit Traces (2 cols) */}
+                  <div className="lg:col-span-2 flex flex-col items-center justify-center relative py-4">
+                    {/* Horizontal & Vertical Circuit Lines (Desktop) */}
+                    <svg
+                      className="hidden lg:block absolute inset-0 w-full h-full pointer-events-none"
+                      viewBox="0 0 180 420"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path d="M0 40 H60 V210 H90" stroke="rgba(0,229,195,0.28)" strokeWidth="1.5" className="tech-cable-flow" />
+                      <path d="M0 150 H45 V210 H90" stroke="rgba(0,229,195,0.22)" strokeWidth="1.5" className="tech-cable-flow" />
+                      <path d="M0 270 H45 V210 H90" stroke="rgba(0,229,195,0.22)" strokeWidth="1.5" className="tech-cable-flow" />
+                      <path d="M0 380 H60 V210 H90" stroke="rgba(0,229,195,0.28)" strokeWidth="1.5" className="tech-cable-flow" />
+
+                      <path d="M180 40 H120 V210 H90" stroke="rgba(0,229,195,0.28)" strokeWidth="1.5" className="tech-cable-flow" />
+                      <path d="M180 150 H135 V210 H90" stroke="rgba(0,229,195,0.22)" strokeWidth="1.5" className="tech-cable-flow" />
+                      <path d="M180 270 H135 V210 H90" stroke="rgba(0,229,195,0.22)" strokeWidth="1.5" className="tech-cable-flow" />
+                      <path d="M180 380 H120 V210 H90" stroke="rgba(0,229,195,0.28)" strokeWidth="1.5" className="tech-cable-flow" />
+                    </svg>
+
+                    <div className="relative z-10 w-32 h-32 rounded-2xl bg-[#0e1613] border border-[#00e5c3]/45 shadow-[0_0_32px_rgba(0,229,195,0.14)] flex flex-col items-center justify-center text-center p-3">
+                      <span className="font-mono text-lg font-bold text-[#00e5c3] mb-1">
+                        &lt;/&gt;
+                      </span>
+                      <span className="font-heading text-xs font-bold tracking-wider uppercase text-[#f1f7f5]">
+                        TECH STACK
+                      </span>
+                      <span className="font-mono text-[10px] text-[#899792] mt-1">
+                        14 Tools
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Right Column (5 cols) */}
+                  <div className="lg:col-span-5 space-y-3 relative z-10">
+                    {rightTechTools.map((tool) => {
+                      const ToolLogo = tool.Logo;
+                      return (
+                        <div
+                          key={tool.name}
+                          className="min-h-[72px] px-4 py-3 rounded-[8px] bg-[#0e1613]/80 hover:bg-[#10221d] border border-[#ddfff6]/[0.09] hover:border-[#00e5c3]/40 flex items-center gap-4 transition-[background-color,border-color,transform] duration-200 hover:-translate-x-1"
+                        >
+                          <div className="w-10 h-10 rounded-[8px] bg-[#0a0d0c] border border-[#ddfff6]/[0.08] flex items-center justify-center p-2 shrink-0">
+                            <ToolLogo className="w-full h-full object-contain" />
+                          </div>
+                          <div className="min-w-0">
+                            <p className="text-sm font-semibold text-[#f1f7f5] font-heading truncate">
+                              {tool.name}
+                            </p>
+                            <p className="text-xs text-[#899792] font-mono truncate">
+                              {tool.role}
+                            </p>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
 
-                {/* Marquee Row 2 (Reverse direction) */}
-                <div className="flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_15%,white_85%,transparent)]">
-                  <motion.div
-                    animate={{ x: ['-50%', '0%'] }}
-                    transition={{ repeat: Infinity, duration: 28, ease: 'linear' }}
-                    className="flex shrink-0 items-center gap-3 py-1"
-                  >
-                    {[
-                      'Pamflet & Poster Design',
-                      'Instagram Feed Carousel',
-                      'Design Systems & Tokens',
-                      'Clickable Prototyping',
-                      'Hardware Actuation',
-                      'Sensor Telemetry',
-                      'Clean Architecture',
-                      'Responsive Viewports',
-                      // Duplicate for seamless loop
-                      'Pamflet & Poster Design',
-                      'Instagram Feed Carousel',
-                      'Design Systems & Tokens',
-                      'Clickable Prototyping',
-                      'Hardware Actuation',
-                      'Sensor Telemetry',
-                      'Clean Architecture',
-                      'Responsive Viewports',
-                    ].map((skill, i) => (
-                      <div
-                        key={i}
-                        className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[#142A44]/50 border border-[#4A74A7]/30 text-[#DCEAF7] text-xs font-heading font-medium select-none"
-                      >
-                        <Zap size={11} className="text-[#38bdf8]" />
-                        <span>{skill}</span>
-                      </div>
-                    ))}
-                  </motion.div>
+                {/* Ecosystem Workflow Ticker */}
+                <div className="p-5 sm:p-6 rounded-[10px] bg-[#0e1613]/70 border border-[#ddfff6]/[0.09] space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-mono tracking-wider text-[#899792] uppercase">
+                      Continuous Ecosystem &amp; Workflow
+                    </span>
+                    <span className="text-[11px] font-mono text-[#00e5c3]">
+                      Active
+                    </span>
+                  </div>
+
+                  <div className="flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_15%,white_85%,transparent)]">
+                    <motion.div
+                      animate={{ x: ['-50%', '0%'] }}
+                      transition={{ repeat: Infinity, duration: 28, ease: 'linear' }}
+                      className="flex shrink-0 items-center gap-3 py-1"
+                    >
+                      {[
+                        'Pamflet & Poster Design',
+                        'Instagram Feed Carousel',
+                        'Design Systems & Tokens',
+                        'Clickable Prototyping',
+                        'Hardware Actuation',
+                        'Sensor Telemetry',
+                        'Clean Architecture',
+                        'Responsive Viewports',
+                        'Pamflet & Poster Design',
+                        'Instagram Feed Carousel',
+                        'Design Systems & Tokens',
+                        'Clickable Prototyping',
+                        'Hardware Actuation',
+                        'Sensor Telemetry',
+                        'Clean Architecture',
+                        'Responsive Viewports',
+                      ].map((skill, i) => (
+                        <div
+                          key={i}
+                          className="flex items-center gap-2 px-3.5 py-1.5 rounded-[8px] bg-[#0a0d0c] border border-[#ddfff6]/[0.08] text-[#b7c4c0] text-xs font-mono select-none"
+                        >
+                          <Zap size={11} className="text-[#00e5c3]" aria-hidden="true" />
+                          <span>{skill}</span>
+                        </div>
+                      ))}
+                    </motion.div>
+                  </div>
                 </div>
-              </div>
 
-            </motion.div>
-          )}
+              </motion.div>
+            )}
 
-        </AnimatePresence>
+          </AnimatePresence>
         </div>
 
         {/* Fullscreen Certificate Preview Modal */}
@@ -764,7 +719,7 @@ export default function PortfolioShowcase({ onSelectProject }) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="fixed inset-0 z-50 bg-[#040B16]/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
+              className="fixed inset-0 z-50 bg-[#040706]/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
               onClick={() => setSelectedCert(null)}
             >
               <motion.div
@@ -776,43 +731,49 @@ export default function PortfolioShowcase({ onSelectProject }) {
                 exit={{ scale: 0.96, opacity: 0 }}
                 transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
                 onClick={(e) => e.stopPropagation()}
-                className="bg-[#0B172A] border border-[#4A74A7]/50 rounded-2xl max-w-4xl w-full overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.85)] flex flex-col"
+                className="bg-[#0e1613] border border-[#00e5c3]/35 rounded-[12px] max-w-4xl w-full overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.85)] flex flex-col"
               >
-                {/* Modal Header */}
-                <div className="p-4 sm:px-6 sm:py-4 border-b border-[#4A74A7]/25 flex items-center justify-between bg-[#0B172A]">
+                <div className="p-4 sm:px-6 sm:py-4 border-b border-[#ddfff6]/[0.09] flex items-center justify-between bg-[#0a0d0c]">
                   <div>
-                    <span className="px-2.5 py-1 rounded-md text-[10px] font-heading font-semibold bg-[#142A44] text-[#DCEAF7] border border-[#4A74A7]/40 uppercase tracking-wider">
+                    <span className="px-2.5 py-1 rounded text-[10px] font-mono bg-[#00e5c3]/10 text-[#00e5c3] border border-[#00e5c3]/30 uppercase tracking-wider">
                       {selectedCert.badge} &bull; {selectedCert.category}
                     </span>
-                    <h3 className="text-base sm:text-lg font-bold text-[#F0F6FC] mt-1.5 font-heading">
+                    <h3 className="text-base sm:text-lg font-bold text-[#f1f7f5] mt-1.5 font-heading">
                       {selectedCert.title}
                     </h3>
-                    <p className="text-xs text-[#A9C1DC] mt-0.5 font-sans">{selectedCert.organizer} &bull; {selectedCert.date || selectedCert.year}</p>
+                    <p className="text-xs text-[#899792] mt-0.5 font-sans">
+                      {selectedCert.organizer} &bull; {selectedCert.date || selectedCert.year}
+                    </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => setSelectedCert(null)}
                     aria-label="Tutup pratinjau sertifikat"
-                    className="w-10 h-10 rounded-full bg-[#142A44] border border-[#4A74A7]/35 hover:border-[#38bdf8] text-[#A9C1DC] hover:text-[#F0F6FC] flex items-center justify-center transition-[color,border-color] duration-150"
+                    className="w-10 h-10 rounded-lg bg-[#0e1613] border border-[#ddfff6]/[0.12] hover:border-[#00e5c3] text-[#899792] hover:text-[#f1f7f5] flex items-center justify-center transition-colors duration-150"
                   >
                     <X size={18} aria-hidden="true" />
                   </button>
                 </div>
 
-                {/* Certificate High-Res Image Display */}
-                <div className="p-4 sm:p-6 bg-black/70 flex items-center justify-center overflow-auto max-h-[70vh]">
+                <div className="p-4 sm:p-6 bg-[#070b0a] flex items-center justify-center overflow-auto max-h-[70vh]">
                   <img
                     src={selectedCert.thumbnail}
                     alt={selectedCert.title}
-                    className="max-h-[62vh] w-auto object-contain rounded-xl border border-[#4A74A7]/30 shadow-2xl"
+                    className="max-h-[62vh] w-auto object-contain rounded-[8px] border border-[#ddfff6]/10"
                   />
                 </div>
 
-                {/* Modal Footer with Actions */}
-                <div className="p-4 sm:px-6 sm:py-3.5 border-t border-[#DCEAF7]/10 bg-[#081426] flex flex-wrap items-center justify-between gap-3">
-                  <div className="text-xs text-neutral-400 space-y-0.5 font-sans">
-                    <p>No. Registrasi: <span className="font-heading font-semibold text-neutral-200">{selectedCert.regNumber || 'TERVERIFIKASI'}</span></p>
-                    {selectedCert.theme && <p className="text-[11px] text-neutral-500 italic">Tema: "{selectedCert.theme}"</p>}
+                <div className="p-4 sm:px-6 sm:py-3.5 border-t border-[#ddfff6]/[0.09] bg-[#0a0d0c] flex flex-wrap items-center justify-between gap-3">
+                  <div className="text-xs text-[#899792] space-y-0.5 font-mono">
+                    <p>
+                      No. Registrasi:{' '}
+                      <span className="text-[#f1f7f5] font-semibold">
+                        {selectedCert.regNumber || 'TERVERIFIKASI'}
+                      </span>
+                    </p>
+                    {selectedCert.theme && (
+                      <p className="text-[11px] text-[#899792] italic">Tema: "{selectedCert.theme}"</p>
+                    )}
                   </div>
                   <div className="flex items-center gap-3">
                     <a
@@ -820,14 +781,15 @@ export default function PortfolioShowcase({ onSelectProject }) {
                       download
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#142A44] to-[#4A74A7] hover:from-[#1c395c] hover:to-[#5a86bc] text-white text-xs font-semibold shadow-md transition-all hover:scale-105 font-heading border border-[#4A74A7]/50"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[8px] bg-[#00e5c3] hover:bg-[#63f6dc] text-[#06201b] text-xs font-semibold transition-colors font-heading"
                     >
-                      <Download size={14} />
+                      <Download size={14} aria-hidden="true" />
                       <span>Unduh Dokumen Asli</span>
                     </a>
                     <button
+                      type="button"
                       onClick={() => setSelectedCert(null)}
-                      className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-neutral-300 text-xs font-semibold transition-colors font-heading"
+                      className="px-4 py-2 rounded-[8px] bg-[#0e1613] border border-[#ddfff6]/[0.1] hover:border-[#00e5c3]/40 text-[#b7c4c0] text-xs font-semibold transition-colors font-heading"
                     >
                       Tutup
                     </button>

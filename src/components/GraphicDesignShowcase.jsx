@@ -47,26 +47,26 @@ function CenterCard3D({ post, onZoom }) {
       style={{
         transformStyle: 'preserve-3d',
       }}
-      className="relative w-full aspect-[4/5] sm:aspect-square max-w-[460px] max-h-[520px] rounded-2xl bg-[#060e1c] border-2 border-[#38bdf8]/50 shadow-[0_25px_60px_rgba(0,0,0,0.9),0_0_35px_rgba(56,189,248,0.25)] overflow-hidden flex items-center justify-center p-4 sm:p-6 cursor-zoom-in group select-none"
+      className="relative w-full aspect-[4/5] sm:aspect-square max-w-[460px] max-h-[520px] rounded-[12px] bg-[#0e1613] border border-[#00e5c3]/40 shadow-[0_24px_60px_rgba(0,0,0,0.75)] overflow-hidden flex items-center justify-center p-4 sm:p-6 cursor-zoom-in group select-none"
       onClick={onZoom}
     >
       {/* Specular Dynamic Sheen */}
       {tilt.active && (
         <div
-          className="absolute pointer-events-none rounded-full blur-2xl opacity-50 z-20"
+          className="absolute pointer-events-none rounded-full blur-2xl opacity-45 z-20"
           style={{
             width: '200px',
             height: '200px',
             left: `${tilt.mouseX}px`,
             top: `${tilt.mouseY}px`,
             transform: 'translate(-50%, -50%)',
-            background: 'radial-gradient(circle, rgba(56, 189, 248, 0.45) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(0, 229, 195, 0.35) 0%, transparent 70%)',
           }}
         />
       )}
 
       {/* Top Laser Border Edge */}
-      <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#38bdf8] to-transparent z-20" />
+      <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#00e5c3] to-transparent z-20" />
 
       {/* 3D Image Layer */}
       <motion.img
@@ -77,7 +77,7 @@ function CenterCard3D({ post, onZoom }) {
       />
 
       {/* Zoom Indicator Icon on Hover */}
-      <div className="absolute bottom-3 right-3 p-2 rounded-xl bg-[#081426]/90 border border-[#38bdf8]/40 text-[#38bdf8] opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-md shadow-lg pointer-events-none z-30">
+      <div className="absolute bottom-3 right-3 p-2 rounded-[8px] bg-[#0a0d0c]/90 border border-[#00e5c3]/40 text-[#00e5c3] opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-30">
         <Maximize2 size={16} />
       </div>
     </motion.div>
@@ -129,7 +129,7 @@ export default function GraphicDesignShowcase() {
       
       {/* 2-Category Pill Switcher: Sosial Media & Logo */}
       <div className="flex justify-center">
-        <div className="inline-flex p-1.5 rounded-full bg-[#081426]/90 border border-[#4A74A7]/30 backdrop-blur-xl shadow-lg">
+        <div className="inline-flex p-1 rounded-[10px] bg-[#0e1613] border border-[#ddfff6]/[0.09]">
           {designCategories.map((cat) => {
             const isActive = activeCategory === cat;
             return (

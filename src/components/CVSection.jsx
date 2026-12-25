@@ -1,40 +1,38 @@
 import React from 'react';
-import { FileText, Download, Eye } from 'lucide-react';
+import { FileText, Download, ArrowUpRight } from 'lucide-react';
 import { personalInfo } from '../data/socials';
 import { playNavClickSound } from '../utils/sound';
 
 export default function CVSection() {
   return (
-    <section className="py-16 px-6 relative">
-      <div className="max-w-6xl mx-auto">
-        <div className="relative rounded-2xl p-8 sm:p-10 bg-[#0D1D35] border border-[#4A74A7]/35 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+    <section className="py-12 px-5 sm:px-8 relative">
+      <div className="max-w-[1260px] mx-auto">
+        <div className="rounded-[10px] p-7 sm:p-10 bg-[#0e1613]/85 border border-[#ddfff6]/[0.09] flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
           
-          {/* Left Text (No eyebrow kicker, no decorative badge) */}
           <div className="flex items-start sm:items-center gap-5">
-            <div className="w-14 h-14 rounded-xl bg-[#142A44] border border-[#38bdf8]/40 flex items-center justify-center text-[#38bdf8] shrink-0">
-              <FileText size={26} aria-hidden="true" />
+            <div className="w-12 h-12 rounded-[8px] bg-[#0a0d0c] border border-[#00e5c3]/35 flex items-center justify-center text-[#00e5c3] shrink-0">
+              <FileText size={22} aria-hidden="true" />
             </div>
 
-            <div className="space-y-1.5">
-              <h3 className="text-2xl font-extrabold text-[#F0F6FC] tracking-tight font-heading">
+            <div className="space-y-1">
+              <h3 className="text-xl sm:text-2xl font-bold text-[#f1f7f5] tracking-tight font-heading">
                 Unduh Profil &amp; Riwayat Lengkap
               </h3>
-              <p className="text-sm text-[#A9C1DC] max-w-lg font-sans">
+              <p className="text-sm text-[#899792] max-w-lg font-sans">
                 Dokumen Curriculum Vitae resmi memuat riwayat akademik, projek rekayasa, keahlian teknis, dan kontak.
               </p>
             </div>
           </div>
 
-          {/* Right Action Buttons */}
           <div className="flex flex-wrap items-center gap-3 w-full md:w-auto font-heading">
             <a
               href={personalInfo.cvPath}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => playNavClickSound()}
-              className="flex-1 md:flex-initial inline-flex items-center justify-center gap-2 bg-[#38bdf8] hover:bg-[#5ccbfa] text-[#081426] font-bold text-sm px-6 py-3.5 rounded-full transition-[background-color,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] whitespace-nowrap"
+              className="flex-1 md:flex-initial inline-flex items-center justify-center gap-2 bg-[#00e5c3] hover:bg-[#63f6dc] text-[#06201b] font-semibold text-xs px-6 min-h-[46px] rounded-[8px] transition-[background-color,transform] duration-150 active:scale-[0.97] whitespace-nowrap"
             >
-              <Download size={16} aria-hidden="true" />
+              <Download size={15} aria-hidden="true" />
               <span>Download CV (PDF)</span>
             </a>
 
@@ -43,10 +41,10 @@ export default function CVSection() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => playNavClickSound()}
-              className="flex-1 md:flex-initial inline-flex items-center justify-center gap-2 bg-[#081426] hover:bg-[#142A44] border border-[#4A74A7]/35 hover:border-[#38bdf8]/60 text-[#DCEAF7] hover:text-[#F0F6FC] font-medium text-sm px-5 py-3.5 rounded-full transition-[background-color,border-color,color,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] whitespace-nowrap"
+              className="flex-1 md:flex-initial inline-flex items-center justify-center gap-2 bg-[#0a0d0c] hover:bg-[#111917] border border-[#ddfff6]/[0.12] hover:border-[#00e5c3]/45 text-[#f1f7f5] font-medium text-xs px-5 min-h-[46px] rounded-[8px] transition-[background-color,border-color,transform] duration-150 active:scale-[0.97] whitespace-nowrap"
             >
-              <Eye size={16} aria-hidden="true" />
               <span>Buka di Tab Baru</span>
+              <ArrowUpRight size={14} className="text-[#00e5c3]" aria-hidden="true" />
             </a>
           </div>
         </div>
