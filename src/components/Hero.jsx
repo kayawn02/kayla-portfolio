@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight, Github, Linkedin, MessageSquare, Mail, Instagram } from 'lucide-react';
 import { personalInfo } from '../data/socials';
 import Lanyard3D from './Lanyard3D';
+import SpecularButton from './SpecularButton';
 
 const roles = [
   'UI/UX Designer',
@@ -114,17 +115,14 @@ export default function Hero({ isReady = true }) {
               transition={{ type: 'spring', stiffness: 220, damping: 18, delay: 0.26 }}
               className="flex flex-wrap items-center gap-3.5 pt-1 font-heading"
             >
-              <a
-                href="#portfolio"
-                className="inline-flex items-center justify-center gap-2 bg-[#16A6B6] hover:bg-[#73D9C2] text-[#05132E] px-6 min-h-[46px] rounded-[8px] font-semibold text-xs tracking-wide shadow-[0_12px_30px_rgba(22,166,182,0.28)] hover:-translate-y-0.5 active:scale-[0.97] transition-[background-color,box-shadow,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]"
-              >
+              <SpecularButton href="#portfolio">
                 <span>Lihat Karya</span>
                 <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
+              </SpecularButton>
 
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center bg-[#0B2352]/80 hover:bg-[#174EA6]/45 border border-[#73D9C2]/30 hover:border-[#73D9C2] text-[#E5FFF5] px-6 min-h-[46px] rounded-[8px] font-semibold text-xs tracking-wide hover:-translate-y-0.5 active:scale-[0.97] transition-[background-color,border-color,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]"
+                className="inline-flex items-center justify-center bg-[#0B2352]/80 hover:bg-[#174EA6]/45 border border-[#73D9C2]/30 hover:border-[#73D9C2] text-[#E5FFF5] px-6 min-h-[46px] rounded-[10px] font-semibold text-xs tracking-wide hover:-translate-y-0.5 active:scale-[0.97] transition-[background-color,border-color,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]"
               >
                 Hubungi Saya
               </a>

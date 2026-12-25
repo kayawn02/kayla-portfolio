@@ -2,6 +2,7 @@ import React from 'react';
 import { Download, ArrowUpRight } from 'lucide-react';
 import { personalInfo } from '../data/socials';
 import { playNavClickSound } from '../utils/sound';
+import SpecularButton from './SpecularButton';
 
 export default function CVSection() {
   return (
@@ -19,16 +20,16 @@ export default function CVSection() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3 w-full md:w-auto font-heading">
-            <a
+            <SpecularButton
               href={personalInfo.cvPath}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => playNavClickSound()}
-              className="flex-1 md:flex-initial inline-flex items-center justify-center gap-2 bg-[#16A6B6] hover:bg-[#73D9C2] text-[#05132E] font-semibold text-xs px-6 min-h-[46px] rounded-[8px] transition-[background-color,transform] duration-150 active:scale-[0.97] whitespace-nowrap"
+              className="flex-1 md:flex-initial"
             >
               <Download size={15} aria-hidden="true" />
               <span>Download CV (PDF)</span>
-            </a>
+            </SpecularButton>
 
             <a
               href={personalInfo.cvPath}

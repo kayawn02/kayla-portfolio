@@ -3,13 +3,14 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ArrowUpRight, Volume2, VolumeX } from 'lucide-react';
 import { personalInfo } from '../data/socials';
 import { playNavClickSound, toggleSound } from '../utils/sound';
+import GooeyNav from './GooeyNav';
 
 const navLinks = [
-  { label: 'Home', href: '#hero' },
-  { label: 'About', href: '#about' },
-  { label: 'Portofolio', href: '#portfolio' },
-  { label: 'Pengalaman', href: '#experience' },
-  { label: 'Kontak', href: '#contact' },
+  { id: 'hero', label: 'Home', href: '#hero' },
+  { id: 'about', label: 'About', href: '#about' },
+  { id: 'portfolio', label: 'Portofolio', href: '#portfolio' },
+  { id: 'experience', label: 'Pengalaman', href: '#experience' },
+  { id: 'contact', label: 'Kontak', href: '#contact' },
 ];
 
 export default function Navbar({ onNavigate, isReady = true }) {
@@ -81,32 +82,13 @@ export default function Navbar({ onNavigate, isReady = true }) {
             </span>
           </a>
 
-          {/* Center-Right Desktop Nav Links */}
-          <div className="hidden md:flex items-center gap-7">
-            <nav aria-label="Navigasi utama" className="flex items-center gap-6">
-              {navLinks.map((link) => {
-                const isActive = activeSection === link.href.replace('#', '');
-                return (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    onClick={handleNavClick}
-                    className={`relative py-2 text-xs font-medium transition-colors duration-150 ${
-                      isActive ? 'text-[#E5FFF5]' : 'text-[#8EB2D9] hover:text-[#E5FFF5]'
-                    }`}
-                  >
-                    <span>{link.label}</span>
-                    {isActive && (
-                      <motion.span
-                        layoutId="nav-underline"
-                        className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#16A6B6] rounded-full"
-                        transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                      />
-                    )}
-                  </a>
-                );
-              })}
-            </nav>
+          {/* Center-Right Desktop GooeyNav + Actions */}
+          <div className="hidden md:flex items-center gap-5">
+            <GooeyNav
+              items={navLinks}
+              activeId={activeSection}
+              onItemClick={handleNavClick}
+            />
 
             <div className="flex items-center gap-2.5 pl-3 border-l border-[#73D9C2]/15">
               <button
