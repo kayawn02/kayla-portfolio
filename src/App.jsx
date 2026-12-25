@@ -778,9 +778,9 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Foto: diperbesar maksimal, sejajar dengan blok teks, bulatan cahaya tepat di tengah foto */}
+              {/* Foto setengah badan (pinggang ke atas): proporsional, sejajar teks di kiri, tidak sampai bawah layar */}
               <div className="relative min-h-0 h-full md:h-auto flex items-center justify-center md:justify-end">
-                <div {...pop(260, 'relative h-full md:h-[min(86vh,780px)] max-h-[58svh] md:max-h-none flex items-center justify-center')}>
+                <div {...pop(260, 'relative h-full md:h-[min(74vh,660px)] max-h-[50svh] md:max-h-none md:-mt-4 flex items-center justify-center')}>
                   <div
                     className="relative h-full flex items-center justify-center will-change-transform"
                     style={{ transform: 'scale(var(--cs, 1)) translateY(var(--cty, 0px))' }}
@@ -788,23 +788,23 @@ export default function App() {
                     {/* Bulatan cahaya biru lembut tepat di tengah di belakang foto */}
                     <div
                       aria-hidden="true"
-                      className="absolute left-1/2 top-[48%] -translate-x-1/2 -translate-y-1/2 w-[112%] aspect-square rounded-full pointer-events-none"
+                      className="absolute left-1/2 top-[48%] -translate-x-1/2 -translate-y-1/2 w-[108%] aspect-square rounded-full pointer-events-none"
                       style={{
                         background:
-                          'radial-gradient(circle, rgba(22,166,182,0.3) 0%, rgba(23,78,166,0.22) 40%, transparent 70%)'
+                          'radial-gradient(circle, rgba(22,166,182,0.32) 0%, rgba(23,78,166,0.22) 42%, transparent 72%)'
                       }}
                     />
                     <HalftoneReveal
                       srcA="/images/kayla-hero-cutout.png"
                       srcB="/images/spiderman-hero-aligned.png"
-                      aspect="1125 / 1688"
+                      aspect="1125 / 1390"
                       ready={ready}
                       disabled={photoLocked}
                       label="Ganti foto Kayla dan Spider-Man"
                       className="relative h-full max-w-full focus-visible:ring-2 focus-visible:ring-[#73D9C2] rounded-3xl"
                       style={{
-                        WebkitMaskImage: 'linear-gradient(to bottom, #000 72%, transparent 100%)',
-                        maskImage: 'linear-gradient(to bottom, #000 72%, transparent 100%)'
+                        WebkitMaskImage: 'linear-gradient(to bottom, #000 76%, transparent 100%)',
+                        maskImage: 'linear-gradient(to bottom, #000 76%, transparent 100%)'
                       }}
                     />
                   </div>
