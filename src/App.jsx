@@ -795,16 +795,16 @@ export default function App() {
                       }}
                     />
                     <HalftoneReveal
-                      srcA="/images/kayla-cutout.png"
-                      srcB="/images/spiderman-miles-morales.png"
-                      aspect="1061 / 1591"
+                      srcA="/images/kayla-hero-cutout.png"
+                      srcB="/images/spiderman-hero-aligned.png"
+                      aspect="1125 / 1688"
                       ready={ready}
                       disabled={photoLocked}
                       label="Ganti foto Kayla dan Spider-Man"
                       className="relative h-full max-w-full focus-visible:ring-2 focus-visible:ring-[#73D9C2] rounded-3xl"
                       style={{
-                        WebkitMaskImage: 'linear-gradient(to bottom, #000 68%, transparent 100%)',
-                        maskImage: 'linear-gradient(to bottom, #000 68%, transparent 100%)'
+                        WebkitMaskImage: 'linear-gradient(to bottom, #000 72%, transparent 100%)',
+                        maskImage: 'linear-gradient(to bottom, #000 72%, transparent 100%)'
                       }}
                     />
                   </div>
