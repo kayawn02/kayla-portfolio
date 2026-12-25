@@ -1,99 +1,32 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 const CSS = `
-.gn-nav {
-  position: relative;
-  border-radius: 9999px;
-  background: rgba(7, 26, 61, 0.78);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 8px 28px rgba(3, 12, 32, 0.35), inset 0 0 0 1px rgba(115, 217, 194, 0.16);
+.gn-nav{position:relative;border-radius:9999px;background:rgba(10,10,14,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 8px 30px rgba(0,0,0,.18),inset 0 0 0 1px rgba(255,255,255,.1)}
+.gn-ul{position:relative;z-index:1;display:flex;gap:.25rem;padding:.375rem;margin:0;list-style:none}
+.gn-li{position:relative;border-radius:9999px;color:rgba(255,255,255,.72);transition:color .3s ease .1s;white-space:nowrap}
+.gn-li a{display:block;padding:.5rem 1.25rem;border-radius:9999px;font-size:.875rem;font-weight:600;color:inherit;text-decoration:none;user-select:none}
+.gn-li:hover{color:#fff}
+.gn-li.is-active,.gn-li.is-active:hover{color:#0a0a0e}
+.gn-blob{position:absolute;z-index:0;pointer-events:none;opacity:0;filter:url(#gn-goo);transition:left .4s cubic-bezier(.4,0,.2,1),top .4s cubic-bezier(.4,0,.2,1),width .4s cubic-bezier(.4,0,.2,1),height .4s cubic-bezier(.4,0,.2,1),opacity .3s ease}
+.gn-pill{position:absolute;inset:0;border-radius:9999px;background:#fff}
+.gn-pop .gn-pill{animation:gn-pop .35s ease both}
+@keyframes gn-pop{from{transform:scale(.8)}to{transform:scale(1)}}
+.gn-particle,.gn-point{display:block;opacity:0;width:20px;height:20px;border-radius:9999px;transform-origin:center}
+.gn-particle{--time:5s;position:absolute;top:calc(50% - 10px);left:calc(50% - 10px);animation:gn-particle var(--time) ease 1 -350ms}
+.gn-point{background:var(--color);opacity:1;animation:gn-point var(--time) ease 1 -350ms}
+@keyframes gn-particle{
+ 0%{transform:rotate(0deg) translate(var(--start-x),var(--start-y));opacity:1;animation-timing-function:cubic-bezier(.55,0,1,.45)}
+ 70%{transform:rotate(calc(var(--rotate)*.5)) translate(calc(var(--end-x)*1.2),calc(var(--end-y)*1.2));opacity:1;animation-timing-function:ease}
+ 85%{transform:rotate(calc(var(--rotate)*.66)) translate(var(--end-x),var(--end-y));opacity:1}
+ 100%{transform:rotate(calc(var(--rotate)*1.2)) translate(calc(var(--end-x)*.5),calc(var(--end-y)*.5));opacity:1}
 }
-.gn-ul {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  gap: 0.2rem;
-  padding: 0.3rem;
-  margin: 0;
-  list-style: none;
-}
-.gn-li {
-  position: relative;
-  border-radius: 9999px;
-  color: #B8D4F0;
-  transition: color 0.25s ease;
-  white-space: nowrap;
-}
-.gn-li a {
-  display: block;
-  padding: 0.45rem 1.05rem;
-  border-radius: 9999px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: inherit;
-  text-decoration: none;
-  user-select: none;
-}
-.gn-li:hover {
-  color: #E5FFF5;
-}
-.gn-li.is-active,
-.gn-li.is-active:hover {
-  color: #05132E;
-}
-.gn-blob {
-  position: absolute;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0;
-  filter: url(#gn-goo);
-  transition: left 0.38s cubic-bezier(0.4, 0, 0.2, 1), top 0.38s cubic-bezier(0.4, 0, 0.2, 1), width 0.38s cubic-bezier(0.4, 0, 0.2, 1), height 0.38s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease;
-}
-.gn-pill {
-  position: absolute;
-  inset: 0;
-  border-radius: 9999px;
-  background: #16A6B6;
-}
-.gn-pop .gn-pill {
-  animation: gn-pop 0.32s ease both;
-}
-@keyframes gn-pop {
-  from { transform: scale(0.84); }
-  to { transform: scale(1); }
-}
-.gn-particle,
-.gn-point {
-  display: block;
-  opacity: 0;
-  width: 16px;
-  height: 16px;
-  border-radius: 9999px;
-  transform-origin: center;
-}
-.gn-particle {
-  --time: 1.1s;
-  position: absolute;
-  top: calc(50% - 8px);
-  left: calc(50% - 8px);
-  animation: gn-particle var(--time) ease 1;
-}
-.gn-point {
-  background: var(--color);
-  opacity: 1;
-  animation: gn-point var(--time) ease 1;
-}
-@keyframes gn-particle {
-  0% { transform: rotate(0deg) translate(var(--start-x), var(--start-y)); opacity: 1; }
-  75% { transform: rotate(calc(var(--rotate) * 0.6)) translate(var(--end-x), var(--end-y)); opacity: 1; }
-  100% { transform: rotate(var(--rotate)) translate(calc(var(--end-x) * 0.5), calc(var(--end-y) * 0.5)); opacity: 0; }
-}
-@keyframes gn-point {
-  0% { transform: scale(0); opacity: 0; }
-  35% { transform: scale(calc(var(--scale) * 0.6)); opacity: 1; }
-  70% { transform: scale(var(--scale)); opacity: 1; }
-  100% { transform: scale(0); opacity: 0; }
+@keyframes gn-point{
+ 0%{transform:scale(0);opacity:0;animation-timing-function:cubic-bezier(.55,0,1,.45)}
+ 25%{transform:scale(calc(var(--scale)*.25))}
+ 38%{opacity:1}
+ 65%{transform:scale(var(--scale));opacity:1;animation-timing-function:ease}
+ 85%{transform:scale(var(--scale));opacity:1}
+ 100%{transform:scale(0);opacity:0}
 }
 `;
 
@@ -106,14 +39,18 @@ const getXY = (distance, i, total) => {
 export default function GooeyNav({
   items,
   activeId,
-  onItemClick,
-  colors = ['#16A6B6', '#73D9C2', '#E5FFF5', '#174EA6'],
+  animationTime = 600,
+  particleCount = 15,
+  particleDistances = [90, 10],
+  particleR = 100,
+  timeVariance = 300,
+  colors = ['#ffffff', '#7ab8ff', '#38bdf8', '#bfe3ff'],
 }) {
   const ulRef = useRef(null);
   const blobRef = useRef(null);
   const liRefs = useRef([]);
   const indexOf = (id) => items.findIndex((i) => i.id === id);
-  const [current, setCurrent] = useState(() => Math.max(0, indexOf(activeId)));
+  const [current, setCurrent] = useState(() => indexOf(activeId));
   const activeRef = useRef(activeId);
   activeRef.current = activeId;
   const lock = useRef(false);
@@ -122,10 +59,7 @@ export default function GooeyNav({
   const mounted = useRef(false);
 
   useEffect(() => {
-    if (!lock.current) {
-      const idx = indexOf(activeId);
-      if (idx >= 0) setCurrent(idx);
-    }
+    if (!lock.current) setCurrent(indexOf(activeId));
   }, [activeId]);
 
   useEffect(() => {
@@ -134,8 +68,7 @@ export default function GooeyNav({
       clearTimeout(idleT.current);
       idleT.current = setTimeout(() => {
         lock.current = false;
-        const idx = indexOf(activeRef.current);
-        if (idx >= 0) setCurrent(idx);
+        setCurrent(indexOf(activeRef.current));
       }, 180);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -159,43 +92,43 @@ export default function GooeyNav({
     b.style.width = li.offsetWidth + 'px';
     b.style.height = li.offsetHeight + 'px';
   };
-
   useLayoutEffect(place, [current]);
-
   useEffect(() => {
     const ro = new ResizeObserver(place);
-    if (ulRef.current) ro.observe(ulRef.current);
+    ulRef.current && ro.observe(ulRef.current);
     document.fonts?.ready.then(place);
     return () => ro.disconnect();
   }, [current]);
 
   const makeParticles = (el) => {
-    const particleCount = 10;
+    el.style.setProperty('--time', `${animationTime * 2 + timeVariance}ms`);
     for (let i = 0; i < particleCount; i++) {
-      const start = getXY(55, particleCount - i, particleCount);
-      const end = getXY(8 + noise(5), particleCount - i, particleCount);
-      const scale = 0.8 + noise(0.2);
-      const color = colors[Math.floor(Math.random() * colors.length)];
-      const rotate = noise(40);
-
-      const particle = document.createElement('span');
-      const point = document.createElement('span');
-      particle.className = 'gn-particle';
-      particle.style.setProperty('--start-x', `${start[0]}px`);
-      particle.style.setProperty('--start-y', `${start[1]}px`);
-      particle.style.setProperty('--end-x', `${end[0]}px`);
-      particle.style.setProperty('--end-y', `${end[1]}px`);
-      particle.style.setProperty('--rotate', `${rotate}deg`);
-
-      point.className = 'gn-point';
-      point.style.setProperty('--scale', `${scale}`);
-      point.style.setProperty('--color', color);
-
-      particle.appendChild(point);
-      el.appendChild(particle);
+      const t = animationTime * 2 + noise(timeVariance * 2);
+      const rot = noise(particleR / 10);
+      const p = {
+        start: getXY(particleDistances[0], particleCount - i, particleCount),
+        end: getXY(particleDistances[1] + noise(7), particleCount - i, particleCount),
+        scale: 1 + noise(0.2),
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rotate: rot > 0 ? (rot + particleR / 20) * 10 : (rot - particleR / 20) * 10,
+      };
       setTimeout(() => {
-        if (el.contains(particle)) el.removeChild(particle);
-      }, 1150);
+        const particle = document.createElement('span');
+        const point = document.createElement('span');
+        particle.className = 'gn-particle';
+        particle.style.setProperty('--start-x', `${p.start[0]}px`);
+        particle.style.setProperty('--start-y', `${p.start[1]}px`);
+        particle.style.setProperty('--end-x', `${p.end[0]}px`);
+        particle.style.setProperty('--end-y', `${p.end[1]}px`);
+        particle.style.setProperty('--time', `${t}ms`);
+        particle.style.setProperty('--scale', `${p.scale}`);
+        particle.style.setProperty('--color', p.color);
+        particle.style.setProperty('--rotate', `${p.rotate}deg`);
+        point.className = 'gn-point';
+        particle.appendChild(point);
+        el.appendChild(particle);
+        setTimeout(() => particle.remove(), t);
+      }, 30);
     }
   };
 
@@ -204,57 +137,44 @@ export default function GooeyNav({
       mounted.current = true;
       return;
     }
-    const now = Date.now();
-    if (now - lastBurst.current < 260) return;
-    lastBurst.current = now;
     const b = blobRef.current;
-    if (!b) return;
+    if (!b || current < 0) return;
+    const now = performance.now();
+    if (now - lastBurst.current < 320) return;
+    lastBurst.current = now;
     b.classList.remove('gn-pop');
     void b.offsetWidth;
     b.classList.add('gn-pop');
     makeParticles(b);
   }, [current]);
 
-  const handleClick = (idx) => {
-    lock.current = true;
-    setCurrent(idx);
-    if (onItemClick) onItemClick();
-  };
-
   return (
     <>
       <style>{CSS}</style>
-      <svg className="hidden" aria-hidden="true">
+      <svg className="fixed w-0 h-0 pointer-events-none" aria-hidden="true">
         <defs>
           <filter id="gn-goo">
-            <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
-            <feColorMatrix
-              in="blur"
-              mode="matrix"
-              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7"
-              result="goo"
-            />
+            <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur" />
+            <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="goo" />
             <feComposite in="SourceGraphic" in2="goo" operator="atop" />
           </filter>
         </defs>
       </svg>
-
-      <nav aria-label="Navigasi utama" className="gn-nav hidden md:block">
+      <nav aria-label="Main navigation" className="gn-nav">
         <div ref={blobRef} className="gn-blob" aria-hidden="true">
           <span className="gn-pill" />
         </div>
-        <ul ref={ulRef} className="gn-ul font-heading">
-          {items.map((item, idx) => (
-            <li
-              key={item.id}
-              ref={(el) => (liRefs.current[idx] = el)}
-              className={`gn-li ${current === idx ? 'is-active' : ''}`}
-            >
+        <ul ref={ulRef} className="gn-ul">
+          {items.map((n, i) => (
+            <li key={n.id} ref={(el) => (liRefs.current[i] = el)} className={`gn-li ${current === i ? 'is-active' : ''}`}>
               <a
-                href={`#${item.id}`}
-                onClick={() => handleClick(idx)}
+                href={`#${n.id}`}
+                onClick={() => {
+                  lock.current = true;
+                  setCurrent(i);
+                }}
               >
-                {item.label}
+                {n.label}
               </a>
             </li>
           ))}

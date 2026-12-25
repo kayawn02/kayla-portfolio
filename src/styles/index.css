@@ -2,126 +2,38 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --ink: #071A3D;
-  --ink-deep: #05132E;
-  --surface: #0B2352;
-  --cobalt: #174EA6;
-  --accent: #16A6B6;
-  --accent-soft: #73D9C2;
-  --text: #E5FFF5;
-  --muted: #8EB2D9;
-  --muted-strong: #B8D4F0;
-  --line: rgba(115, 217, 194, 0.14);
-  --line-strong: rgba(22, 166, 182, 0.45);
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-}
-
 @layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
   html {
     scroll-behavior: smooth;
-    color-scheme: dark;
+    background-color: #08080A;
   }
 
   body {
-    background-color: var(--ink);
-    color: var(--text);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #fafaf8;
+    color: #111111;
+    font-family: 'Plus Jakarta Sans', sans-serif;
     overflow-x: hidden;
-    caret-color: var(--accent);
-  }
-
-  h1, h2, h3, h4, h5, h6, .font-heading {
-    font-family: 'Sora', 'Inter', sans-serif;
-  }
-
-  .font-mono {
-    font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
-  }
-
-  a[href],
-  button:not(:disabled),
-  summary,
-  select:not(:disabled),
-  label[for],
-  input[type='checkbox']:not(:disabled),
-  input[type='radio']:not(:disabled),
-  [role='button']:not([aria-disabled='true']),
-  [role='tab']:not([aria-disabled='true']) {
-    cursor: pointer;
-  }
-
-  button:disabled,
-  select:disabled,
-  [aria-disabled='true'] {
-    cursor: not-allowed;
-  }
-
-  a:focus-visible,
-  button:focus-visible,
-  input:focus-visible,
-  textarea:focus-visible,
-  select:focus-visible,
-  [tabindex]:focus-visible {
-    outline: 2px solid var(--accent-soft);
-    outline-offset: 2px;
-  }
-
-  ::selection {
-    background-color: rgba(22, 166, 182, 0.32);
-    color: var(--text);
   }
 
   ::-webkit-scrollbar {
-    width: 6px;
+    width: 5px;
   }
   ::-webkit-scrollbar-track {
-    background: var(--ink-deep);
+    background: #08080A;
   }
   ::-webkit-scrollbar-thumb {
-    background: var(--cobalt);
-    border-radius: 999px;
+    background: #27272A;
+    border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--accent);
+    background: #38bdf8;
   }
-}
-
-/* Hollow Outline Display Text */
-.hero-outline-text {
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(229, 255, 245, 0.72);
-}
-
-/* Blue Surface Card Elevation */
-.dp-card {
-  background: rgba(11, 35, 82, 0.72);
-  border: 1px solid rgba(115, 217, 194, 0.14);
-  border-radius: 12px;
-  box-shadow: 0 18px 48px rgba(3, 12, 32, 0.25);
-  transition: transform 220ms var(--ease-out), border-color 220ms var(--ease-out), box-shadow 220ms var(--ease-out), background-color 220ms var(--ease-out);
-}
-
-.dp-card:hover {
-  background: rgba(16, 46, 105, 0.85);
-  border-color: rgba(22, 166, 182, 0.55);
-  box-shadow: 0 24px 60px rgba(3, 12, 32, 0.42);
-  transform: translateY(-4px);
-}
-
-/* Tech Stack Circuit Pulse */
-@keyframes tech-cable-travel {
-  0% {
-    stroke-dashoffset: 60;
-  }
-  100% {
-    stroke-dashoffset: 0;
-  }
-}
-
-.tech-cable-flow {
-  stroke-dasharray: 8 10;
-  animation: tech-cable-travel 1.8s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
