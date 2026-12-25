@@ -1,12 +1,11 @@
-// Graphic Design Portfolio Data — Kayla Alia Atarani
-// Clean, 100% genuine assets, Galaxy Blue aesthetic, strictly 2 categories: "Sosial Media" & "Logo"
+// Graphic Design Portfolio Data - Kayla Alia Atarani
+// Clean, 100% genuine assets, strictly 2 categories: "Sosial Media" & "Logo"
 
 export const designCategories = [
   "Sosial Media",
   "Logo"
 ];
 
-// Exactly 4 Circular / Round Logos as requested by the user
 export const logos = [
   {
     id: "logo-sankara",
@@ -58,8 +57,143 @@ export const logos = [
   }
 ];
 
-// Unified Social Media & Publication Showcase (All 15 works in ONE slideable collection)
+// Unified Social Media & Publication Showcase (20 works arranged in curated order)
 export const socialMediaPosts = [
+  // 1. Featured Profile & Competition Infographics
+  {
+    id: "sm-new-01",
+    title: "Wakadep Medinfo HMJ TI Kabinet Sankara",
+    category: "Profil Pengurus",
+    type: "Poster Profil",
+    year: "2026",
+    tool: "Canva & Figma",
+    image: "/images/designs/media/poster-wakadep-medinfo.jpg",
+    summary: "Poster profil resmi Wakil Departemen Media dan Informasi HMJ TI Polinela Kabinet Sankara."
+  },
+  {
+    id: "sm-new-02",
+    title: "Poster Infografis FertiFlow",
+    category: "Poster Kompetisi",
+    type: "Infografis Proyek",
+    year: "2026",
+    tool: "Canva & Figma",
+    image: "/images/designs/media/poster-fertiflow.jpg",
+    summary: "Poster infografis sistem irigasi dan fertigasi cerdas berbasis IoT dan AI untuk kompetisi AITEC."
+  },
+  {
+    id: "sm-new-03",
+    title: "Poster Infografis SangSmart",
+    category: "Poster Kompetisi",
+    type: "Infografis Proyek",
+    year: "2025",
+    tool: "Canva & Figma",
+    image: "/images/designs/media/poster-sangsmart.jpg",
+    summary: "Poster infografis aplikasi cerdas petani pisang SangSmart untuk lomba UI/UX Point Project 3.0."
+  },
+  // 2. Hari Besar & Apresiasi HMJ TI Kabinet Sankara
+  {
+    id: "sm-new-04",
+    title: "Hari Lahir Pancasila 01 Juni 2026",
+    category: "Poster Peringatan",
+    type: "Pamflet & Poster",
+    year: "2026",
+    tool: "Canva & Figma",
+    image: "/images/designs/media/poster-pancasila-2026.jpg",
+    summary: "Poster peringatan Hari Lahir Pancasila 01 Juni 2026 oleh Departemen Media & Informasi HMJ TI."
+  },
+  {
+    id: "sm-new-05",
+    title: "Selamat Tahun Baru Islam 1448 H",
+    category: "Poster Peringatan",
+    type: "Pamflet & Poster",
+    year: "2026",
+    tool: "Canva & Figma",
+    image: "/images/designs/media/poster-tahun-baru-islam-1448h.jpg",
+    summary: "Poster ucapan 1 Muharram 1448 H resmi HMJ Teknologi Informasi Kabinet Sankara."
+  },
+  {
+    id: "sm-12",
+    title: "Poster Apresiasi JTI Berprestasi",
+    category: "Poster Prestasi",
+    type: "Pamflet & Poster",
+    year: "2026",
+    tool: "Canva & Figma",
+    image: "/images/designs/media/jti-berprestasi.webp",
+    summary: "Poster penghargaan apresiasi mahasiswa Jurusan TI yang meraih gelar juara di ajang kompetisi nasional."
+  },
+  {
+    id: "sm-13",
+    title: "Peringatan Hari Besar Nasional",
+    category: "Poster Peringatan",
+    type: "Pamflet & Poster",
+    year: "2026",
+    tool: "Canva & Figma",
+    image: "/images/designs/media/hari-besar-sankara.webp",
+    summary: "Desain poster ucapan peringatan hari nasional resmi kepengurusan HMJ TI Polinela."
+  },
+  // 3. Feed Publikasi HMJ TI
+  {
+    id: "sm-06",
+    title: "Materi Sosialisasi Akademik HMJ TI",
+    category: "Feed Instagram",
+    type: "Instagram Single Post",
+    year: "2026",
+    tool: "Canva & Figma",
+    image: "/images/designs/media/feed-10.webp",
+    summary: "Desain feed Instagram untuk sosialisasi agenda akademik jurusan dengan kontras warna tajam."
+  },
+  {
+    id: "sm-07",
+    title: "Publikasi Resmi Kegiatan Mahasiswa",
+    category: "Feed Instagram",
+    type: "Instagram Single Post",
+    year: "2026",
+    tool: "Canva & Figma",
+    image: "/images/designs/media/feed-33.webp",
+    summary: "Konten visual promosi acara tahunan kepengurusan mahasiswa dengan tata letak dinamis."
+  },
+  // 4. FertiFlow Campaign & Feed Series
+  {
+    id: "sm-08",
+    title: "Banner Kampanye Inovasi FertiFlow",
+    category: "Digital Banner",
+    type: "Landscape Banner",
+    year: "2026",
+    tool: "Canva & Figma",
+    image: "/images/designs/media/fertiflow-banner.webp",
+    summary: "Key visual promosi sistem irigasi presisi berbasis IoT untuk presentasi lomba dan publikasi digital."
+  },
+  {
+    id: "sm-09",
+    title: "Telemetri Kelembapan Tanah IoT",
+    category: "FertiFlow Series",
+    type: "Instagram Feed",
+    year: "2026",
+    tool: "Canva & Figma",
+    image: "/images/designs/media/fertiflow-11.webp",
+    summary: "Visualisasi infografis cara kerja sensor tanah dan pengiriman data telemetri real-time ke cloud."
+  },
+  {
+    id: "sm-10",
+    title: "Otomasi Katup Irigasi Presisi",
+    category: "FertiFlow Series",
+    type: "Instagram Feed",
+    year: "2026",
+    tool: "Canva & Figma",
+    image: "/images/designs/media/fertiflow-12.webp",
+    summary: "Desain edukatif mengenai aktuator pompa dan katup solenoid otomatis penghemat air irigasi."
+  },
+  {
+    id: "sm-11",
+    title: "Dashboard Antarmuka Pengguna Mobile",
+    category: "FertiFlow Series",
+    type: "Instagram Feed",
+    year: "2026",
+    tool: "Canva & Figma",
+    image: "/images/designs/media/fertiflow-13.webp",
+    summary: "Sorotan tampilan aplikasi Flutter untuk kontrol jarak jauh irigasi lahan pertanian cerdas."
+  },
+  // 5. Instagram Carousel Series (1-5 sequential)
   {
     id: "sm-01",
     title: "Informasi & Alur Program HMJ TI",
@@ -110,86 +244,7 @@ export const socialMediaPosts = [
     image: "/images/designs/media/carousel-5.webp",
     summary: "Penutup slide carousel dengan tautan registrasi dan kontak resmi panitia organisasi."
   },
-  {
-    id: "sm-06",
-    title: "Materi Sosialisasi Akademik HMJ TI",
-    category: "Feed Instagram",
-    type: "Instagram Single Post",
-    year: "2026",
-    tool: "Canva & Figma",
-    image: "/images/designs/media/feed-10.webp",
-    summary: "Desain feed Instagram untuk sosialisasi agenda akademik jurusan dengan kontras warna tajam."
-  },
-  {
-    id: "sm-07",
-    title: "Publikasi Resmi Kegiatan Mahasiswa",
-    category: "Feed Instagram",
-    type: "Instagram Single Post",
-    year: "2026",
-    tool: "Canva & Figma",
-    image: "/images/designs/media/feed-33.webp",
-    summary: "Konten visual promosi acara tahunan kepengurusan mahasiswa dengan tata letak dinamis."
-  },
-  {
-    id: "sm-08",
-    title: "Banner Kampanye Inovasi FertiFlow",
-    category: "Digital Banner",
-    type: "Landscape Banner",
-    year: "2026",
-    tool: "Canva & Figma",
-    image: "/images/designs/media/fertiflow-banner.webp",
-    summary: "Key visual promosi sistem irigasi presisi berbasis IoT untuk presentasi lomba dan publikasi digital."
-  },
-  {
-    id: "sm-09",
-    title: "Telemetri Kelembapan Tanah IoT",
-    category: "FertiFlow Series",
-    type: "Instagram Feed",
-    year: "2026",
-    tool: "Canva & Figma",
-    image: "/images/designs/media/fertiflow-11.webp",
-    summary: "Visualisasi infografis cara kerja sensor tanah dan pengiriman data telemetri real-time ke cloud."
-  },
-  {
-    id: "sm-10",
-    title: "Otomasi Katup Irigasi Presisi",
-    category: "FertiFlow Series",
-    type: "Instagram Feed",
-    year: "2026",
-    tool: "Canva & Figma",
-    image: "/images/designs/media/fertiflow-12.webp",
-    summary: "Desain edukatif mengenai aktuator pompa dan katup solenoid otomatis penghemat air irigasi."
-  },
-  {
-    id: "sm-11",
-    title: "Dashboard Antarmuka Pengguna Mobile",
-    category: "FertiFlow Series",
-    type: "Instagram Feed",
-    year: "2026",
-    tool: "Canva & Figma",
-    image: "/images/designs/media/fertiflow-13.webp",
-    summary: "Sorotan tampilan aplikasi Flutter untuk kontrol jarak jauh irigasi lahan pertanian cerdas."
-  },
-  {
-    id: "sm-12",
-    title: "Poster Apresiasi JTI Berprestasi",
-    category: "Poster Prestasi",
-    type: "Pamflet & Poster",
-    year: "2026",
-    tool: "Canva & Figma",
-    image: "/images/designs/media/jti-berprestasi.webp",
-    summary: "Poster penghargaan apresiasi mahasiswa Jurusan TI yang meraih gelar juara di ajang kompetisi nasional."
-  },
-  {
-    id: "sm-13",
-    title: "Peringatan Hari Besar Nasional",
-    category: "Poster Peringatan",
-    type: "Pamflet & Poster",
-    year: "2026",
-    tool: "Canva & Figma",
-    image: "/images/designs/media/hari-besar-sankara.webp",
-    summary: "Desain poster ucapan peringatan hari nasional resmi kepengurusan HMJ TI Polinela."
-  },
+  // 6. Pamflet Polinela Creative / Menfess
   {
     id: "sm-14",
     title: "Pamflet Publikasi Menfess Mahasiswa Polinela",
@@ -212,6 +267,5 @@ export const socialMediaPosts = [
   }
 ];
 
-// Backwards compatibility alias
 export const designCollections = socialMediaPosts;
 export const designs = socialMediaPosts;

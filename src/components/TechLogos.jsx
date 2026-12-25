@@ -13,28 +13,28 @@ export function FigmaLogo({ className = "w-10 h-10" }) {
   );
 }
 
-// User provided exact official Flutter Origami Logo
+// Official Flutter Origami SVG (transparent background)
 export function FlutterLogo({ className = "w-10 h-10" }) {
   return (
-    <img
-      src="/images/tech/flutter.png"
-      alt="Flutter"
-      className={`${className} object-contain filter drop-shadow-sm select-none`}
-      loading="lazy"
-    />
+    <svg className={className} viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M74.4 6.4L16.4 64.4L34.3 82.3L110.2 6.4H74.4Z" fill="#47C5FB"/>
+      <path d="M74.4 60L43.3 91.1L61.2 109L79.1 91.1L110.2 60H74.4Z" fill="#47C5FB"/>
+      <path d="M61.2 109L74.4 122.2H110.2L79.1 91.1L61.2 109Z" fill="#00569E"/>
+      <path d="M43.3 91.1L61.2 73.2L79.1 91.1L61.2 109L43.3 91.1Z" fill="#00B5F8"/>
+      <path d="M61.2 109L76.1 104L77.6 92.6L61.2 109Z" fill="#003D73" fillOpacity="0.6"/>
+    </svg>
   );
 }
 
-// Official Dart Logo
+// Official Dart Logo SVG matching user reference (transparent background)
 export function DartLogo({ className = "w-10 h-10" }) {
   return (
     <svg className={className} viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M4.6 22.8L22.8 4.6C24.4 3 26.6 2 29 2H78.8L2 78.8V29C2 26.6 3 24.4 4.6 22.8Z" fill="#00B4AB"/>
-      <path d="M105.2 4.6L123.4 22.8C125 24.4 126 26.6 126 29V78.8L78.8 2H29L105.2 4.6Z" fill="#0081C6"/>
-      <path d="M123.4 105.2L105.2 123.4C103.6 125 101.4 126 99 126H49.2L126 49.2V99C126 101.4 125 103.6 123.4 105.2Z" fill="#00599C"/>
-      <path d="M22.8 123.4L4.6 105.2C3 103.6 2 101.4 2 99V49.2L49.2 126H99L22.8 123.4Z" fill="#0081C6"/>
-      <path d="M37.8 37.8L90.2 90.2L73.2 107.2C71.6 108.8 69.4 109.8 67 109.8H45L37.8 102.6V37.8Z" fill="#00B4AB"/>
-      <path d="M90.2 37.8L37.8 90.2L54.8 107.2C56.4 108.8 58.6 109.8 61 109.8H83L90.2 102.6V37.8Z" fill="#00599C"/>
+      <path d="M27.3 29.7L12.6 62.6C10.5 67.3 11.4 72.8 14.9 76.5L31.4 94.1L27.3 29.7Z" fill="#1565C0"/>
+      <path d="M27.3 29.7L59.4 12.6C64.2 10.1 70 11 73.8 14.8L91.1 32.1L27.3 29.7Z" fill="#42A5F5"/>
+      <path d="M27.3 29.7H84.4C87.4 29.7 90.2 30.9 92.3 33L114 54.7V98.5H95.4L27.3 29.7Z" fill="#1565C0"/>
+      <path d="M27.3 29.7L95.4 98.5H35.6C31 98.5 27.3 94.8 27.3 90.2V29.7Z" fill="#42A5F5"/>
+      <path d="M35.6 98.5H95.4V115H51.5L35.6 98.5Z" fill="#81D4FA"/>
     </svg>
   );
 }

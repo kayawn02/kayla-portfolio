@@ -16,7 +16,7 @@ export const projects = [
     summary: "Sistem otomasi fertigasi dan irigasi cerdas berbasis IoT yang memadukan mikrokontroler ESP32, sensor kelembapan tanah, Edge AI deteksi penyakit tanaman (YOLO & TFLite), dan aplikasi mobile Flutter terintegrasi Firebase Realtime Database.",
     tools: ["Flutter", "Dart", "ESP32", "Arduino", "Firebase", "VS Code"],
     tags: ["Flutter", "Dart", "ESP32", "IoT", "Arduino", "Firebase RTDB", "TFLite YOLO", "Google Gemini AI", "Smart Agriculture"],
-    thumbnail: "/images/projects/fertiflow-thumb.svg",
+    thumbnail: "/images/projects/fertiflow-cover.jpg",
     github: "https://github.com/kayawn02/FertiFlow",
     demo: null,
     points: [
@@ -64,7 +64,7 @@ export const projects = [
     summary: "Aplikasi mobile pertanian cerdas yang dirancang untuk mendukung petani pisang (Making Banana Farming Smarter) melalui edukasi digital terstruktur, monitoring lahan perkebunan, konsultasi pakar, dan asisten interaktif berbasis AI.",
     tools: ["Figma", "Canva"],
     tags: ["Figma", "UI/UX Design", "Wireframing", "User Flow", "Interactive Prototyping", "Design System", "AgriTech", "Banana Farming"],
-    thumbnail: "/images/projects/sangsmart-thumb.svg",
+    thumbnail: "/images/projects/sangsmart-cover.jpg",
     github: "https://github.com/kayawn02/SangSmart-UIUX",
     demo: "https://www.figma.com/design/y2duhjtVbZN8uUf2heTY1z/Untitled",
     points: [

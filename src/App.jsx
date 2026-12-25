@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import GooeyNav from './components/GooeyNav';
 import SpecularButton from './components/SpecularButton';
 import HalftoneReveal from './components/HalftoneReveal';
@@ -210,8 +211,8 @@ function SkillCard({ skill, index }) {
             />
           </svg>
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className="w-9 h-9 rounded-xl bg-white/90 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-              <Logo className="w-5 h-5" />
+            <div className="w-10 h-10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+              <Logo className="w-7 h-7" />
             </div>
           </div>
         </div>
@@ -357,6 +358,159 @@ function FitText({ text }) {
         style={{ backgroundImage: 'linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0.02))' }}
       >
         {text}
+      </div>
+    </div>
+  );
+}
+
+function ProjectCarousel3D({ items, onSelect }) {
+  const [active, setActive] = useState(0);
+  const count = items.length;
+
+  const prev = () => setActive(i => (i - 1 + count) % count);
+  const next = () => setActive(i => (i + 1) % count);
+
+  return (
+    <div className="mt-12">
+      <div className="relative flex items-center justify-center min-h-[480px] sm:min-h-[530px] overflow-hidden sm:overflow-visible">
+        <button
+          type="button"
+          onClick={prev}
+          aria-label="Projek sebelumnya"
+          className="absolute left-1 sm:left-4 lg:left-12 z-30 w-11 h-11 rounded-full bg-white text-[#030a1c] shadow-lg hover:bg-[#E5FFF5] transition-colors flex items-center justify-center"
+        >
+          <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+
+        <div className="relative w-full max-w-4xl h-[470px] sm:h-[515px] flex items-center justify-center">
+          {items.map((proj, idx) => {
+            const isCenter = idx === active;
+            let rel = idx - active;
+            if (count > 2) {
+              if (rel > count / 2) rel -= count;
+              if (rel < -count / 2) rel += count;
+            }
+            const sideDir = rel === 0 ? 0 : rel > 0 ? 1 : -1;
+            const [shortTitle] = proj.title.split(':');
+
+            return (
+              <motion.article
+                key={proj.id}
+                onClick={() => {
+                  if (!isCenter) setActive(idx);
+                }}
+                initial={false}
+                animate={{
+                  x: isCenter ? 0 : sideDir * 290,
+                  y: isCenter ? 0 : 18,
+                  scale: isCenter ? 1 : 0.86,
+                  rotate: isCenter ? 0 : sideDir * 6,
+                  opacity: isCenter ? 1 : 0.72
+                }}
+                transition={{ type: 'spring', stiffness: 220, damping: 24 }}
+                style={{ zIndex: isCenter ? 20 : 10 }}
+                className={`absolute w-[290px] sm:w-[360px] h-[460px] sm:h-[505px] rounded-[28px] overflow-hidden border transition-shadow duration-300 ${
+                  isCenter
+                    ? 'border-[#73D9C2]/55 shadow-[0_26px_64px_rgba(22,166,182,0.25)]'
+                    : 'hidden md:block border-white/15 cursor-pointer hover:opacity-90'
+                }`}
+              >
+                <img
+                  src={proj.thumbnail}
+                  alt={proj.title}
+                  width="1200"
+                  height="800"
+                  className="absolute inset-0 w-full h-full object-cover"
+                  loading="lazy"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      'linear-gradient(180deg, rgba(3,10,28,0.18) 0%, rgba(4,13,33,0.45) 38%, rgba(4,13,33,0.92) 60%, #030a1c 100%)'
+                  }}
+                />
+
+                <div className="relative h-full p-5 sm:p-6 flex flex-col justify-between">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-[#030a1c]/75 border border-white/15 text-white">
+                      {String(idx + 1).padStart(2, '0')} · {proj.category}
+                    </span>
+                    <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#030a1c]/75 border border-white/15 text-white/90">
+                      {proj.year}
+                    </span>
+                  </div>
+
+                  <div className="text-center">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#73D9C2]">
+                      {proj.role}
+                    </p>
+                    <h3 className="mt-1.5 font-display text-2xl sm:text-3xl font-extrabold italic tracking-tight text-white">
+                      {shortTitle}
+                    </h3>
+                    <p className="mt-2.5 text-xs sm:text-sm text-white/75 leading-relaxed line-clamp-2">
+                      {proj.summary}
+                    </p>
+
+                    <div className="mt-4 flex flex-wrap justify-center gap-1.5">
+                      {(proj.tools || []).slice(0, 3).map(tech => (
+                        <span
+                          key={tech}
+                          className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/10 border border-white/15 text-white/90"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+
+                    {isCenter && (
+                      <div className="mt-5">
+                        <button
+                          type="button"
+                          onClick={e => {
+                            e.stopPropagation();
+                            onSelect(proj);
+                          }}
+                          className="inline-flex items-center justify-center min-h-[42px] px-6 rounded-full bg-white text-[#030a1c] text-xs font-extrabold tracking-wide uppercase hover:bg-[#E5FFF5] transition-colors"
+                        >
+                          Lihat Detail
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </motion.article>
+            );
+          })}
+        </div>
+
+        <button
+          type="button"
+          onClick={next}
+          aria-label="Projek berikutnya"
+          className="absolute right-1 sm:right-4 lg:right-12 z-30 w-11 h-11 rounded-full bg-white text-[#030a1c] shadow-lg hover:bg-[#E5FFF5] transition-colors flex items-center justify-center"
+        >
+          <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </button>
+      </div>
+
+      <div className="mt-6 flex items-center justify-center gap-2">
+        {items.map((proj, idx) => (
+          <button
+            key={proj.id}
+            type="button"
+            onClick={() => setActive(idx)}
+            aria-label={`Tampilkan projek ${proj.title}`}
+            className={`h-2 rounded-full transition-all duration-300 ${
+              idx === active ? 'w-8 bg-[#73D9C2]' : 'w-2 bg-white/25 hover:bg-white/50'
+            }`}
+          />
+        ))}
       </div>
     </div>
   );
@@ -584,7 +738,7 @@ export default function App() {
         {/* HERO: nama di kiri, foto utuh di kanan, tidak saling menutupi */}
         <section id="hero" ref={heroSectionRef} className="relative h-[170vh] md:h-[200vh]">
           <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
-            <div className="relative h-full max-w-7xl mx-auto px-5 sm:px-8 pt-24 md:pt-20 pb-6 grid grid-rows-[auto_1fr] md:grid-rows-1 md:grid-cols-[1.1fr_0.9fr] items-center gap-4 md:gap-10">
+            <div className="relative h-full max-w-7xl mx-auto px-5 sm:px-8 pt-24 md:pt-20 pb-6 grid grid-rows-[auto_1fr] md:grid-rows-1 md:grid-cols-[1.02fr_0.98fr] items-center gap-4 md:gap-8">
               <div
                 className="relative z-10 will-change-transform"
                 style={{ opacity: 'var(--bgo, 1)', transform: 'translateY(var(--btx, 0px))' }}
@@ -629,9 +783,9 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Foto: tinggi disamakan dengan blok teks, tepi bawah memudar ke latar */}
+              {/* Foto: diperbesar, sejajar dengan blok teks, tepi bawah memudar ke latar */}
               <div className="relative min-h-0 h-full md:h-auto flex items-center justify-center md:justify-end">
-                <div {...pop(260, 'relative h-full md:h-[min(60vh,540px)] max-h-[44svh] md:max-h-none flex items-center justify-center')}>
+                <div {...pop(260, 'relative h-full md:h-[min(78vh,700px)] max-h-[54svh] md:max-h-none flex items-center justify-center')}>
                   <div
                     className="relative h-full flex items-center justify-center will-change-transform"
                     style={{ transform: 'scale(var(--cs, 1)) translateY(var(--cty, 0px))' }}
@@ -807,52 +961,9 @@ export default function App() {
             />
 
             {workTab === 'projects' && (
-              <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-                {projects.map((proj, idx) => (
-                  <Reveal key={proj.id} delay={idx * 90}>
-                    <article className="glass glass-hover group rounded-3xl overflow-hidden flex flex-col h-full">
-                      <div className="relative aspect-[16/10] overflow-hidden bg-[#030a1c]">
-                        <img
-                          src={proj.thumbnail}
-                          alt={proj.title}
-                          width="1600"
-                          height="1000"
-                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                          loading="lazy"
-                        />
-                        <span className="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-semibold bg-[#030a1c]/75 text-white">
-                          {proj.year}
-                        </span>
-                      </div>
-
-                      <div className="p-6 sm:p-8 flex-1 flex flex-col">
-                        <p className="text-xs font-semibold text-[#73D9C2]">{proj.category}</p>
-                        <h3 className="mt-2 font-display font-bold text-xl sm:text-2xl text-white leading-snug">{proj.title}</h3>
-                        <p className="mt-3 text-sm text-white/60 leading-relaxed line-clamp-3 flex-1">{proj.summary}</p>
-
-                        <div className="mt-5 flex flex-wrap gap-1.5">
-                          {(proj.tools || []).map(tech => (
-                            <span key={tech} className="px-2.5 py-1 rounded-full text-xs border border-white/12 text-white/70">
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
-
-                        <div className="mt-6 pt-5 border-t border-white/10 flex items-center justify-between gap-4">
-                          <span className="text-xs text-white/55 truncate">{proj.role}</span>
-                          <button
-                            type="button"
-                            onClick={() => setSelectedProject(proj)}
-                            className="shrink-0 min-h-[40px] px-5 rounded-full bg-white text-[#030a1c] text-xs font-bold hover:bg-[#E5FFF5] transition-colors"
-                          >
-                            Lihat Detail
-                          </button>
-                        </div>
-                      </div>
-                    </article>
-                  </Reveal>
-                ))}
-              </div>
+              <Reveal>
+                <ProjectCarousel3D items={projects} onSelect={setSelectedProject} />
+              </Reveal>
             )}
 
             {workTab === 'certificates' && (
