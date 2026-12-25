@@ -9,13 +9,10 @@ import {
   X,
   Cpu,
   Palette,
-  ShieldCheck,
-  Zap,
   ArrowUpRight
 } from 'lucide-react';
 import { projects } from '../data/projects';
 import { certificates, achievements } from '../data/certificates';
-import { designs } from '../data/designs';
 import DesignModal from './DesignModal';
 import ProjectModal from './ProjectModal';
 import GraphicDesignShowcase from './GraphicDesignShowcase';
@@ -56,22 +53,22 @@ const toolLogoMap = {
 
 const leftTechTools = [
   { name: 'Figma', role: 'UI/UX & Prototyping', Logo: FigmaLogo },
-  { name: 'Canva', role: 'Graphic & Social Media', Logo: CanvaLogo },
-  { name: 'Flutter', role: 'Cross-platform Mobile', Logo: FlutterLogo },
-  { name: 'Dart', role: 'Mobile Language', Logo: DartLogo },
-  { name: 'ESP32', role: 'IoT Microcontroller', Logo: Esp32Logo },
-  { name: 'Arduino', role: 'Embedded Firmware', Logo: ArduinoLogo },
-  { name: 'HTML5', role: 'Web Structure', Logo: Html5Logo },
+  { name: 'Canva', role: 'Desain Grafis', Logo: CanvaLogo },
+  { name: 'Flutter', role: 'Aplikasi Mobile', Logo: FlutterLogo },
+  { name: 'Dart', role: 'Bahasa Mobile', Logo: DartLogo },
+  { name: 'ESP32', role: 'Mikrokontroler IoT', Logo: Esp32Logo },
+  { name: 'Arduino', role: 'Firmware & Sensor', Logo: ArduinoLogo },
+  { name: 'HTML5', role: 'Struktur Web', Logo: Html5Logo },
 ];
 
 const rightTechTools = [
-  { name: 'CSS3', role: 'Visual Styling', Logo: Css3Logo },
-  { name: 'Tailwind CSS', role: 'Utility CSS Framework', Logo: TailwindLogo },
-  { name: 'WordPress', role: 'CMS Platform', Logo: WordPressLogo },
+  { name: 'CSS3', role: 'Styling Web', Logo: Css3Logo },
+  { name: 'Tailwind CSS', role: 'Framework CSS', Logo: TailwindLogo },
+  { name: 'WordPress', role: 'Platform CMS', Logo: WordPressLogo },
   { name: 'Firebase', role: 'Realtime Database', Logo: FirebaseLogo },
   { name: 'Git', role: 'Version Control', Logo: GitLogo },
-  { name: 'GitHub', role: 'Code Collaboration', Logo: GitHubLogo },
-  { name: 'VS Code', role: 'Primary Editor', Logo: VSCodeLogo },
+  { name: 'GitHub', role: 'Repositori Kode', Logo: GitHubLogo },
+  { name: 'VS Code', role: 'Code Editor', Logo: VSCodeLogo },
 ];
 
 const tabsConfig = [
@@ -142,24 +139,24 @@ function CertificateCard3D({ cert, onSelect }) {
         }}
         transition={{ type: 'spring', stiffness: 350, damping: 25 }}
         style={{ transformStyle: 'preserve-3d' }}
-        className={`group relative rounded-[10px] overflow-hidden flex flex-col justify-between cursor-pointer transition-colors duration-200 select-none bg-[#0e1613]/85 ${
+        className={`group relative rounded-[12px] overflow-hidden flex flex-col justify-between cursor-pointer transition-colors duration-200 select-none bg-[#0B2352]/85 ${
           isTopAward
-            ? 'border border-[#00e5c3]/45 hover:border-[#00e5c3]'
-            : 'border border-[#ddfff6]/[0.09] hover:border-[#00e5c3]/45'
+            ? 'border border-[#16A6B6]/70 hover:border-[#73D9C2]'
+            : 'border border-[#174EA6]/50 hover:border-[#16A6B6]'
         }`}
       >
-        {/* Dynamic Holographic Glare Sheen */}
+        {/* Dynamic Holographic Glare */}
         <div
           className="absolute inset-0 pointer-events-none z-30 transition-opacity duration-300"
           style={{
             opacity: glare.opacity,
-            background: `radial-gradient(circle at ${glare.x}% ${glare.y}%, rgba(99, 246, 220, 0.32) 0%, rgba(0, 229, 195, 0.12) 32%, transparent 70%)`,
+            background: `radial-gradient(circle at ${glare.x}% ${glare.y}%, rgba(115, 217, 194, 0.32) 0%, rgba(22, 166, 182, 0.14) 32%, transparent 70%)`,
           }}
         />
 
         {/* Certificate Visual Frame */}
         <div
-          className="relative h-52 sm:h-56 w-full bg-[#101a17] overflow-hidden flex items-center justify-center p-3.5 border-b border-[#ddfff6]/[0.07]"
+          className="relative h-52 sm:h-56 w-full bg-[#05132E] overflow-hidden flex items-center justify-center p-3.5 border-b border-[#73D9C2]/15"
           style={{ transform: 'translateZ(20px)' }}
         >
           <img
@@ -169,10 +166,10 @@ function CertificateCard3D({ cert, onSelect }) {
             loading="lazy"
           />
 
-          <div className="absolute inset-0 bg-[#080d0c]/60 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
-            <span className="px-4 py-1.5 rounded-[8px] bg-[#00e5c3] text-[#06201b] text-xs font-semibold flex items-center gap-1.5 font-heading">
+          <div className="absolute inset-0 bg-[#05132E]/65 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+            <span className="px-4 py-1.5 rounded-[8px] bg-[#16A6B6] text-[#05132E] text-xs font-heading font-semibold flex items-center gap-1.5">
               <Eye size={14} aria-hidden="true" />
-              <span>Lihat Dokumen Asli</span>
+              <span>Lihat Dokumen</span>
             </span>
           </div>
 
@@ -183,41 +180,37 @@ function CertificateCard3D({ cert, onSelect }) {
             <span
               className={`px-2.5 py-1 rounded-md text-[10px] font-mono uppercase tracking-wider border ${
                 isTopAward
-                  ? 'bg-[#080d0c]/90 text-[#00e5c3] border-[#00e5c3]/45'
-                  : 'bg-[#080d0c]/90 text-[#b7c4c0] border-[#ddfff6]/15'
+                  ? 'bg-[#071A3D]/95 text-[#73D9C2] border-[#16A6B6]/60'
+                  : 'bg-[#071A3D]/90 text-[#B8D4F0] border-[#174EA6]/60'
               }`}
             >
               {cert.badge}
             </span>
-            <span className="px-2 py-0.5 rounded text-[10px] font-mono text-[#b7c4c0] bg-[#080d0c]/85 border border-[#ddfff6]/10 tabular-nums">
+            <span className="px-2 py-0.5 rounded text-[10px] font-mono text-[#B8D4F0] bg-[#071A3D]/90 border border-[#174EA6]/50 tabular-nums">
               {cert.year}
             </span>
           </div>
         </div>
 
-        {/* Minimal Info */}
+        {/* Minimal Info (Title + Organizer only) */}
         <div className="p-5 space-y-1.5" style={{ transform: 'translateZ(15px)' }}>
-          <h4 className="text-base font-bold text-[#f1f7f5] group-hover:text-[#00e5c3] transition-colors line-clamp-1 leading-snug font-heading">
+          <h4 className="text-base font-bold text-[#E5FFF5] group-hover:text-[#73D9C2] transition-colors line-clamp-1 leading-snug font-heading">
             {cert.title}
           </h4>
-          <p className="text-xs text-[#899792] line-clamp-1 font-sans">
+          <p className="text-xs text-[#8EB2D9] line-clamp-1 font-sans">
             {cert.event || cert.organizer}
           </p>
-          <div className="flex items-center gap-1.5 text-[11px] text-[#b7c4c0] font-mono pt-0.5">
-            <ShieldCheck size={13} className="text-[#00e5c3] shrink-0" aria-hidden="true" />
-            <span className="truncate">{cert.level}</span>
-          </div>
         </div>
 
         {/* Card Footer */}
         <div
-          className="p-5 pt-3 border-t border-[#ddfff6]/[0.06] flex items-center justify-between text-xs"
+          className="px-5 py-3.5 border-t border-[#73D9C2]/10 flex items-center justify-between text-xs"
           style={{ transform: 'translateZ(10px)' }}
         >
-          <span className="text-[11px] text-[#899792] font-mono">
-            {cert.category}
+          <span className="text-[11px] text-[#8EB2D9] font-mono">
+            {cert.level}
           </span>
-          <span className="text-[#00e5c3] font-semibold flex items-center gap-1 shrink-0 font-heading">
+          <span className="text-[#73D9C2] font-semibold flex items-center gap-1 shrink-0 font-heading">
             <span>Perbesar</span>
             <ArrowUpRight size={13} aria-hidden="true" />
           </span>
@@ -256,25 +249,22 @@ export default function PortfolioShowcase() {
     <section id="portfolio" className="py-24 px-5 sm:px-8 relative">
       <div className="max-w-[1260px] mx-auto">
         
-        {/* Section Header (daffaputra.id Style) */}
+        {/* Clean Section Header (No robotic numbers) */}
         <div className="mb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="space-y-2">
-            <p className="font-mono text-[11px] tracking-[0.23em] uppercase text-[#00e5c3]">
-              02 / WORK &amp; PORTOFOLIO
-            </p>
-            <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.05em] leading-[1.02] text-[#f1f7f5] font-heading">
-              Projek, Desain &amp; <span className="text-[#00e5c3]">Prestasi</span>
+            <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.04em] leading-[1.05] text-[#E5FFF5] font-heading">
+              Karya &amp; <span className="text-[#73D9C2]">Prestasi</span>
             </h2>
-            <p className="text-[#899792] text-sm max-w-lg font-sans">
-              Karya aplikasi nyata, karya grafis dan pamflet, dokumen prestasi resmi, serta tools teknologi.
+            <p className="text-[#8EB2D9] text-sm max-w-lg font-sans">
+              Projek aplikasi, desain grafis, sertifikat, dan teknologi yang saya gunakan.
             </p>
           </div>
 
-          {/* Segmented Architectural Tab Bar */}
+          {/* Segmented Tab Bar */}
           <div
             role="tablist"
             aria-label="Kategori Portofolio"
-            className="inline-flex p-1 rounded-[10px] bg-[#0e1613] border border-[#ddfff6]/[0.09] flex-wrap gap-1 self-start lg:self-auto"
+            className="inline-flex p-1 rounded-[10px] bg-[#0B2352]/90 border border-[#174EA6]/60 flex-wrap gap-1 self-start lg:self-auto"
           >
             {tabsConfig.map((tab) => {
               const isActive = activeTab === tab.id;
@@ -287,13 +277,13 @@ export default function PortfolioShowcase() {
                   aria-selected={isActive}
                   onClick={() => handleTabChange(tab.id)}
                   className={`relative flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-[7px] text-xs font-medium font-heading transition-colors duration-150 ${
-                    isActive ? 'text-[#06201b] font-semibold' : 'text-[#899792] hover:text-[#f1f7f5]'
+                    isActive ? 'text-[#05132E] font-semibold' : 'text-[#8EB2D9] hover:text-[#E5FFF5]'
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="portfolio-tab-pill"
-                      className="absolute inset-0 bg-[#00e5c3] rounded-[7px]"
+                      className="absolute inset-0 bg-[#16A6B6] rounded-[7px]"
                       transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                     />
                   )}
@@ -309,7 +299,7 @@ export default function PortfolioShowcase() {
         <div className="relative min-h-[480px]">
           <AnimatePresence>
             
-            {/* ===================== PROJECTS TAB (daffaputra.id 2-Column Showcase) ===================== */}
+            {/* ===================== PROJECTS TAB ===================== */}
             {activeTab === 'Projects' && (
               <motion.div
                 key="projects"
@@ -335,58 +325,54 @@ export default function PortfolioShowcase() {
                     className="dp-card overflow-hidden flex flex-col justify-between group cursor-pointer select-none"
                   >
                     <div>
-                      {/* Top Preview Thumbnail Well (#101a17) */}
-                      <div className="relative h-60 sm:h-64 w-full bg-[#101a17] overflow-hidden flex items-center justify-center border-b border-[#ddfff6]/[0.07] p-5">
+                      <div className="relative h-60 sm:h-64 w-full bg-[#05132E] overflow-hidden flex items-center justify-center border-b border-[#73D9C2]/15 p-5">
                         <img
                           src={proj.thumbnail}
                           alt={proj.title}
                           className="w-full h-full object-contain transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.04]"
                         />
 
-                        <div className="absolute inset-0 bg-[#080d0c]/55 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
-                          <span className="px-4 py-2 rounded-[8px] bg-[#00e5c3] text-[#06201b] text-xs font-heading font-semibold flex items-center gap-2">
+                        <div className="absolute inset-0 bg-[#05132E]/65 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                          <span className="px-4 py-2 rounded-[8px] bg-[#16A6B6] text-[#05132E] text-xs font-heading font-semibold flex items-center gap-2">
                             <Eye size={14} aria-hidden="true" />
-                            <span>Buka Detail Studi Kasus</span>
+                            <span>Lihat Detail</span>
                           </span>
                         </div>
                       </div>
 
-                      {/* Card Body */}
                       <div className="p-6 space-y-3.5">
                         <div className="flex items-center justify-between font-mono text-[11px]">
-                          <span className="uppercase tracking-[0.18em] text-[#00e5c3]">
+                          <span className="uppercase tracking-[0.16em] text-[#73D9C2]">
                             {proj.category}
                           </span>
-                          <span className="text-[#899792] tabular-nums">
+                          <span className="text-[#8EB2D9] tabular-nums">
                             {String(idx + 1).padStart(2, '0')} &middot; {proj.year}
                           </span>
                         </div>
 
                         {proj.award && (
-                          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#00e5c3]/10 border border-[#00e5c3]/25 text-[#63f6dc] text-xs font-heading font-medium">
-                            <Award size={13} className="text-[#00e5c3] shrink-0" aria-hidden="true" />
-                            <span>{proj.id === 'fertiflow' ? 'Juara 3 AITEC Nasional' : 'Juara 1 UI/UX Point Project 3.0'}</span>
-                          </div>
+                          <p className="text-xs font-heading font-semibold text-[#73D9C2]">
+                            {proj.id === 'fertiflow' ? 'Juara 3 AITEC Nasional' : 'Juara 1 UI/UX Point Project 3.0'}
+                          </p>
                         )}
 
-                        <h3 className="text-xl sm:text-2xl font-bold text-[#f1f7f5] group-hover:text-[#00e5c3] transition-colors font-heading leading-snug">
+                        <h3 className="text-xl sm:text-2xl font-bold text-[#E5FFF5] group-hover:text-[#73D9C2] transition-colors font-heading leading-snug">
                           {proj.id === 'fertiflow' ? 'FertiFlow: Smart Irrigation System' : 'SangSmart: Agriculture Platform'}
                         </h3>
 
-                        <p className="text-[#899792] text-xs sm:text-sm leading-relaxed font-sans line-clamp-2">
+                        <p className="text-[#B8D4F0] text-xs sm:text-sm leading-relaxed font-sans line-clamp-2">
                           {proj.id === 'fertiflow'
-                            ? 'Sistem otomasi irigasi dan telemetri kelembapan tanah presisi berbasis IoT ESP32 & Flutter.'
-                            : 'Platform digital agrikultur transparansi harga komoditas dan rental alat mesin tani modern.'}
+                            ? 'Sistem otomasi irigasi dan telemetri kelembapan tanah berbasis IoT ESP32 & Flutter.'
+                            : 'Aplikasi mobile pertanian pisang dengan fitur edukasi budidaya, monitoring lahan, dan konsultasi.'}
                         </p>
 
-                        {/* Tech Tool Chips */}
                         <div className="pt-1 flex items-center gap-2 flex-wrap">
                           {proj.tools?.map((toolName) => {
                             const IconComponent = toolLogoMap[toolName];
                             return (
                               <span
                                 key={toolName}
-                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[6px] bg-[#0a0d0c] border border-[#ddfff6]/[0.08] text-[11px] font-mono text-[#b7c4c0]"
+                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[6px] bg-[#071A3D] border border-[#174EA6]/50 text-[11px] font-mono text-[#B8D4F0]"
                               >
                                 {IconComponent && <IconComponent className="w-3.5 h-3.5 object-contain" />}
                                 <span>{toolName}</span>
@@ -397,10 +383,9 @@ export default function PortfolioShowcase() {
                       </div>
                     </div>
 
-                    {/* Footer Action */}
-                    <div className="px-6 py-4 border-t border-[#ddfff6]/[0.07] flex items-center justify-between text-xs">
-                      <span className="text-[#899792] font-mono">
-                        Peran: <strong className="text-[#f1f7f5] font-medium">{proj.role}</strong>
+                    <div className="px-6 py-4 border-t border-[#73D9C2]/15 flex items-center justify-between text-xs">
+                      <span className="text-[#8EB2D9] font-mono">
+                        Peran: <strong className="text-[#E5FFF5] font-medium">{proj.role}</strong>
                       </span>
                       <button
                         type="button"
@@ -408,7 +393,7 @@ export default function PortfolioShowcase() {
                           e.stopPropagation();
                           setModalProject(proj);
                         }}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[8px] bg-[#101a17] border border-[#ddfff6]/[0.1] group-hover:border-[#00e5c3]/50 text-[#f1f7f5] group-hover:text-[#00e5c3] font-heading font-semibold transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[8px] bg-[#071A3D] border border-[#174EA6]/60 group-hover:border-[#16A6B6] text-[#E5FFF5] group-hover:text-[#73D9C2] font-heading font-semibold transition-colors"
                       >
                         <span>Detail Lengkap</span>
                         <ArrowUpRight size={13} aria-hidden="true" />
@@ -419,7 +404,7 @@ export default function PortfolioShowcase() {
               </motion.div>
             )}
 
-            {/* ===================== GRAPHIC DESIGN TAB ===================== */}
+            {/* ===================== GRAPHIC DESIGN TAB (FANNED 3-CARD DECK) ===================== */}
             {activeTab === 'Designs' && (
               <motion.div
                 key="designs"
@@ -455,8 +440,8 @@ export default function PortfolioShowcase() {
                         }}
                         className={`px-4 py-2 rounded-[8px] text-xs font-mono transition-colors duration-150 ${
                           isSelected
-                            ? 'bg-[#00e5c3] text-[#06201b] font-semibold'
-                            : 'bg-[#0e1613] border border-[#ddfff6]/[0.09] text-[#899792] hover:text-[#f1f7f5] hover:border-[#00e5c3]/40'
+                            ? 'bg-[#16A6B6] text-[#05132E] font-semibold'
+                            : 'bg-[#0B2352] border border-[#174EA6]/50 text-[#8EB2D9] hover:text-[#E5FFF5] hover:border-[#16A6B6]'
                         }`}
                       >
                         {cat}
@@ -506,20 +491,20 @@ export default function PortfolioShowcase() {
                         }
                       }}
                       className={`dp-card p-6 flex flex-col justify-between cursor-pointer select-none ${
-                        isFirst ? 'border-[#00e5c3]/40' : ''
+                        isFirst ? 'border-[#16A6B6]/70' : ''
                       }`}
                     >
                       <div>
                         <div className="flex items-center justify-between mb-4">
-                          <span className="text-[11px] font-mono font-semibold px-2.5 py-1 rounded-md uppercase border border-[#00e5c3]/35 bg-[#00e5c3]/10 text-[#00e5c3]">
+                          <span className="text-[11px] font-mono font-semibold px-2.5 py-1 rounded-md uppercase border border-[#16A6B6]/50 bg-[#16A6B6]/15 text-[#73D9C2]">
                             {item.rankBadge}
                           </span>
-                          <span className="text-xs font-mono text-[#899792] tabular-nums">
+                          <span className="text-xs font-mono text-[#8EB2D9] tabular-nums">
                             {item.year}
                           </span>
                         </div>
 
-                        <div className="relative h-40 w-full rounded-[8px] bg-[#101a17] border border-[#ddfff6]/[0.07] overflow-hidden flex items-center justify-center p-2 my-3 group">
+                        <div className="relative h-40 w-full rounded-[8px] bg-[#05132E] border border-[#174EA6]/40 overflow-hidden flex items-center justify-center p-2 my-3 group">
                           <img
                             src={targetCert.thumbnail}
                             alt={item.title}
@@ -528,29 +513,29 @@ export default function PortfolioShowcase() {
                         </div>
 
                         <div className="flex items-baseline justify-between mt-3 mb-1">
-                          <span className="text-3xl sm:text-4xl font-bold tracking-tight font-heading text-[#00e5c3]">
+                          <span className="text-3xl sm:text-4xl font-bold tracking-tight font-heading text-[#73D9C2]">
                             {item.rank === '01' ? '#1' : item.rank === '03' ? '#3' : 'OC'}
                           </span>
-                          <span className="text-[10px] font-mono text-[#b7c4c0] uppercase tracking-widest px-2 py-0.5 rounded bg-[#0a0d0c] border border-[#ddfff6]/[0.08]">
+                          <span className="text-[10px] font-mono text-[#B8D4F0] uppercase tracking-widest px-2 py-0.5 rounded bg-[#071A3D] border border-[#174EA6]/50">
                             {item.scope}
                           </span>
                         </div>
 
                         <div className="space-y-1 mt-2">
-                          <h4 className="text-base sm:text-lg font-bold text-[#f1f7f5] leading-snug font-heading">
+                          <h4 className="text-base sm:text-lg font-bold text-[#E5FFF5] leading-snug font-heading">
                             {item.title}
                           </h4>
-                          <p className="text-xs text-[#899792] leading-relaxed font-sans">
+                          <p className="text-xs text-[#8EB2D9] leading-relaxed font-sans">
                             {item.event} &middot; {item.organizer}
                           </p>
                         </div>
                       </div>
 
-                      <div className="mt-5 pt-3.5 border-t border-[#ddfff6]/[0.07] flex items-center justify-between text-xs">
-                        <span className="text-[11px] font-mono text-[#b7c4c0] bg-[#0a0d0c] border border-[#ddfff6]/[0.08] px-2.5 py-1 rounded">
+                      <div className="mt-5 pt-3.5 border-t border-[#73D9C2]/15 flex items-center justify-between text-xs">
+                        <span className="text-[11px] font-mono text-[#B8D4F0] bg-[#071A3D] border border-[#174EA6]/50 px-2.5 py-1 rounded">
                           {item.project}
                         </span>
-                        <span className="text-[#00e5c3] font-semibold flex items-center gap-1 shrink-0 font-heading">
+                        <span className="text-[#73D9C2] font-semibold flex items-center gap-1 shrink-0 font-heading">
                           <span>Lihat</span>
                           <ArrowUpRight size={13} aria-hidden="true" />
                         </span>
@@ -561,7 +546,7 @@ export default function PortfolioShowcase() {
               </motion.div>
             )}
 
-            {/* ===================== TECH STACK (daffaputra.id Circuit-Board Architecture) ===================== */}
+            {/* ===================== TECH STACK (CIRCUIT HUB - BLUE THEME) ===================== */}
             {activeTab === 'Tech Stack' && (
               <motion.div
                 key="techarsenal"
@@ -569,28 +554,27 @@ export default function PortfolioShowcase() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
-                className="space-y-10"
+                className="space-y-8"
               >
-                {/* Circuit-Board 3-Column Layout: Left Stack | Central Hub | Right Stack */}
                 <div className="relative grid lg:grid-cols-12 gap-6 items-center">
                   
-                  {/* Left Column (5 cols) */}
+                  {/* Left Column */}
                   <div className="lg:col-span-5 space-y-3 relative z-10">
                     {leftTechTools.map((tool) => {
                       const ToolLogo = tool.Logo;
                       return (
                         <div
                           key={tool.name}
-                          className="min-h-[72px] px-4 py-3 rounded-[8px] bg-[#0e1613]/80 hover:bg-[#10221d] border border-[#ddfff6]/[0.09] hover:border-[#00e5c3]/40 flex items-center gap-4 transition-[background-color,border-color,transform] duration-200 hover:translate-x-1"
+                          className="min-h-[70px] px-4 py-3 rounded-[10px] bg-[#0B2352]/80 hover:bg-[#10306D] border border-[#174EA6]/50 hover:border-[#16A6B6] flex items-center gap-4 transition-[background-color,border-color,transform] duration-200 hover:translate-x-1"
                         >
-                          <div className="w-10 h-10 rounded-[8px] bg-[#0a0d0c] border border-[#ddfff6]/[0.08] flex items-center justify-center p-2 shrink-0">
+                          <div className="w-10 h-10 rounded-[8px] bg-[#05132E] border border-[#174EA6]/50 flex items-center justify-center p-2 shrink-0">
                             <ToolLogo className="w-full h-full object-contain" />
                           </div>
                           <div className="min-w-0">
-                            <p className="text-sm font-semibold text-[#f1f7f5] font-heading truncate">
+                            <p className="text-sm font-semibold text-[#E5FFF5] font-heading truncate">
                               {tool.name}
                             </p>
-                            <p className="text-xs text-[#899792] font-mono truncate">
+                            <p className="text-xs text-[#8EB2D9] font-mono truncate">
                               {tool.role}
                             </p>
                           </div>
@@ -599,56 +583,52 @@ export default function PortfolioShowcase() {
                     })}
                   </div>
 
-                  {/* Center Glowing Microchip Hub + SVG Circuit Traces (2 cols) */}
+                  {/* Center Microchip Hub */}
                   <div className="lg:col-span-2 flex flex-col items-center justify-center relative py-4">
-                    {/* Horizontal & Vertical Circuit Lines (Desktop) */}
                     <svg
                       className="hidden lg:block absolute inset-0 w-full h-full pointer-events-none"
                       viewBox="0 0 180 420"
                       fill="none"
                       aria-hidden="true"
                     >
-                      <path d="M0 40 H60 V210 H90" stroke="rgba(0,229,195,0.28)" strokeWidth="1.5" className="tech-cable-flow" />
-                      <path d="M0 150 H45 V210 H90" stroke="rgba(0,229,195,0.22)" strokeWidth="1.5" className="tech-cable-flow" />
-                      <path d="M0 270 H45 V210 H90" stroke="rgba(0,229,195,0.22)" strokeWidth="1.5" className="tech-cable-flow" />
-                      <path d="M0 380 H60 V210 H90" stroke="rgba(0,229,195,0.28)" strokeWidth="1.5" className="tech-cable-flow" />
+                      <path d="M0 40 H60 V210 H90" stroke="rgba(22,166,182,0.38)" strokeWidth="1.5" className="tech-cable-flow" />
+                      <path d="M0 150 H45 V210 H90" stroke="rgba(115,217,194,0.28)" strokeWidth="1.5" className="tech-cable-flow" />
+                      <path d="M0 270 H45 V210 H90" stroke="rgba(115,217,194,0.28)" strokeWidth="1.5" className="tech-cable-flow" />
+                      <path d="M0 380 H60 V210 H90" stroke="rgba(22,166,182,0.38)" strokeWidth="1.5" className="tech-cable-flow" />
 
-                      <path d="M180 40 H120 V210 H90" stroke="rgba(0,229,195,0.28)" strokeWidth="1.5" className="tech-cable-flow" />
-                      <path d="M180 150 H135 V210 H90" stroke="rgba(0,229,195,0.22)" strokeWidth="1.5" className="tech-cable-flow" />
-                      <path d="M180 270 H135 V210 H90" stroke="rgba(0,229,195,0.22)" strokeWidth="1.5" className="tech-cable-flow" />
-                      <path d="M180 380 H120 V210 H90" stroke="rgba(0,229,195,0.28)" strokeWidth="1.5" className="tech-cable-flow" />
+                      <path d="M180 40 H120 V210 H90" stroke="rgba(22,166,182,0.38)" strokeWidth="1.5" className="tech-cable-flow" />
+                      <path d="M180 150 H135 V210 H90" stroke="rgba(115,217,194,0.28)" strokeWidth="1.5" className="tech-cable-flow" />
+                      <path d="M180 270 H135 V210 H90" stroke="rgba(115,217,194,0.28)" strokeWidth="1.5" className="tech-cable-flow" />
+                      <path d="M180 380 H120 V210 H90" stroke="rgba(22,166,182,0.38)" strokeWidth="1.5" className="tech-cable-flow" />
                     </svg>
 
-                    <div className="relative z-10 w-32 h-32 rounded-2xl bg-[#0e1613] border border-[#00e5c3]/45 shadow-[0_0_32px_rgba(0,229,195,0.14)] flex flex-col items-center justify-center text-center p-3">
-                      <span className="font-mono text-lg font-bold text-[#00e5c3] mb-1">
-                        &lt;/&gt;
-                      </span>
-                      <span className="font-heading text-xs font-bold tracking-wider uppercase text-[#f1f7f5]">
+                    <div className="relative z-10 w-32 h-32 rounded-2xl bg-[#0B2352] border border-[#16A6B6]/70 shadow-[0_0_32px_rgba(22,166,182,0.22)] flex flex-col items-center justify-center text-center p-3">
+                      <span className="font-heading text-xs font-bold tracking-wider uppercase text-[#73D9C2]">
                         TECH STACK
                       </span>
-                      <span className="font-mono text-[10px] text-[#899792] mt-1">
+                      <span className="font-mono text-[11px] text-[#B8D4F0] mt-1">
                         14 Tools
                       </span>
                     </div>
                   </div>
 
-                  {/* Right Column (5 cols) */}
+                  {/* Right Column */}
                   <div className="lg:col-span-5 space-y-3 relative z-10">
                     {rightTechTools.map((tool) => {
                       const ToolLogo = tool.Logo;
                       return (
                         <div
                           key={tool.name}
-                          className="min-h-[72px] px-4 py-3 rounded-[8px] bg-[#0e1613]/80 hover:bg-[#10221d] border border-[#ddfff6]/[0.09] hover:border-[#00e5c3]/40 flex items-center gap-4 transition-[background-color,border-color,transform] duration-200 hover:-translate-x-1"
+                          className="min-h-[70px] px-4 py-3 rounded-[10px] bg-[#0B2352]/80 hover:bg-[#10306D] border border-[#174EA6]/50 hover:border-[#16A6B6] flex items-center gap-4 transition-[background-color,border-color,transform] duration-200 hover:-translate-x-1"
                         >
-                          <div className="w-10 h-10 rounded-[8px] bg-[#0a0d0c] border border-[#ddfff6]/[0.08] flex items-center justify-center p-2 shrink-0">
+                          <div className="w-10 h-10 rounded-[8px] bg-[#05132E] border border-[#174EA6]/50 flex items-center justify-center p-2 shrink-0">
                             <ToolLogo className="w-full h-full object-contain" />
                           </div>
                           <div className="min-w-0">
-                            <p className="text-sm font-semibold text-[#f1f7f5] font-heading truncate">
+                            <p className="text-sm font-semibold text-[#E5FFF5] font-heading truncate">
                               {tool.name}
                             </p>
-                            <p className="text-xs text-[#899792] font-mono truncate">
+                            <p className="text-xs text-[#8EB2D9] font-mono truncate">
                               {tool.role}
                             </p>
                           </div>
@@ -657,54 +637,6 @@ export default function PortfolioShowcase() {
                     })}
                   </div>
                 </div>
-
-                {/* Ecosystem Workflow Ticker */}
-                <div className="p-5 sm:p-6 rounded-[10px] bg-[#0e1613]/70 border border-[#ddfff6]/[0.09] space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-mono tracking-wider text-[#899792] uppercase">
-                      Continuous Ecosystem &amp; Workflow
-                    </span>
-                    <span className="text-[11px] font-mono text-[#00e5c3]">
-                      Active
-                    </span>
-                  </div>
-
-                  <div className="flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_15%,white_85%,transparent)]">
-                    <motion.div
-                      animate={{ x: ['-50%', '0%'] }}
-                      transition={{ repeat: Infinity, duration: 28, ease: 'linear' }}
-                      className="flex shrink-0 items-center gap-3 py-1"
-                    >
-                      {[
-                        'Pamflet & Poster Design',
-                        'Instagram Feed Carousel',
-                        'Design Systems & Tokens',
-                        'Clickable Prototyping',
-                        'Hardware Actuation',
-                        'Sensor Telemetry',
-                        'Clean Architecture',
-                        'Responsive Viewports',
-                        'Pamflet & Poster Design',
-                        'Instagram Feed Carousel',
-                        'Design Systems & Tokens',
-                        'Clickable Prototyping',
-                        'Hardware Actuation',
-                        'Sensor Telemetry',
-                        'Clean Architecture',
-                        'Responsive Viewports',
-                      ].map((skill, i) => (
-                        <div
-                          key={i}
-                          className="flex items-center gap-2 px-3.5 py-1.5 rounded-[8px] bg-[#0a0d0c] border border-[#ddfff6]/[0.08] text-[#b7c4c0] text-xs font-mono select-none"
-                        >
-                          <Zap size={11} className="text-[#00e5c3]" aria-hidden="true" />
-                          <span>{skill}</span>
-                        </div>
-                      ))}
-                    </motion.div>
-                  </div>
-                </div>
-
               </motion.div>
             )}
 
@@ -719,7 +651,7 @@ export default function PortfolioShowcase() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="fixed inset-0 z-50 bg-[#040706]/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
+              className="fixed inset-0 z-50 bg-[#040D21]/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
               onClick={() => setSelectedCert(null)}
             >
               <motion.div
@@ -731,17 +663,17 @@ export default function PortfolioShowcase() {
                 exit={{ scale: 0.96, opacity: 0 }}
                 transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
                 onClick={(e) => e.stopPropagation()}
-                className="bg-[#0e1613] border border-[#00e5c3]/35 rounded-[12px] max-w-4xl w-full overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.85)] flex flex-col"
+                className="bg-[#0B2352] border border-[#16A6B6]/55 rounded-[12px] max-w-4xl w-full overflow-hidden shadow-[0_24px_60px_rgba(3,12,32,0.85)] flex flex-col"
               >
-                <div className="p-4 sm:px-6 sm:py-4 border-b border-[#ddfff6]/[0.09] flex items-center justify-between bg-[#0a0d0c]">
+                <div className="p-4 sm:px-6 sm:py-4 border-b border-[#73D9C2]/15 flex items-center justify-between bg-[#071A3D]">
                   <div>
-                    <span className="px-2.5 py-1 rounded text-[10px] font-mono bg-[#00e5c3]/10 text-[#00e5c3] border border-[#00e5c3]/30 uppercase tracking-wider">
+                    <span className="px-2.5 py-1 rounded text-[10px] font-mono bg-[#16A6B6]/15 text-[#73D9C2] border border-[#16A6B6]/40 uppercase tracking-wider">
                       {selectedCert.badge} &bull; {selectedCert.category}
                     </span>
-                    <h3 className="text-base sm:text-lg font-bold text-[#f1f7f5] mt-1.5 font-heading">
+                    <h3 className="text-base sm:text-lg font-bold text-[#E5FFF5] mt-1.5 font-heading">
                       {selectedCert.title}
                     </h3>
-                    <p className="text-xs text-[#899792] mt-0.5 font-sans">
+                    <p className="text-xs text-[#8EB2D9] mt-0.5 font-sans">
                       {selectedCert.organizer} &bull; {selectedCert.date || selectedCert.year}
                     </p>
                   </div>
@@ -749,31 +681,28 @@ export default function PortfolioShowcase() {
                     type="button"
                     onClick={() => setSelectedCert(null)}
                     aria-label="Tutup pratinjau sertifikat"
-                    className="w-10 h-10 rounded-lg bg-[#0e1613] border border-[#ddfff6]/[0.12] hover:border-[#00e5c3] text-[#899792] hover:text-[#f1f7f5] flex items-center justify-center transition-colors duration-150"
+                    className="w-10 h-10 rounded-lg bg-[#0B2352] border border-[#174EA6]/60 hover:border-[#16A6B6] text-[#8EB2D9] hover:text-[#E5FFF5] flex items-center justify-center transition-colors duration-150"
                   >
                     <X size={18} aria-hidden="true" />
                   </button>
                 </div>
 
-                <div className="p-4 sm:p-6 bg-[#070b0a] flex items-center justify-center overflow-auto max-h-[70vh]">
+                <div className="p-4 sm:p-6 bg-[#05132E] flex items-center justify-center overflow-auto max-h-[70vh]">
                   <img
                     src={selectedCert.thumbnail}
                     alt={selectedCert.title}
-                    className="max-h-[62vh] w-auto object-contain rounded-[8px] border border-[#ddfff6]/10"
+                    className="max-h-[62vh] w-auto object-contain rounded-[8px] border border-[#174EA6]/40"
                   />
                 </div>
 
-                <div className="p-4 sm:px-6 sm:py-3.5 border-t border-[#ddfff6]/[0.09] bg-[#0a0d0c] flex flex-wrap items-center justify-between gap-3">
-                  <div className="text-xs text-[#899792] space-y-0.5 font-mono">
+                <div className="p-4 sm:px-6 sm:py-3.5 border-t border-[#73D9C2]/15 bg-[#071A3D] flex flex-wrap items-center justify-between gap-3">
+                  <div className="text-xs text-[#8EB2D9] space-y-0.5 font-mono">
                     <p>
                       No. Registrasi:{' '}
-                      <span className="text-[#f1f7f5] font-semibold">
-                        {selectedCert.regNumber || 'TERVERIFIKASI'}
+                      <span className="text-[#E5FFF5] font-semibold">
+                        {selectedCert.regNumber || 'Terdaftar'}
                       </span>
                     </p>
-                    {selectedCert.theme && (
-                      <p className="text-[11px] text-[#899792] italic">Tema: "{selectedCert.theme}"</p>
-                    )}
                   </div>
                   <div className="flex items-center gap-3">
                     <a
@@ -781,7 +710,7 @@ export default function PortfolioShowcase() {
                       download
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[8px] bg-[#00e5c3] hover:bg-[#63f6dc] text-[#06201b] text-xs font-semibold transition-colors font-heading"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[8px] bg-[#16A6B6] hover:bg-[#73D9C2] text-[#05132E] text-xs font-semibold transition-colors font-heading"
                     >
                       <Download size={14} aria-hidden="true" />
                       <span>Unduh Dokumen Asli</span>
@@ -789,7 +718,7 @@ export default function PortfolioShowcase() {
                     <button
                       type="button"
                       onClick={() => setSelectedCert(null)}
-                      className="px-4 py-2 rounded-[8px] bg-[#0e1613] border border-[#ddfff6]/[0.1] hover:border-[#00e5c3]/40 text-[#b7c4c0] text-xs font-semibold transition-colors font-heading"
+                      className="px-4 py-2 rounded-[8px] bg-[#0B2352] border border-[#174EA6]/60 hover:border-[#16A6B6] text-[#B8D4F0] text-xs font-semibold transition-colors font-heading"
                     >
                       Tutup
                     </button>

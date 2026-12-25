@@ -20,7 +20,7 @@ export default function Marquee() {
   const doubled = [...items, ...items];
 
   return (
-    <div className="relative py-3.5 border-y border-[#ddfff6]/[0.09] bg-[#0a0d0c]/90 overflow-hidden">
+    <div className="relative py-3.5 border-y border-[#73D9C2]/15 bg-[#05132E]/85 overflow-hidden">
       <motion.div
         className="flex gap-8 whitespace-nowrap"
         animate={{ x: ['0%', '-50%'] }}
@@ -29,10 +29,10 @@ export default function Marquee() {
         {doubled.map((item, i) => (
           <span
             key={i}
-            className="font-mono text-[11px] font-medium tracking-[0.2em] text-[#899792] flex items-center gap-8"
+            className="font-mono text-[11px] font-medium tracking-[0.2em] text-[#8EB2D9] flex items-center gap-8"
           >
-            <span className="hover:text-[#f1f7f5] transition-colors duration-150">{item}</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#00e5c3]" aria-hidden="true" />
+            <span className="hover:text-[#E5FFF5] transition-colors duration-150">{item}</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#16A6B6]" aria-hidden="true" />
           </span>
         ))}
       </motion.div>

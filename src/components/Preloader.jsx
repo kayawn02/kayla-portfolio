@@ -50,21 +50,13 @@ export default function Preloader({ onComplete }) {
       transition={{ duration: 0.55, ease: [0.77, 0, 0.175, 1] }}
       style={{
         background:
-          'radial-gradient(ellipse at 50% 44%, rgba(0,229,195,0.11) 0%, rgba(0,106,88,0.065) 28%, transparent 58%), linear-gradient(145deg, #020706, #07110e 47%, #020504)',
+          'radial-gradient(ellipse at 50% 44%, rgba(22,166,182,0.16) 0%, rgba(23,78,166,0.12) 32%, transparent 62%), linear-gradient(145deg, #040D21, #071A3D 50%, #05132E)',
       }}
       className="fixed inset-0 z-[100] flex flex-col items-center justify-center select-none overflow-hidden"
     >
       {/* Subtle Orbit Hairline Circles */}
-      <div className="absolute w-[420px] h-[420px] sm:w-[540px] sm:h-[540px] rounded-full border border-[#ddfff6]/[0.06] pointer-events-none" />
-      <div className="absolute w-[720px] h-[720px] sm:w-[920px] sm:h-[920px] rounded-full border border-[#ddfff6]/[0.04] pointer-events-none" />
-
-      {/* Subtle Floating Code Symbols */}
-      <span className="hidden sm:block absolute top-[18%] left-[28%] font-mono text-xs text-[#899792]/40 pointer-events-none">
-        &lt;/&gt;
-      </span>
-      <span className="hidden sm:block absolute bottom-[24%] right-[30%] font-mono text-xs text-[#899792]/40 pointer-events-none">
-        &#123; &#125;
-      </span>
+      <div className="absolute w-[420px] h-[420px] sm:w-[540px] sm:h-[540px] rounded-full border border-[#E5FFF5]/[0.07] pointer-events-none" />
+      <div className="absolute w-[720px] h-[720px] sm:w-[920px] sm:h-[920px] rounded-full border border-[#E5FFF5]/[0.04] pointer-events-none" />
 
       {/* 5 Floating Rounded-Square Tool Badges */}
       {floatingBadges.map(({ name, Logo, pos, delay, rotate }) => (
@@ -83,7 +75,7 @@ export default function Preloader({ onComplete }) {
             y: { duration: 4, repeat: Infinity, ease: 'easeInOut', delay },
             rotate: { duration: 5, repeat: Infinity, ease: 'easeInOut', delay },
           }}
-          className={`absolute ${pos} w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#0e1613]/90 border border-[#ddfff6]/15 shadow-[0_12px_28px_rgba(0,0,0,0.45)] flex items-center justify-center p-2.5 pointer-events-none`}
+          className={`absolute ${pos} w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#0B2352]/90 border border-[#73D9C2]/25 shadow-[0_12px_28px_rgba(3,12,32,0.55)] flex items-center justify-center p-2.5 pointer-events-none`}
         >
           <Logo className="w-full h-full object-contain" />
         </motion.div>
@@ -91,23 +83,14 @@ export default function Preloader({ onComplete }) {
 
       {/* Center Mixed-Typography Headline */}
       <div className="relative z-10 flex flex-col items-center text-center px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
+        <motion.p
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: exiting ? 0 : 1, y: 0 }}
           transition={{ duration: 0.35 }}
-          className="flex flex-col items-center gap-1 mb-3"
+          className="font-mono text-[11px] tracking-[0.22em] uppercase text-[#73D9C2] mb-2"
         >
-          <div className="flex items-center gap-3">
-            <span className="w-6 h-[1px] bg-[#00e5c3]/50" />
-            <span className="font-mono text-[10px] tracking-[0.26em] uppercase text-[#899792]">
-              WELCOME TO MY
-            </span>
-            <span className="w-6 h-[1px] bg-[#00e5c3]/50" />
-          </div>
-          <span className="font-mono text-[10px] tracking-[0.2em] text-[#00e5c3]/80 tabular-nums">
-            2026
-          </span>
-        </motion.div>
+          Selamat Datang
+        </motion.p>
 
         <motion.h1
           initial={{ opacity: 0, scale: 0.96 }}
@@ -119,9 +102,9 @@ export default function Preloader({ onComplete }) {
           transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
           className="text-5xl sm:text-7xl font-bold leading-none select-none"
         >
-          <span className="font-heading text-[#f1f7f5]">Port</span>
+          <span className="font-heading text-[#E5FFF5]">Port</span>
           <span
-            className="italic font-normal text-[#00e5c3]"
+            className="italic font-normal text-[#16A6B6]"
             style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
           >
             ofolio
@@ -132,7 +115,7 @@ export default function Preloader({ onComplete }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: exiting ? 0 : 1 }}
           transition={{ duration: 0.35, delay: 0.15 }}
-          className="mt-4 font-mono text-xs tracking-[0.18em] uppercase text-[#b7c4c0]"
+          className="mt-4 font-heading text-sm font-medium text-[#B8D4F0]"
         >
           Kayla Alia Atarani
         </motion.p>
@@ -140,13 +123,13 @@ export default function Preloader({ onComplete }) {
 
       {/* Bottom Minimal Progress Line & Counter */}
       <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-64 sm:w-80 px-4">
-        <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.22em] text-[#899792] mb-2">
-          <span>LOADING PORTOFOLIO</span>
-          <span className="text-[#00e5c3] tabular-nums">{paddedProgress}</span>
+        <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.18em] text-[#8EB2D9] mb-2">
+          <span>MEMUAT</span>
+          <span className="text-[#73D9C2] tabular-nums">{paddedProgress}%</span>
         </div>
-        <div className="w-full h-[2px] bg-[#ddfff6]/10 overflow-hidden rounded-full">
+        <div className="w-full h-[2px] bg-[#E5FFF5]/15 overflow-hidden rounded-full">
           <div
-            className="h-full bg-[#00e5c3] transition-[width] duration-100 ease-out"
+            className="h-full bg-[#16A6B6] transition-[width] duration-100 ease-out"
             style={{ width: `${progress}%` }}
           />
         </div>

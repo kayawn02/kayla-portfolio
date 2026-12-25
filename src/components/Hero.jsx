@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, ArrowRight, Github, Linkedin, MessageSquare, Mail, Instagram, MapPin } from 'lucide-react';
+import { ArrowUpRight, Github, Linkedin, MessageSquare, Mail, Instagram } from 'lucide-react';
 import { personalInfo } from '../data/socials';
 import Lanyard3D from './Lanyard3D';
 
@@ -51,29 +51,18 @@ export default function Hero() {
       <div className="max-w-[1260px] mx-auto w-full relative z-10">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-6 items-center">
           
-          {/* Left Column: daffaputra.id Stacked Display Typography & CTAs (7 cols) */}
+          {/* Left Column (7 cols) */}
           <div className="lg:col-span-7 space-y-5 text-left">
             
-            {/* Status Dot + Mono Intro */}
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
-              className="inline-flex items-center gap-2.5 font-mono text-xs tracking-[0.18em] text-[#00e5c3]"
-            >
-              <span className="w-2 h-2 rounded-full bg-[#00e5c3] animate-pulse" aria-hidden="true" />
-              <span>halo, saya</span>
-            </motion.div>
-
             {/* Stacked Display H1 (Solid Top + Hollow Outline Bottom) */}
             <motion.h1
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.06, ease: [0.23, 1, 0.32, 1] }}
-              className="font-heading font-bold uppercase tracking-[-0.06em] leading-[0.86] select-none"
+              transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
+              className="font-heading font-bold uppercase tracking-[-0.06em] leading-[0.88] select-none"
               style={{ fontSize: 'clamp(2.6rem, 8.2vw, 7.2rem)' }}
             >
-              <span className="block text-[#f1f7f5]">KAYLA</span>
+              <span className="block text-[#E5FFF5]">KAYLA</span>
               <span className="block hero-outline-text mt-1">ATARANI</span>
             </motion.h1>
 
@@ -81,51 +70,33 @@ export default function Hero() {
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.12, ease: [0.23, 1, 0.32, 1] }}
-              className="flex items-center gap-2 text-base sm:text-lg font-medium text-[#b7c4c0] min-h-[2rem] font-heading pt-1"
+              transition={{ duration: 0.4, delay: 0.1, ease: [0.23, 1, 0.32, 1] }}
+              className="flex items-center gap-2 text-base sm:text-lg font-medium text-[#B8D4F0] min-h-[2rem] font-heading pt-1"
             >
-              <span>Seorang</span>
-              <span className="font-bold text-[#00e5c3]">{currentText}</span>
-              <span className="w-[2px] h-5 bg-[#00e5c3] animate-pulse inline-block" aria-hidden="true" />
+              <span className="font-bold text-[#73D9C2]">{currentText}</span>
+              <span className="w-[2px] h-5 bg-[#16A6B6] animate-pulse inline-block" aria-hidden="true" />
             </motion.div>
 
-            {/* Bio Description */}
+            {/* Clean Human Bio Description */}
             <motion.p
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.16, ease: [0.23, 1, 0.32, 1] }}
-              className="text-[#899792] text-sm sm:text-[15px] leading-[1.75] max-w-[56ch] font-sans"
+              transition={{ duration: 0.4, delay: 0.15, ease: [0.23, 1, 0.32, 1] }}
+              className="text-[#B8D4F0] text-sm sm:text-[15px] leading-[1.75] max-w-[56ch] font-sans"
             >
-              UI/UX Designer &amp; Mobile Developer. Mahasiswa D4 Teknologi Rekayasa Perangkat Lunak Polinela yang berfokus membangun produk digital yang fungsional, intuitif, dan berdampak nyata.
+              Mahasiswa D4 Teknologi Rekayasa Perangkat Lunak di Politeknik Negeri Lampung. Fokus pada desain UI/UX, pengembangan aplikasi mobile Flutter, dan sistem IoT.
             </motion.p>
 
-            {/* Inline Mono Metadata */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.4, delay: 0.2 }}
-              className="flex flex-wrap items-center gap-5 font-mono text-xs text-[#899792] pt-1"
-            >
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin size={13} className="text-[#00e5c3]" aria-hidden="true" />
-                <span>{personalInfo.location}</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="text-[#00e5c3]">&lt;/&gt;</span>
-                <span>{personalInfo.major}</span>
-              </span>
-            </motion.div>
-
-            {/* Action Buttons (8px radius, Mint Primary + Obsidian Outline Secondary) */}
+            {/* Action Buttons (8px radius, Blue-Cyan Palette) */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.24, ease: [0.23, 1, 0.32, 1] }}
+              transition={{ duration: 0.4, delay: 0.2, ease: [0.23, 1, 0.32, 1] }}
               className="flex flex-wrap items-center gap-3.5 pt-2 font-heading"
             >
               <a
                 href="#portfolio"
-                className="inline-flex items-center justify-center gap-2 bg-[#00e5c3] hover:bg-[#63f6dc] text-[#06201b] px-6 min-h-[46px] rounded-[8px] font-semibold text-xs tracking-wide shadow-[0_11px_28px_rgba(0,229,195,0.12)] hover:shadow-[0_14px_34px_rgba(0,229,195,0.25)] hover:-translate-y-0.5 active:scale-[0.97] transition-[background-color,box-shadow,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]"
+                className="inline-flex items-center justify-center gap-2 bg-[#16A6B6] hover:bg-[#73D9C2] text-[#05132E] px-6 min-h-[46px] rounded-[8px] font-semibold text-xs tracking-wide hover:-translate-y-0.5 active:scale-[0.97] transition-[background-color,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]"
               >
                 <span>Lihat Karya</span>
                 <ArrowUpRight size={15} aria-hidden="true" />
@@ -133,10 +104,9 @@ export default function Hero() {
 
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center gap-2 bg-[#0e1613]/80 hover:bg-[#111917] border border-[#ddfff6]/[0.12] hover:border-[#00e5c3]/45 text-[#f1f7f5] px-6 min-h-[46px] rounded-[8px] font-semibold text-xs tracking-wide hover:-translate-y-0.5 active:scale-[0.97] transition-[background-color,border-color,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]"
+                className="inline-flex items-center justify-center bg-[#0B2352]/80 hover:bg-[#174EA6]/40 border border-[#73D9C2]/25 hover:border-[#16A6B6] text-[#E5FFF5] px-6 min-h-[46px] rounded-[8px] font-semibold text-xs tracking-wide hover:-translate-y-0.5 active:scale-[0.97] transition-[background-color,border-color,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]"
               >
-                <span>Hubungi Saya</span>
-                <ArrowRight size={14} className="text-[#00e5c3]" aria-hidden="true" />
+                Hubungi Saya
               </a>
             </motion.div>
 
@@ -144,7 +114,7 @@ export default function Hero() {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.4, delay: 0.28 }}
+              transition={{ duration: 0.4, delay: 0.25 }}
               className="flex items-center gap-2.5 pt-3"
             >
               {socialLinks.map(({ label, href, Icon, external }) => (
@@ -153,7 +123,7 @@ export default function Hero() {
                   href={href}
                   target={external ? '_blank' : undefined}
                   rel={external ? 'noopener noreferrer' : undefined}
-                  className="w-11 h-11 rounded-full bg-[#0e1613] border border-[#ddfff6]/[0.1] hover:border-[#00e5c3]/60 flex items-center justify-center text-[#899792] hover:text-[#00e5c3] transition-[border-color,color,transform] duration-150 hover:-translate-y-0.5 active:scale-[0.95]"
+                  className="w-11 h-11 rounded-full bg-[#0B2352] border border-[#174EA6]/50 hover:border-[#16A6B6] flex items-center justify-center text-[#B8D4F0] hover:text-[#73D9C2] transition-[border-color,color,transform] duration-150 hover:-translate-y-0.5 active:scale-[0.95]"
                   aria-label={label}
                   title={label}
                 >

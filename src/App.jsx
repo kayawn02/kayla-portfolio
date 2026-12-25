@@ -34,15 +34,15 @@ export default function App() {
         {loading && <Preloader onComplete={() => setLoading(false)} />}
       </AnimatePresence>
 
-      <div className="relative min-h-screen bg-[#0a0d0c] text-[#f1f7f5] font-sans antialiased selection:bg-[#00e5c3]/25 selection:text-[#f1f7f5] overflow-x-hidden">
+      <div className="relative min-h-screen bg-[#071A3D] text-[#E5FFF5] font-sans antialiased selection:bg-[#16A6B6]/30 selection:text-[#E5FFF5] overflow-x-hidden">
         
         {/* Top Scroll Progress Line */}
         <motion.div
-          className="fixed top-0 left-0 right-0 h-[2px] bg-[#00e5c3] z-[60] origin-left"
+          className="fixed top-0 left-0 right-0 h-[2px] bg-[#16A6B6] z-[60] origin-left"
           style={{ scaleX }}
         />
 
-        {/* Ambient Obsidian-Emerald Grid Background */}
+        {/* Deep Blue Gradient & Grid Background */}
         <GalaxyBackground />
 
         {/* Fixed Top Navbar */}
