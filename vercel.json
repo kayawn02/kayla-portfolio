@@ -1,0 +1,12 @@
+{
+  "headers": [
+    {
+      "source": "/cv/(.*).pdf",
+      "headers": [
+        { "key": "Content-Type", "value": "application/pdf" },
+        { "key": "Content-Disposition", "value": "attachment; filename=\"Kayla-Alia-Atarani-CV.pdf\"" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    }
+  ]
+}

@@ -9,6 +9,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource/manrope": "^6.0.0",
+    "@fontsource/plus-jakarta-sans": "^6.0.0",
     "canvas-confetti": "^1.9.3",
     "framer-motion": "^11.11.17",
     "lucide-react": "^0.460.0",
