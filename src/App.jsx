@@ -372,19 +372,19 @@ function ProjectCarousel3D({ items, onSelect }) {
 
   return (
     <div className="mt-12">
-      <div className="relative flex items-center justify-center min-h-[480px] sm:min-h-[530px] overflow-hidden sm:overflow-visible">
+      <div className="relative flex items-center justify-center min-h-[430px] sm:min-h-[500px] overflow-hidden sm:overflow-visible">
         <button
           type="button"
           onClick={prev}
           aria-label="Projek sebelumnya"
-          className="absolute left-1 sm:left-4 lg:left-12 z-30 w-11 h-11 rounded-full bg-white text-[#030a1c] shadow-lg hover:bg-[#E5FFF5] transition-colors flex items-center justify-center"
+          className="absolute left-1 sm:left-2 lg:left-6 z-30 w-11 h-11 rounded-full bg-white text-[#030a1c] shadow-lg hover:bg-[#E5FFF5] transition-colors flex items-center justify-center"
         >
           <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
             <path d="M15 18l-6-6 6-6" />
           </svg>
         </button>
 
-        <div className="relative w-full max-w-4xl h-[470px] sm:h-[515px] flex items-center justify-center">
+        <div className="relative w-full max-w-5xl h-[420px] sm:h-[490px] flex items-center justify-center">
           {items.map((proj, idx) => {
             const isCenter = idx === active;
             let rel = idx - active;
@@ -403,83 +403,78 @@ function ProjectCarousel3D({ items, onSelect }) {
                 }}
                 initial={false}
                 animate={{
-                  x: isCenter ? 0 : sideDir * 290,
+                  x: isCenter ? 0 : sideDir * 330,
                   y: isCenter ? 0 : 18,
-                  scale: isCenter ? 1 : 0.86,
-                  rotate: isCenter ? 0 : sideDir * 6,
-                  opacity: isCenter ? 1 : 0.72
+                  scale: isCenter ? 1 : 0.84,
+                  rotate: isCenter ? 0 : sideDir * 5,
+                  opacity: isCenter ? 1 : 0.68
                 }}
                 transition={{ type: 'spring', stiffness: 220, damping: 24 }}
                 style={{ zIndex: isCenter ? 20 : 10 }}
-                className={`absolute w-[290px] sm:w-[360px] h-[460px] sm:h-[505px] rounded-[28px] overflow-hidden border transition-shadow duration-300 ${
+                className={`absolute w-[calc(100%-64px)] max-w-[330px] sm:max-w-[540px] md:max-w-[580px] rounded-[26px] overflow-hidden border bg-[#040d21] transition-shadow duration-300 ${
                   isCenter
-                    ? 'border-[#73D9C2]/55 shadow-[0_26px_64px_rgba(22,166,182,0.25)]'
+                    ? 'border-[#73D9C2]/55 shadow-[0_26px_64px_rgba(22,166,182,0.24)]'
                     : 'hidden md:block border-white/15 cursor-pointer hover:opacity-90'
                 }`}
               >
-                <img
-                  src={proj.thumbnail}
-                  alt={proj.title}
-                  width="1200"
-                  height="800"
-                  className="absolute inset-0 w-full h-full object-cover"
-                  loading="lazy"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0"
-                  style={{
-                    background:
-                      'linear-gradient(180deg, rgba(3,10,28,0.18) 0%, rgba(4,13,33,0.45) 38%, rgba(4,13,33,0.92) 60%, #030a1c 100%)'
-                  }}
-                />
-
-                <div className="relative h-full p-5 sm:p-6 flex flex-col justify-between">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-[#030a1c]/75 border border-white/15 text-white">
+                {/* Cover utuh rasio 16:9 sesuai bentuk gambar asli */}
+                <div className="relative w-full aspect-[16/9] overflow-hidden bg-[#030a1c]">
+                  <img
+                    src={proj.thumbnail}
+                    alt={proj.title}
+                    width="1600"
+                    height="900"
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                    <span className="px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-[#030a1c]/80 border border-white/15 text-white backdrop-blur-sm">
                       {String(idx + 1).padStart(2, '0')} · {proj.category}
                     </span>
-                    <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#030a1c]/75 border border-white/15 text-white/90">
+                    <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#030a1c]/80 border border-white/15 text-white/90 backdrop-blur-sm">
                       {proj.year}
                     </span>
                   </div>
+                </div>
 
-                  <div className="text-center">
-                    <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#73D9C2]">
-                      {proj.role}
-                    </p>
-                    <h3 className="mt-1.5 font-display text-2xl sm:text-3xl font-extrabold italic tracking-tight text-white">
-                      {shortTitle}
-                    </h3>
-                    <p className="mt-2.5 text-xs sm:text-sm text-white/75 leading-relaxed line-clamp-2">
-                      {proj.summary}
-                    </p>
-
-                    <div className="mt-4 flex flex-wrap justify-center gap-1.5">
-                      {(proj.tools || []).slice(0, 3).map(tech => (
-                        <span
-                          key={tech}
-                          className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/10 border border-white/15 text-white/90"
-                        >
-                          {tech}
-                        </span>
-                      ))}
+                {/* Informasi ringkas di bawah cover */}
+                <div className="p-5 sm:p-6 bg-gradient-to-b from-[#071A3D]/90 to-[#030a1c]">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#73D9C2]">
+                        {proj.role}
+                      </p>
+                      <h3 className="mt-1 font-display text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+                        {shortTitle}
+                      </h3>
+                      <p className="mt-1.5 text-xs sm:text-sm text-white/70 line-clamp-2">
+                        {proj.summary}
+                      </p>
                     </div>
 
                     {isCenter && (
-                      <div className="mt-5">
-                        <button
-                          type="button"
-                          onClick={e => {
-                            e.stopPropagation();
-                            onSelect(proj);
-                          }}
-                          className="inline-flex items-center justify-center min-h-[42px] px-6 rounded-full bg-white text-[#030a1c] text-xs font-extrabold tracking-wide uppercase hover:bg-[#E5FFF5] transition-colors"
-                        >
-                          Lihat Detail
-                        </button>
-                      </div>
+                      <button
+                        type="button"
+                        onClick={e => {
+                          e.stopPropagation();
+                          onSelect(proj);
+                        }}
+                        className="shrink-0 inline-flex items-center justify-center min-h-[42px] px-5 rounded-full bg-white text-[#030a1c] text-xs font-extrabold tracking-wide uppercase hover:bg-[#E5FFF5] transition-colors self-start sm:self-center"
+                      >
+                        Lihat Detail
+                      </button>
                     )}
+                  </div>
+
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {(proj.tools || []).slice(0, 4).map(tech => (
+                      <span
+                        key={tech}
+                        className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/10 border border-white/15 text-white/85"
+                      >
+                        {tech}
+                      </span>
+                    ))}
                   </div>
                 </div>
               </motion.article>
@@ -491,7 +486,7 @@ function ProjectCarousel3D({ items, onSelect }) {
           type="button"
           onClick={next}
           aria-label="Projek berikutnya"
-          className="absolute right-1 sm:right-4 lg:right-12 z-30 w-11 h-11 rounded-full bg-white text-[#030a1c] shadow-lg hover:bg-[#E5FFF5] transition-colors flex items-center justify-center"
+          className="absolute right-1 sm:right-2 lg:right-6 z-30 w-11 h-11 rounded-full bg-white text-[#030a1c] shadow-lg hover:bg-[#E5FFF5] transition-colors flex items-center justify-center"
         >
           <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
             <path d="M9 18l6-6-6-6" />
@@ -783,20 +778,20 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Foto: diperbesar, sejajar dengan blok teks, tepi bawah memudar ke latar */}
+              {/* Foto: diperbesar maksimal, sejajar dengan blok teks, bulatan cahaya tepat di tengah foto */}
               <div className="relative min-h-0 h-full md:h-auto flex items-center justify-center md:justify-end">
-                <div {...pop(260, 'relative h-full md:h-[min(78vh,700px)] max-h-[54svh] md:max-h-none flex items-center justify-center')}>
+                <div {...pop(260, 'relative h-full md:h-[min(86vh,780px)] max-h-[58svh] md:max-h-none flex items-center justify-center')}>
                   <div
                     className="relative h-full flex items-center justify-center will-change-transform"
                     style={{ transform: 'scale(var(--cs, 1)) translateY(var(--cty, 0px))' }}
                   >
-                    {/* Cahaya biru lembut di belakang bahu, tanpa garis tepi */}
+                    {/* Bulatan cahaya biru lembut tepat di tengah di belakang foto */}
                     <div
                       aria-hidden="true"
-                      className="absolute left-1/2 top-[38%] -translate-x-1/2 -translate-y-1/2 w-[150%] aspect-square rounded-full pointer-events-none"
+                      className="absolute left-1/2 top-[48%] -translate-x-1/2 -translate-y-1/2 w-[112%] aspect-square rounded-full pointer-events-none"
                       style={{
                         background:
-                          'radial-gradient(circle, rgba(22,166,182,0.28) 0%, rgba(23,78,166,0.2) 35%, transparent 65%)'
+                          'radial-gradient(circle, rgba(22,166,182,0.3) 0%, rgba(23,78,166,0.22) 40%, transparent 70%)'
                       }}
                     />
                     <HalftoneReveal

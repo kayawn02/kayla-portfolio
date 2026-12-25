@@ -90,6 +90,88 @@ export const socialMediaPosts = [
     image: "/images/designs/media/poster-sangsmart.jpg",
     summary: "Poster infografis aplikasi cerdas petani pisang SangSmart untuk lomba UI/UX Point Project 3.0."
   },
+  {
+    id: "sm-new-06",
+    title: "Poster Infografis TerraServe",
+    category: "Poster Kompetisi",
+    type: "Infografis Proyek",
+    year: "2026",
+    tool: "Canva & Figma",
+    image: "/images/designs/media/poster-terraserve.jpg",
+    summary: "Poster infografis aplikasi e-commerce berbasis Android TerraServe untuk efisiensi distribusi hasil tani."
+  },
+  // 2. Twibbon Event HMJ TI & Polinela
+  {
+    id: "sm-new-07",
+    title: "Twibbon Innovation Tech Fest (ITF) 2026",
+    category: "Twibbon Event",
+    type: "Twibbon Digital",
+    year: "2026",
+    tool: "Canva & Figma",
+    image: "/images/designs/media/twibbon-itf-2026.jpg",
+    summary: "Desain twibbon resmi peserta dan panitia Innovation Tech Fest (ITF) 2026 HMJ TI Polinela."
+  },
+  {
+    id: "sm-new-08",
+    title: "Twibbon Innovation 4 Force International",
+    category: "Twibbon Event",
+    type: "Twibbon Digital",
+    year: "2026",
+    tool: "Canva & Figma",
+    image: "/images/designs/media/twibbon-i4f-2026.jpg",
+    summary: "Desain twibbon bertema piksel untuk ajang internasional Innovation 4 Force."
+  },
+  {
+    id: "sm-new-09",
+    title: "Twibbon Techlead 2026",
+    category: "Twibbon Event",
+    type: "Twibbon Digital",
+    year: "2026",
+    tool: "Canva & Figma",
+    image: "/images/designs/media/twibbon-techlead-2026.jpg",
+    summary: "Desain twibbon resmi kegiatan Technologi Leadership Development (Techlead) 2026."
+  },
+  // 3. Konten Sosial Media Prodi Bisnis Digital Polinela
+  {
+    id: "sm-new-10",
+    title: "PMB Prodi Bisnis Digital Polinela 2026/2027",
+    category: "Feed Instagram",
+    type: "Pamflet Digital",
+    year: "2026",
+    tool: "Canva & Figma",
+    image: "/images/designs/media/bisdig-pmb-2026.jpg",
+    summary: "Pamflet informasi Penerimaan Mahasiswa Baru Prodi Bisnis Digital Polinela jalur SMBP-T."
+  },
+  {
+    id: "sm-new-11",
+    title: "Did You Know? Digital Marketing",
+    category: "Feed Instagram",
+    type: "Instagram Carousel",
+    year: "2026",
+    tool: "Canva & Figma",
+    image: "/images/designs/media/bisdig-did-you-know.jpg",
+    summary: "Cover edukasi media sosial mengenai Digital Marketing untuk Prodi Bisnis Digital Polinela."
+  },
+  {
+    id: "sm-new-12",
+    title: "Ini Yang Harus Dilakukan di Era Digital",
+    category: "Feed Instagram",
+    type: "Instagram Carousel",
+    year: "2026",
+    tool: "Canva & Figma",
+    image: "/images/designs/media/bisdig-era-digital.jpg",
+    summary: "Desain cover konten tips adaptasi era digital untuk publikasi Bisnis Digital Polinela."
+  },
+  {
+    id: "sm-new-13",
+    title: "5 Tools Wajib Anak Sosmed (Bisdig Ver)",
+    category: "Feed Instagram",
+    type: "Instagram Carousel",
+    year: "2026",
+    tool: "Canva & Figma",
+    image: "/images/designs/media/bisdig-5-tools-sosmed.jpg",
+    summary: "Cover konten rekomendasi tools media sosial versi Prodi Bisnis Digital Polinela."
+  },
   // 2. Hari Besar & Apresiasi HMJ TI Kabinet Sankara
   {
     id: "sm-new-04",
